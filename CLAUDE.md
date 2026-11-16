@@ -10,12 +10,12 @@ refrag/
 ├── CLAUDE.md
 ├── .gitignore
 ├── docs/      implementation-plan.md, STATUS.md (task results) and NOTES.md (main session notes)
-├── paper/     my proposal (tracked), plus references/ and guides/ (gitignored, never committed)
+├── paper/     my proposal (tracked), report/ (LaTeX source of the final report), plus references/ and guides/ (gitignored, never committed)
 └── rag/       ALL code and data: data/, src/, outputs/, notebooks/, requirements.txt, .env, .venv/
 ```
 - Every path in the plan (`data/`, `src/`, `outputs/`, `notebooks/`, `requirements.txt`, `.env`) is inside `rag/`. So `data/questions.csv` in the plan means `rag/data/questions.csv`.
 - The handbook PDF lives at `rag/data/upv-student-handbook-for-ay-2024-2025.pdf`.
-- `paper/` is read-only. You may read the proposal and the reference papers there, but do not edit, move or delete anything in it unless I ask.
+- `paper/` is read-only. You may read the proposal and the reference papers there, but do not edit, move or delete anything in it unless I ask. The one exception is `paper/report/`, where the main session writes the final report in LaTeX (Springer LNCS template). Task sessions do not touch it.
 - `paper/references/` and `paper/guides/` hold other people's files. They are in `.gitignore` and must never be committed. The files may also be missing from disk. That is fine, the code does not need them.
 
 ## Sessions

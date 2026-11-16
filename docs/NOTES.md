@@ -11,9 +11,10 @@ If a note here turns into a decision about the tasks, it moves to the plan.
 
 ## 1. Waiting on Ezra
 
-1. **Repo visibility.** The paper must have the GitHub link and the dataset link as footnotes. `CLAUDE.md` says the repo stays private. This has to be settled before Dec 4. Note that `CLAUDE.md` and the plan are in the git history, so they become visible if the repo goes public.
-2. **Where the LaTeX source goes.** Two options: straight in `paper/`, or in a subfolder `paper/report/`. Ezra asked why a subfolder is needed. The reason for one: LaTeX needs several files next to the `.tex` (the LNCS class file, the bibliography style, the `.bib`, the figures) and writes build files there too (`.aux`, `.log`, `.bbl`). In a subfolder they stay apart from the proposal PDF, `guides/` and `references/`, and the folder can go into the final zip as it is. Either way `CLAUDE.md` needs an exception to the "paper/ is read-only" rule. Not decided yet.
-
+1. **Repo visibility.** The paper must have the GitHub link and the dataset link as footnotes. `CLAUDE.md` says the repo stays private. This has to be settled before Dec 4.
+   - Ezra on Nov 16: not sure about making this repo visible. Maybe after everything Claude-related is stripped out. Not decided.
+   - Thing to know: deleting files in a new commit does not remove them from the git history. `CLAUDE.md`, the plan and these notes would still be readable in the old commits of a public repo.
+   - Simplest way to get a clean public link (main session's suggestion): near the end, make a second, new repo with only the final code, the data and a README, and put that link in the paper. This repo stays private. The other way is rewriting this repo's history, which is more work and easier to get wrong.
 ## 2. Log of what was settled in the main session
 
 Nov 16 evening:
@@ -31,6 +32,7 @@ Nov 16 evening:
 - LaTeX is installed on Ezra's machine (`pdflatex` and `latexmk`).
 - Main session findings are kept in this file so they survive a compact.
 - The Jupyter notebook is added to T7: one notebook that runs the scripts and shows the tables and figures.
+- The LaTeX source of the report goes in `paper/report/`. Why a subfolder: the `.tex` needs the LNCS class file, the bibliography style, the `.bib` and the figures next to it, and compiling adds build files (`.aux`, `.log`, `.bbl`). The subfolder keeps these apart from the proposal PDF, `guides/` and `references/`, and it can go into the final zip as it is. `CLAUDE.md` has the exception to the "paper/ is read-only" rule. The folder is not created yet. When it is, the build files should be added to `.gitignore`.
 - The proposal is Ezra's own writing, written with assistance. It is an okay baseline for Ezra's writing voice. Ezra will still review everything that is written before it is submitted.
 
 ## 3. What the course requires
