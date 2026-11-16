@@ -155,6 +155,7 @@ Not part of the current plan. No coding session should start this on its own.
 
 ### T7. Run and lock (Dec 1 and Dec 2)
 - Do: run everything, save tables and figures, generate a few demo answers, fix what breaks, lock the numbers. Then write results, discussion and conclusion.
+- Added Nov 16 evening (Ezra's decision): also make one Jupyter notebook, notebooks/results.ipynb. The course requires a notebook in the final zip. It runs the task scripts in order and shows the tables and figures. It adds no new logic, so the scripts in src/ stay the only place where the method lives.
 
 ## How to use sessions
 - Planning chat: decisions, scope, and writing the paper. Since Nov 16 evening this is the main Claude Code session in this repo, not claude.ai. This file is the master copy of the plan.

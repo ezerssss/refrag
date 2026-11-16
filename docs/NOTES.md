@@ -1,0 +1,136 @@
+# Notes from the main session
+
+This file keeps what the main session found or worked out, so it survives when the chat is compacted. The main session reads it at the start and adds to it as things come up.
+
+Where things live:
+- `docs/implementation-plan.md`: the tasks, the decisions, and the open decisions.
+- `docs/STATUS.md`: what each task built and found.
+- `docs/NOTES.md` (this file): everything else worth keeping. Course requirements, risks, things to watch, facts about the reference paper, and a log of what was decided in the main session.
+
+If a note here turns into a decision about the tasks, it moves to the plan.
+
+## 1. Waiting on Ezra
+
+1. **Repo visibility.** The paper must have the GitHub link and the dataset link as footnotes. `CLAUDE.md` says the repo stays private. This has to be settled before Dec 4. Note that `CLAUDE.md` and the plan are in the git history, so they become visible if the repo goes public.
+2. **Where the LaTeX source goes.** Two options: straight in `paper/`, or in a subfolder `paper/report/`. Ezra asked why a subfolder is needed. The reason for one: LaTeX needs several files next to the `.tex` (the LNCS class file, the bibliography style, the `.bib`, the figures) and writes build files there too (`.aux`, `.log`, `.bbl`). In a subfolder they stay apart from the proposal PDF, `guides/` and `references/`, and the folder can go into the final zip as it is. Either way `CLAUDE.md` needs an exception to the "paper/ is read-only" rule. Not decided yet.
+
+## 2. Log of what was settled in the main session
+
+Nov 16 evening:
+- This repo's main session replaces the claude.ai planning chat. The plan in `docs/` is the master copy. Only the main session edits it, and only after Ezra decides something.
+- Two kinds of session: the main session (planning, decisions, the paper, briefs, checking results) and task sessions (one plan task each). Rules are in `CLAUDE.md` under "Sessions".
+- No git worktrees. The tasks run one after another, and `rag/.venv/` and `rag/.env` are not in git, so a worktree would not have them.
+- Task sessions read `docs/STATUS.md` as well as the plan before they start.
+- Ezra does not have to defend every line. Ezra has to be able to explain the main logic and the interesting parts. Ezra codes well and does not need hand-holding.
+- Writing style rule added to `CLAUDE.md`: plain words, short sentences, no jargon, has to read like Ezra wrote it.
+- The goal for the whole project: finish in the easiest and simplest way that still gives quality output. Anything the proposal does not promise or the rubric does not pay for is out by default.
+- `CLAUDE.md` and the plan are tracked in git (commit `9a82558`, pushed).
+- The report is due Dec 4, the same day as the final presentation.
+- The two progress reports (Nov 24 and Dec 1) are informal. Ezra just tells Ma'am Ambita where the project is. No document.
+- T1 also saves the similarity rank of conduct-2 and conduct-25 for each question.
+- LaTeX is installed on Ezra's machine (`pdflatex` and `latexmk`).
+- Main session findings are kept in this file so they survive a compact.
+- The Jupyter notebook is added to T7: one notebook that runs the scripts and shows the tables and figures.
+- The proposal is Ezra's own writing, written with assistance. It is an okay baseline for Ezra's writing voice. Ezra will still review everything that is written before it is submitted.
+
+## 3. What the course requires
+
+Taken from the two guides in `paper/guides/`. Those files are not in git and may go missing, so the important parts are copied here.
+
+Final submission: one zip on Google Drive named `[group-x]-[surname1,surname2,surname3]-MP197.zip`. It contains:
+- the report PDF, with the GitHub link of the code and the dataset
+- a Jupyter notebook
+- the LaTeX source, including the figures
+- the presentation as ppt or pdf
+
+The report:
+- The Springer LNCS template is required (the same one as the proposal).
+- GitHub code link as a footnote, dataset link as a footnote, author emails, and Ma'am Ambita as the last author.
+
+Report rubric (100 points):
+
+| Part | Points | What it asks for |
+|---|---|---|
+| Introduction | 15 | Problem and objectives (5). Related work (5). Hypotheses or expectations (5). |
+| Methodology | 25 | Data and preprocessing (10): must include descriptive statistics and a visualization of the dataset, and describe the features. Model and implementation details (10). Evaluation metrics (5). |
+| Results | 25 | Clear description of the results (10). Visualizations and tables (10). Analysis and interpretation (5). |
+| Conclusion | 15 | Key findings (5). Implications and possible uses (5). Future work (5). |
+| Overall | 20 | Clarity and organization (10). Language and style (5). Citations and references (5). |
+
+Twenty points depend on figures and tables: the dataset visualization in Methodology and the visualizations in Results. Plan for at least a chart of section lengths, a chart or table of references per section, and a results chart per question group.
+
+Final presentation (Dec 4, 10:00 am): 7 minutes at most, then 3 minutes of questions. 3 points off for every minute over. Graded on introduction, methodology with the metrics, results, conclusion, outline, visual aids, delivery, completeness, organization, answering questions, and time.
+
+Paper presentation (Nov 27, 10:00 am, on Laksono and Rijati): 5 minutes, then 5 minutes of questions. The slides PDF is due 11:59 pm on Nov 26. The guide asks for a group of 3. Fifteen points are for a review of the paper:
+1. Is the paper complete? What did they fail to discuss?
+2. Was the methodology sound? Why or why not?
+3. Does the methodology fit the objectives?
+
+## 4. How (b) can beat (c), and when it cannot
+
+This is the part of the design to understand best, because the main result depends on it. It assumes k = 5, m = 3, and that open decision 2 goes the proposed way (when there are fewer than 3 neighbours, the empty slots are filled with the next most similar sections).
+
+- (a) returns the 5 most similar sections.
+- (c) returns the 8 most similar sections.
+- (b) returns the same 5 as (a), then up to 3 neighbours of those 5 from the reference graph, then fills what is left from ranks 6, 7 and 8.
+
+So for one needed section:
+- Rank 1 to 5: all three conditions get it. No difference.
+- Rank 6 to 8: (c) gets it. (b) gets it only if it is one of the chosen neighbours or a slot is left for it. (b) can lose here, when three neighbours take the slots and push it out.
+- Rank 9 or lower: (c) misses it. (b) gets it only if it is linked to one of the top 5 and is among the 3 most similar neighbours. This is the only case where (b) wins.
+
+What follows from this:
+- If the top 5 have no neighbours at all, (b) and (c) return the same 8 sections. The graph is small, so this will be true for most questions. Expect many ties. That is the "no effect on single-hop questions" hypothesis, and it also means the significance test runs on only a few questions that differ.
+- The size of the effect depends on where the second needed section ranks. That is why T1 saves the rank of conduct-2 and conduct-25.
+
+## 5. Risks, biggest first
+
+1. **The explicit result may rest on one link.** Of about 50 "Section N" mentions in the handbook, about 13 are the same link (conduct Section 25 to Section 2), and there are only about a dozen distinct section-to-section links. The multi-hop explicit questions could end up being the same pair of sections asked many ways. What to do: spread the questions over as many different links as the gold list gives, and report how many different links the questions cover.
+2. **No room to show an effect.** See section 4. If the second needed section already ranks in the top 8, the graph adds nothing. T1 gives the first signal.
+3. **Long sections.** bge-small reads only the first 512 tokens of a chunk. Conduct Sections 2 and 25 are probably long lists. Anything after the limit is invisible to the search. This is open decision 3, to settle after T1's length report.
+4. **Chunking the rest of the handbook (T2).** The PDF text is messy: run-in headings, subheadings, footnotes that land in the wrong section, and words that come out one per line. The plan already says to cut Support Services down first if this runs over.
+5. **Ezra's hours.** Only Ezra can do the gold reference review (128 candidates), the check of every extracted edge, and the validation of about 40 questions. The week of Nov 24 to 27 also has the first progress report, the paper presentation slides, the paper presentation, and T3 to T5.
+6. **Small samples.** Laksono and Rijati had 14 questions in their key group and did not reach significance (p = 0.059). The groups here will be about the same size or smaller. The plan already says small or null effects are reported as findings.
+
+About implicit references: the gold list has 26 named-rule candidates, 7 of them likely. That helps the number of implicit questions. But the graph only has what the program extracts. Some targets cannot be found by matching headings, for example conduct Section 28 has no heading, and some references name a whole rule set. So more implicit references in the handbook does not mean the same number of implicit edges. T3 will show the real count.
+
+## 6. Laksono and Rijati (2026): facts to reuse
+
+The main session read this paper up to the first results table (Table II). The later parts (the extra ablation and the discussion) were not read in full, so check those before quoting them.
+
+What they did:
+- Corpus: one Indonesian law (UU ITE), 63 articles, one chunk per article, split by a pattern on the article heading.
+- Retrieval: BM25 (with the Sastrawi stemmer) and dense retrieval (Qwen 0.6B embeddings, FAISS IndexFlatIP, normalized vectors so inner product equals cosine similarity), combined with Reciprocal Rank Fusion, k = 60.
+- Graph: explicit article references found by regex, stored as two Python dictionaries. 49 directed edges from 26 chunks, reaching 27 different target articles. Article 27 is the most referenced, with 9 incoming references.
+- Conditions: (a) top 10. (b) the same top 10, plus up to 5 graph neighbours added at the end with a fixed score of 0.5 and no re-ranking. (c) top 20.
+- Questions: 40, drafted by Gemini 3.5 Flash and checked by one researcher, who revised 7 of them. 20 single-hop, 14 multi-hop with an edge, 6 multi-hop without an edge.
+- Metrics: Recall, Full-Hit Rate, Wilcoxon signed-rank test, and rank-biserial correlation as effect size. Tests were run separately for each question group, for (a) vs (b) and (b) vs (c).
+- Answers were generated with Llama 3.3 70B through Groq, only as a demo. Not graded.
+
+What they found:
+
+| Condition | Recall | Full-Hit Rate | Average chunks |
+|---|---|---|---|
+| BM25 only | 0.827 | 0.725 | 10.00 |
+| Dense only | 0.879 | 0.775 | 10.00 |
+| (a) RRF top 10 | 0.904 | 0.800 | 10.00 |
+| (b) RRF + graph | 0.948 | 0.875 | 14.95 |
+| (c) RRF top 20 | 0.910 | 0.800 | 20.00 |
+
+- The gain was only in the multi-hop questions with an edge: Full-Hit Rate went from 0.500 to 0.714. No effect on single-hop questions or on multi-hop questions without an edge.
+- The test on that group did not reach significance (r = 1.000, p = 0.059). They call the results suggestive, not conclusive.
+- Reverse expansion (adding articles that refer to a retrieved article) gave all of the gain. Forward expansion alone gave none.
+
+Weak points, useful for the review part of the paper presentation and for showing what this project does differently:
+- (b) and (c) do not return the same number of chunks (14.95 against 20). This project makes them equal.
+- Added chunks get a fixed score and are not ranked against each other. This project ranks them by the same similarity score.
+- Only explicit references. This project adds implicit ones.
+- One law, 63 articles, 40 questions, one validator, and no check of the text against the official version. They say themselves it is a proof of concept.
+- Answer quality was not evaluated.
+
+## 7. Small things worth remembering
+
+- Printed page N of the handbook is PDF index N + 4. (From T0, also in STATUS.md.)
+- `get_text()` sometimes puts each word of a justified line on its own line. Join lines with spaces before any regex or fuzzy matching. (From T0.)
+- The gold reference review page is the artifact linked in the plan. When the review is done, the CSV is saved as `rag/data/gold_references.csv`.
+- A fair recall number needs the patterns to stay as agreed on Nov 16. If a pattern is added after seeing the gold list, the paper has to say so.

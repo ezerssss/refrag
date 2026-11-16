@@ -9,7 +9,7 @@ Read `docs/implementation-plan.md` before doing anything. It has the tasks, the 
 refrag/
 ├── CLAUDE.md
 ├── .gitignore
-├── docs/      implementation-plan.md (do not edit) and STATUS.md
+├── docs/      implementation-plan.md, STATUS.md (task results) and NOTES.md (main session notes)
 ├── paper/     my proposal (tracked), plus references/ and guides/ (gitignored, never committed)
 └── rag/       ALL code and data: data/, src/, outputs/, notebooks/, requirements.txt, .env, .venv/
 ```
@@ -19,7 +19,7 @@ refrag/
 - `paper/references/` and `paper/guides/` hold other people's files. They are in `.gitignore` and must never be committed. The files may also be missing from disk. That is fine, the code does not need them.
 
 ## Sessions
-- Main session: I say so at the start. It is where I plan, decide, and write the paper. It writes the brief for each task, checks what comes back, and keeps the plan and this file up to date. It does not write task code.
+- Main session: I say so at the start. It is where I plan, decide, and write the paper. It writes the brief for each task, checks what comes back, and keeps the plan and this file up to date. It does not write task code. It reads `docs/NOTES.md` at the start and after every compact, and writes new findings and decisions there (or in the plan) as they come up, so nothing important lives only in the chat.
 - Task session: every other session. It does one task from the plan and follows "How to work" below. It never edits the plan or this file.
 
 ## How to work (task sessions)
