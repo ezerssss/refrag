@@ -1,1 +1,22 @@
+# Python environment and caches
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Secrets (API key)
+.env
+
+# Rebuildable index files. CSV and JSON in outputs/ stay tracked,
+# because edges.csv holds the hand-checked column.
+rag/outputs/*.faiss
+rag/outputs/*.index
+rag/outputs/*.pkl
+rag/outputs/*.npy
+
+# Other people's files, never committed
 paper/references/
+paper/guides/
+
+# Session notes and plan copy, kept local only
+CLAUDE.md
+docs/implementation-plan.md
