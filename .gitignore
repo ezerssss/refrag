@@ -16,7 +16,3 @@ rag/outputs/*.npy
 # Other people's files, never committed
 paper/references/
 paper/guides/
-
-# Session notes and plan copy, kept local only
-CLAUDE.md
-docs/implementation-plan.md
