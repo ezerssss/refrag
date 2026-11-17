@@ -44,9 +44,9 @@ Ezra asked for a hand-validated list of references made by reading, so that the 
 7. Section numbers of outside laws appear inside the corpus and will look like internal references: the Nota Bene after the RA 8049 rules ("Sec. 2a", "Sec. 4", "Sec. 14" of RA 11053), the Privacy Notice ("Section 13", "Sec. 9 of RA 9500", "Sec. 11 (f) of the DPA") and Library Services ("Section 188 of the Republic Act No. 8293").
 
 ## Open decisions (settle in the planning chat, not in a coding session)
-1. Final k. Decide from the baseline only, before looking at condition (b).
+1. Final k. Decide from the baseline only, before looking at condition (b). After T1: wait for the baseline on the full index (decision 11). On the 28 conduct sections, both needed sections were in the top 3 for every question.
 2. What (b) does when a question has fewer than m neighbours. Proposed: fill the remaining slots with the next most similar sections, so (b) and (c) always return exactly k+m. The proposal promises equal counts.
-3. Sections longer than 512 tokens (the bge-small limit). Wait for the T1 length report before deciding. Splitting big sections does not change the gold list, because each reference is saved with its quoted sentence.
+3. Sections longer than 512 tokens (the bge-small limit). Wait for the T1 length report before deciding. After T1: in the conduct rules only conduct-25 is over the limit (1525 tokens), and it still ranked in the top 3 for questions whose penalty is past the cut. Still open, because the other parts are not chunked yet. Decide after the T2 length table. Splitting big sections does not change the gold list, because each reference is saved with its quoted sentence.
 4. How many implicit questions are possible. Wait for the validated gold list. The full read found 26 named-rule candidates (7 likely), which is more than the two links found by the first text search, so the implicit group may be large enough to test.
 6. The fuzzy-match threshold. Ezra picks it during T3 from outputs/implicit_candidates.csv, before any retrieval condition is run.
 7. Whether to use the form-reference fallback below. Decide on Nov 25, after the T3 edge check.
@@ -73,6 +73,11 @@ Not part of the current plan. No coding session should start this on its own.
    - Score direction: by default the wrapper returns a distance, where lower is better. Use `encode_kwargs={"normalize_embeddings": True}` on the embeddings and `distance_strategy=DistanceStrategy.MAX_INNER_PRODUCT` on the index, so the score is cosine similarity, where higher is better.
    - Suggested for T4: call `similarity_search_with_score(question, k=number of sections)` once to get a score for every section, save it as a dictionary of id -> score, and compute (a), (b) and (c) from that one dictionary. This is what "ranked by the same similarity score" means.
    - If asked about the warning: "The package is no longer maintained, so I pinned the version that I tested."
+
+11. The baseline is not judged on the T1 index (decided Nov 16, after T1). That index has only the 28 conduct sections. The 5 penalty questions are looked at again on the full index after T2. In T5, questions are written the way a student would ask them. They are not written so that the baseline fails.
+12. Footnotes are removed from all chunks (decided Nov 16, after T1). The paper says that footnotes were dropped, and that one of them had real content: "For U. P. Visayas, cases of cheating will go directly to the Student Disciplinary Tribunal (SDT)" (footnote of conduct Section 25).
+13. No hand edits to the chunk data (decided Nov 16, after T1). The rules in the code decide the headings and the text. What they miss is reported as a limitation. First case: conduct Section 3 keeps an empty heading, because its heading runs into the sentence with no period. This costs nothing in T3 so far. The only reference to Section 3 is "in accordance with section 3 of these rules" in Section 26, which is found by its number.
+14. No bge query prefix (decided Nov 16, after T1). Questions are embedded as they are, without "Represent this sentence for searching relevant passages: ". The model makers say version 1.5 retrieves well without it, and leaving it out keeps the setup simpler. The paper should say that no prefix was used.
 
 ## Tasks
 
@@ -102,6 +107,13 @@ Not part of the current plan. No coding session should start this on its own.
 - Not tested yet: the real PDF, and downloading BAAI/bge-small-en-v1.5 from Hugging Face. The first T1 run will download the model.
 
 ### T1. Conduct-rules slice and baseline (3 h, Nov 16 evening)
+- Status: done on Nov 16 (commit 0a7e9ce). Details are in docs/STATUS.md. In short:
+  - 28 chunks, conduct-1 to conduct-28. Every "Done when" check passed.
+  - All 5 penalty questions get both conduct-2 and conduct-25 in the top 3 of the 28 conduct sections. On this small index the graph has nothing to add. See decision 11.
+  - Only conduct-25 (Sanctions) is over 512 tokens. It has 1525. The model reads it up to about sanction h.
+  - Footnotes are found by font size (body 11 pt, footnotes 8 or 9 pt) and removed. See decision 12.
+  - conduct-3 and conduct-28 have an empty heading. See decision 13.
+  - The in-text section references in the conduct rules are all in two sections: conduct-25 (to Section 2, Sec. 18 and Sec. 20) and conduct-26 (to Section 2 and section 3). That is 5 different links.
 - Input: data/ handbook PDF.
 - Do: extract only the Rules and Regulations on Student Conduct and Discipline. Remove page headers and footers. Split on "SECTION N." headings. Save outputs/chunks_conduct.json with id (conduct-N), heading, text, token count. Embed with BAAI/bge-small-en-v1.5, index with FAISS, and get the top-5 for 5 hand-written penalty questions (each needs conduct-2 and conduct-25).
 - Output: outputs/t1_baseline.csv with question, the 5 retrieved ids, and yes or no for conduct-2 and conduct-25. Also a list of sections over 512 tokens.
@@ -112,11 +124,25 @@ Not part of the current plan. No coding session should start this on its own.
 - Added Nov 16 evening: in outputs/t1_baseline.csv, also save the similarity rank of conduct-2 and of conduct-25 for each question (1 = most similar, counted over all conduct sections), not only yes or no for the top 5. Why: condition (b) can only beat condition (c) when a needed section ranks below k+m (9th or lower) and is linked to a section in the top k. If conduct-25 already ranks in the top 8, the graph has nothing to add for that question. The index in T1 has only the 28 conduct sections, so the rank in the full corpus can only be the same or lower.
 
 ### T2. Chunk the rest (about 4.5 h, Nov 18 and Nov 19)
-- Do: Academic Information (run-in headings like "Probation." and "Dismissal."), Support Services and Facilities (subheadings), and the other rule sets in University Policies (Anti-Sexual Harassment Code, fraternity and organization rules, which use "Rule I, Section 1").
-- Output: outputs/chunks.json with id, heading, part, rule set, text, token count. A small table of chunk counts and length statistics per part.
-- Done when: no empty chunks, ids are unique, and 10 random chunks match the PDF when checked by hand.
+- Split into two sessions on Nov 17 (Ezra's decision), so the first half can be checked before the second starts. Each is one task: a session does T2a only or T2b only. The notes below the two parts apply to both.
+
+#### T2a. The rest of University Policies and Guidelines for Students (about 2 h, Nov 18)
+- Do: chunk the whole University Policies part: the conduct rules again (reuse the T1 code) plus the other rule sets, which are the Anti-Sexual Harassment Code, the fraternity and organization rules (they use "Rule I, Section 1"), and the rules on RA 8049.
+- Ids: every id includes the rule set, like `conduct-2`. Where section numbers restart inside a rule set, the id also includes the rule number. Say in STATUS.md which id scheme was used.
+- If something in this part has no "SECTION N." headings, do not make up a rule for it. Chunk what has section headings, list the rest with a short description of how it is laid out, and leave it for Ezra to decide.
+- Output: outputs/chunks_policies.json with id, heading, part, rule set, text, token count. A list of sections over 512 tokens. The footnote list for this part.
+- Done when: no empty chunks, ids are unique, the section counts match the counts from the review page below, and 10 random chunks match the PDF when checked by hand.
+
+#### T2b. Academic Information and Support Services, then the full file (about 2.5 h, Nov 19)
+- Do: chunk Academic Information (run-in headings like "Probation." and "Dismissal.") and Support Services and Facilities (subheadings). Then put all three parts together.
+- Output: outputs/chunks.json with id, heading, part, rule set, text, token count, for all three parts. A small table of chunk counts and length statistics per part. A list of all sections over 512 tokens (this is the input for open decision 3).
+- Also (decision 11): build the index on the full chunks.json and run the same 5 penalty questions from T1. Save outputs/t2_baseline_full.csv with the top 5 and the similarity rank of conduct-2 and conduct-25 for each question, the same columns as outputs/t1_baseline.csv.
+- Done when: no empty chunks, ids are unique, 10 random chunks from the two new parts match the PDF when checked by hand, and the baseline CSV exists.
+
+#### Notes for both parts
 - Warning: this is the most likely step to run over. If it does, cut Support Services to a few sections first.
 - From the proposal (Section 2.3): the splitting is done by pattern on the headings, not by hand. Each chunk keeps its heading, its part of the handbook, and a unique ID.
+- Added Nov 16, after T1: start from rag/src/t1_conduct_baseline.py. Remove footnotes the same way (by font size, after checking the font sizes of each part first, because they may differ from the conduct pages) and list them with the chunk they fall in. Do not fix headings or text by hand (decision 13). If a rule cannot find a heading, leave it empty and report it.
 - Added Nov 16: the review page found these counts by heading, which can be used as a check: conduct rules 28 sections, Anti-Sexual Harassment Code 33 sections, fraternity rules 34 sections in 8 rules, RA 8049 rules 17 sections numbered straight through its 4 rules, Academic Information 28 main headings.
 
 ### T3. Reference graph (about 2 h, Nov 19 or Nov 25)
@@ -147,6 +173,7 @@ Not part of the current plan. No coding session should start this on its own.
 - Do: draft about 40 questions with the Claude API, each with its needed section ids and its group. Ezra checks every one against the handbook.
 - Output: data/questions.csv with question, answer, needed ids, group, and a validated flag.
 - Done when: every row is validated and every needed id exists in chunks.json.
+- Added Nov 16, after T1: questions are written the way a student would ask them, not so that the baseline fails (decision 11).
 - Added Nov 16: multi-hop questions can be drafted from the validated gold list, one question per Correct link. Explicit links give the multi-hop explicit group and named-rule links give the multi-hop implicit group.
 
 ### T6. Evaluation script (3 h, Nov 30 afternoon)

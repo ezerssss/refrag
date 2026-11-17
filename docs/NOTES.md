@@ -35,6 +35,15 @@ Nov 16 evening:
 - The LaTeX source of the report goes in `paper/report/`. Why a subfolder: the `.tex` needs the LNCS class file, the bibliography style, the `.bib` and the figures next to it, and compiling adds build files (`.aux`, `.log`, `.bbl`). The subfolder keeps these apart from the proposal PDF, `guides/` and `references/`, and it can go into the final zip as it is. `CLAUDE.md` has the exception to the "paper/ is read-only" rule. The folder is not created yet. When it is, the build files should be added to `.gitignore`.
 - The proposal is Ezra's own writing, written with assistance. It is an okay baseline for Ezra's writing voice. Ezra will still review everything that is written before it is submitted.
 
+Nov 16, after T1 (commit `0a7e9ce`):
+- The main session checked T1. All "Done when" checks hold: 28 chunks with ids conduct-1 to conduct-28, conduct-2 starts with "Specific Misconduct.", conduct-25 starts with "Sanctions", and the CSV files exist. An extra check of the font sizes on the conduct pages shows a clean split: 530 lines at 11 pt (body), 26 lines at 8 or 9 pt (footnotes), 2 lines at 18 pt (title).
+- Ezra's four decisions after T1 are in the plan as decisions 11 to 14: the baseline is judged on the full index and questions are written like a student would ask, footnotes are removed, no hand edits to the data, and no bge query prefix.
+- T1 result to remember: on the 28 conduct sections, the baseline already gets conduct-2 and conduct-25 in the top 3 for all 5 penalty questions. See risk 2 in section 5.
+
+Nov 17:
+- T2 is split into two sessions. T2a is the whole University Policies part (the conduct rules again plus the other rule sets). T2b is Academic Information and Support Services, then the full `chunks.json`. The main session checks T2a before T2b starts.
+- T2b also runs the 5 penalty questions from T1 on the full index and saves the ranks (`outputs/t2_baseline_full.csv`). This is the check that decision 11 waits for.
+
 ## 3. What the course requires
 
 Taken from the two guides in `paper/guides/`. Those files are not in git and may go missing, so the important parts are copied here.
@@ -88,8 +97,12 @@ What follows from this:
 ## 5. Risks, biggest first
 
 1. **The explicit result may rest on one link.** Of about 50 "Section N" mentions in the handbook, about 13 are the same link (conduct Section 25 to Section 2), and there are only about a dozen distinct section-to-section links. The multi-hop explicit questions could end up being the same pair of sections asked many ways. What to do: spread the questions over as many different links as the gold list gives, and report how many different links the questions cover.
-2. **No room to show an effect.** See section 4. If the second needed section already ranks in the top 8, the graph adds nothing. T1 gives the first signal.
-3. **Long sections.** bge-small reads only the first 512 tokens of a chunk. Conduct Sections 2 and 25 are probably long lists. Anything after the limit is invisible to the search. This is open decision 3, to settle after T1's length report.
+2. **No room to show an effect.** See section 4. If the second needed section already ranks in the top 8, the graph adds nothing.
+   - T1 (Nov 16) gave the first signal, and it points this way. On the 28 conduct sections, conduct-2 and conduct-25 are both in the top 3 for all 5 penalty questions. So the main example of the proposal ("penalty for cheating" finds Section 2 but misses Section 25) did not happen here.
+   - Why it is not final: the index had 28 sections, and Section 25 was the only one about penalties. The full handbook has other sections about penalties (the Anti-Sexual Harassment Code, the fraternity rules, the academic rules on dismissal), and they will compete with it. The rank can only stay the same or get worse.
+   - Why it may hold anyway: every question asks for a "penalty", "punishment" or "suspension", and Section 25 is full of those words. Even "What happens to a student caught gambling on campus?", which has no penalty word, put Section 25 at rank 2.
+   - If the full index shows the same, the honest result for this link is "the baseline already finds both sections". That is a finding to report, and it differs from Laksono and Rijati, whose baseline got all needed articles for only half of their linked multi-hop questions. Lowering k would not change it, since both sections were in the top 3.
+3. **Long sections.** bge-small reads only the first 512 tokens of a chunk. Anything after the limit is invisible to the search. T1: in the conduct rules only Section 25 is over the limit (1525 tokens, the model reads up to about sanction h), and Section 2 is fine at 373. Section 25 still ranked in the top 3 for gambling and damaging property, whose penalties are past the cut. Open decision 3 waits for the T2 length table, because the other parts are not chunked yet.
 4. **Chunking the rest of the handbook (T2).** The PDF text is messy: run-in headings, subheadings, footnotes that land in the wrong section, and words that come out one per line. The plan already says to cut Support Services down first if this runs over.
 5. **Ezra's hours.** Only Ezra can do the gold reference review (128 candidates), the check of every extracted edge, and the validation of about 40 questions. The week of Nov 24 to 27 also has the first progress report, the paper presentation slides, the paper presentation, and T3 to T5.
 6. **Small samples.** Laksono and Rijati had 14 questions in their key group and did not reach significance (p = 0.059). The groups here will be about the same size or smaller. The plan already says small or null effects are reported as findings.
@@ -135,4 +148,6 @@ Weak points, useful for the review part of the paper presentation and for showin
 - Printed page N of the handbook is PDF index N + 4. (From T0, also in STATUS.md.)
 - `get_text()` sometimes puts each word of a justified line on its own line. Join lines with spaces before any regex or fuzzy matching. (From T0.)
 - The gold reference review page is the artifact linked in the plan. When the review is done, the CSV is saved as `rag/data/gold_references.csv`.
+- In-text section references in the conduct rules (counted by the main session after T1): they are all in two sections. conduct-25 points to Section 2, Sec. 18 and Sec. 20. conduct-26 points to Section 2 and section 3. So the conduct rules give 5 different explicit links from 2 source sections. conduct-3 also has the named-rule reference to Section 28 from finding 4.
+- Things the paper has to say, collected so far: footnotes were dropped and one had real content (decision 12). Two conduct sections have no heading (decision 13). No query prefix was used with bge (decision 14). langchain-community is pinned because it is no longer maintained (decision 5).
 - A fair recall number needs the patterns to stay as agreed on Nov 16. If a pattern is added after seeing the gold list, the paper has to say so.
