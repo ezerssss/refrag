@@ -15,6 +15,18 @@ If a note here turns into a decision about the tasks, it moves to the plan.
    - Ezra on Nov 16: not sure about making this repo visible. Maybe after everything Claude-related is stripped out. Not decided.
    - Thing to know: deleting files in a new commit does not remove them from the git history. `CLAUDE.md`, the plan and these notes would still be readable in the old commits of a public repo.
    - Simplest way to get a clean public link (main session's suggestion): near the end, make a second, new repo with only the final code, the data and a README, and put that link in the paper. This repo stays private. The other way is rewriting this repo's history, which is more work and easier to get wrong.
+2. **Ask Ma'am Ambita about the gold list sweep.** Ezra is not sure an academic paper accepts an answer key that models drafted and checked. Ezra asks her before anything about it goes in the paper. Ezra's view: it should be fine if the method is scientific, which includes checking a large enough sample by hand, of the accepted items too.
+   - Something to bring to her: the proposal already says a language model drafts the test questions and the researcher checks each one. The sweep is the same idea for the references.
+   - If she says no: the recall number can be left out of the paper. The proposal only promises precision, which comes from Ezra's check of the extracted edges. The sweep would then be used only to help draft questions, which Ezra checks one by one anyway.
+3. **Check `docs/reference-definition.md`.** It is the instruction text for the sweep. Part 6 lists six choices the main session made in the draft.
+4. **Sample sizes for the hand check of the sweep.** Ezra's point (Nov 19): a fixed number like 15 is not enough if there are 200 items. The sample has to be big enough to stand for the whole group. The main session proposed the rule below. Ezra has not confirmed it yet.
+   - Records that count as references (explicit and implicit, accepted by the evaluator): check all of them. These are what the recall number is computed on, and there should only be a few dozen. The proposal already promises a full check for the questions and for the extracted edges, so this matches.
+   - Term mentions: check a random sample. The size comes from the usual sample size formula for a share (Cochran's formula, with the correction for a small group), at 95% confidence and a margin of plus or minus 10 points. That gives 34 out of 50, 50 out of 100, 66 out of 200, and 81 out of 500.
+   - Missed references: read 30 random sections in full. If no missed reference is found in 30, the "rule of three" says that at most about 10% of sections have one (3 divided by 30), with 95% confidence. If some are found, report how many.
+   - The script picks the random samples with a fixed seed, so the same sample can be drawn again.
+   - The paper reports each sample size and what was found in it.
+   - Before these go in the paper, the main session checks the exact sources to cite for the formula and the rule of three.
+
 ## 2. Log of what was settled in the main session
 
 Nov 16 evening:
@@ -48,10 +60,17 @@ Nov 19:
 - State of things: T2a has not been run yet, so chunking is one day behind the plan. This is fine as long as T2a and T2b are done before Nov 25.
 - The gold reference review has not started. It is not needed for T2a, T2b or the T3 code. It is needed by Nov 25, for drafting the multi-hop questions in T5 (one question per link marked Correct). It is also needed for the extractor's recall and for open decisions 4, 8, 9 and 10.
 - Decided by Ezra: term mentions are not counted as references. They are counted separately, and the paper gives the rough count. This is decision 15 in the plan.
-- Ezra plans to redo the gold reference list with a model sweep. See section 3. The design is not final.
+- Decided by Ezra: the gold reference list is redone with a model sweep. This is decision 16 in the plan, and the task is T2c. Chunking comes first. It is a script with API calls, not subagents. Sonnet 5.5 reads and Opus 5.5 evaluates, because Ezra wants the evaluator to be the stronger model and not the same model as the reader. The reader lists everything that might be a reference. Ezra checks samples by hand, of the accepted items too. The sweep is only the answer key. See section 3.
+- On hold: saying in the paper that the Claude API was used for the gold list. Ezra consults Ma'am Ambita first. See section 1.
+- The main session drafted `docs/reference-definition.md`, with real sentences from the handbook as examples. Ezra has not checked it yet.
+- Decided by Ezra: the evaluator judges everything the reader outputs, term mentions too. Ezra is okay with the API cost. If the trial run on 5 chunks shows the full run costs too much, the fallback is Haiku 5.5 as reader and Sonnet 5.5 as evaluator. The stronger model still judges.
 - Ezra wants findings and decisions logged in the repo so they can be looked up later. Where they go: decisions about the tasks go in the plan under "Decided", with a number. This section keeps a dated log of everything settled. Section 8 keeps material for the paper.
 
-## 3. The gold list sweep (Ezra's plan, Nov 19, design not final)
+## 3. The gold list sweep (decided Nov 19, decision 16, task T2c)
+
+What was decided is in the plan. This section keeps how the idea started and what was discussed. Where the text below differs from the plan, the plan is right. Two things changed after the discussion: the models are Sonnet 5.5 as reader and Opus 5.5 as evaluator, and the paper wording is on hold.
+
+Cost with the decided models, rough guess only: Sonnet 5.5 is $2 in and $10 out per million tokens, Opus 5.5 is $4 and $20 (Nov 2026). About 184 reader calls come to a few dollars. The evaluator's cost depends on how many records there are. If every term mention is judged, the total could reach 10 to 20 dollars. If only explicit and implicit records are judged, it stays at a few dollars. The trial run on 5 chunks in T2c gives real numbers before the full run.
 
 Why: checking the list by reading everything is not sustainable for Ezra. The old list also has gaps. It was made in one read in a claude.ai chat, it saves references by heading and not by chunk id, sections with no candidate were not all read in full, and it lives in a claude.ai page and not in this repo.
 
@@ -72,7 +91,7 @@ The main session's view (given to Ezra on Nov 19):
   5. The sweep makes the answer key only. The reference graph still comes from the regex and fuzzy matching program, as the proposal says. The proposal also says that reference expansion adds no LLM calls when building the index. Using the sweep's output as the graph would be a different study.
 - What it does not replace: the proposal promises that Ezra checks every edge the program extracts. That stays. An extracted edge that is already confirmed in the gold list does not need a second check.
 - What it changes: the API key is needed earlier than T5. The proposal lists the Claude API for drafting questions and demo answers, so the paper has to say it was also used to draft the gold list. The count of term mentions for the paper can come from the sweep, which is better than the unchecked 73.
-- Waiting on Ezra: the order (chunking first), script or subagents, and whether the main session drafts the definition.
+- Ezra's answers (Nov 19): chunking first, yes. Script, yes. Draft the definition in a file, yes. Sampling, yes. Answer key only, yes. Different models with the stronger one judging. Paper wording on hold.
 
 ## 4. What the course requires
 

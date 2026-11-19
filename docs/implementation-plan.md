@@ -18,7 +18,7 @@ Scope is fixed by the approved proposal. Do not add anything from the CUT list i
 - These rough counts are replaced by the full read on Nov 16 afternoon. See "Gold reference list" below.
 
 ## Gold reference list (decided Nov 16 afternoon)
-Note, Nov 19: Ezra plans to redo this list with a model sweep over the chunks, in place of the review page below. The design is not final. See docs/NOTES.md, section 3. Until it is final, the text below stays as it was.
+Changed on Nov 19 (decision 16): the list is now made by a model sweep over the chunks, task T2c. The review page described below is no longer used, and its counts (128 candidates and so on) are only rough planning numbers. What the list is used for stays the same: the recall of the reference-finding program, and drafting the multi-hop questions. The rule for a fair recall number at the end of this section also stays. The rest of this section is kept as a record of the first plan.
 Ezra asked for a hand-validated list of references made by reading, so that the checking can start now and be done little by little.
 - What it is: Claude read all three handbook parts and listed every sentence that may point to another section. Ezra checks each one in a review page (Correct, Wrong target, Not a reference) and adds the ones Claude missed.
 - Review page: the artifact "Handbook Reference Review" (https://claude.ai/artifact/5GBYLEDPMRHVHfo6nbyuqZ). Answers are saved in the artifact, so the review can continue on any device. The button at the bottom copies everything as CSV. When the review is done, save it as data/gold_references.csv.
@@ -80,6 +80,16 @@ Not part of the current plan. No coding session should start this on its own.
 13. No hand edits to the chunk data (decided Nov 16, after T1). The rules in the code decide the headings and the text. What they miss is reported as a limitation. First case: conduct Section 3 keeps an empty heading, because its heading runs into the sentence with no period. This costs nothing in T3 so far. The only reference to Section 3 is "in accordance with section 3 of these rules" in Section 26, which is found by its number.
 14. No bge query prefix (decided Nov 16, after T1). Questions are embedded as they are, without "Represent this sentence for searching relevant passages: ". The model makers say version 1.5 retrieves well without it, and leaving it out keeps the setup simpler. The paper should say that no prefix was used.
 15. Term mentions are not counted as references (decided Nov 19). A term mention is when a section only uses a term that another section explains, with nothing pointing to it, like "apply for leave of absence". In this study an implicit reference needs a pointing phrase, like "in accordance with the rules on Dismissal". The paper has to say this, because the proposal defines an implicit reference more widely ("through a term or topic defined somewhere else"). Term mentions are counted separately and the paper gives the rough count. They are also a future work idea. The reasons are in docs/NOTES.md, section 8.
+16. The gold reference list is made by a model sweep, task T2c (decided Nov 19). It replaces the claude.ai review page.
+    - Order: chunking first (T2a, T2b), then the sweep, because the sweep reads sections by id.
+    - It is a plain script that calls the Claude API. It is a fixed set of steps, so it does not use subagents.
+    - Two different models, with the stronger one judging: Claude Sonnet 5.5 reads, Claude Opus 5.5 evaluates.
+    - The reader lists everything that might be a reference. The evaluator judges every record the reader outputs, term mentions too.
+    - Ezra is okay with the API cost. If the trial run in T2c shows the full run costs too much, the fallback is Claude Haiku 5.5 as reader and Claude Sonnet 5.5 as evaluator.
+    - Ezra checks a sample by hand, including a sample of the items the evaluator accepted. The sample sizes are set when the counts are known.
+    - The sweep makes the answer key only. It is used to see how many of the real references the regex and fuzzy matching program found. The reference graph still comes from that program.
+    - What a reference is, the labels and the examples are in docs/reference-definition.md. Ezra checks that file before the sweep runs.
+    - On hold: how, and whether, the paper describes the sweep. Ezra asks Ma'am Ambita first.
 
 ## Tasks
 
@@ -146,6 +156,20 @@ Not part of the current plan. No coding session should start this on its own.
 - From the proposal (Section 2.3): the splitting is done by pattern on the headings, not by hand. Each chunk keeps its heading, its part of the handbook, and a unique ID.
 - Added Nov 16, after T1: start from rag/src/t1_conduct_baseline.py. Remove footnotes the same way (by font size, after checking the font sizes of each part first, because they may differ from the conduct pages) and list them with the chunk they fall in. Do not fix headings or text by hand (decision 13). If a rule cannot find a heading, leave it empty and report it.
 - Added Nov 16: the review page found these counts by heading, which can be used as a check: conduct rules 28 sections, Anti-Sexual Harassment Code 33 sections, fraternity rules 34 sections in 8 rules, RA 8049 rules 17 sections numbered straight through its 4 rules, Academic Information 28 main headings.
+
+### T2c. Gold list sweep (about 2 h, after T2b, before Nov 25)
+- Added Nov 19 (decision 16). It makes the answer key that T3 uses for recall and T5 uses for drafting questions.
+- Needs first: outputs/chunks.json from T2b, docs/reference-definition.md checked by Ezra, and ANTHROPIC_API_KEY in .env. If one of these is missing, stop and tell Ezra.
+- Do: one script, src/t2c_gold_sweep.py, with two steps.
+  1. Reader. For each chunk, one call to Claude Sonnet 5.5 (`claude-sonnet-5-5`). It gets docs/reference-definition.md, the list of all chunk ids with their headings, and the text of that chunk. It returns a list of records: source_id, quote, target_id, label, note.
+  2. Evaluator. For each record, one call to Claude Opus 5.5 (`claude-opus-5-5`). It gets docs/reference-definition.md, the record, the full text of the source chunk and the full text of the target chunk. It returns a verdict and a short reason. The verdicts are in the definition file.
+- Use the anthropic package that is already in requirements.txt, with structured outputs, so every reply is valid JSON in the fields above. Check the current SDK documentation for the exact calls. Do not write them from memory.
+- The script also checks by itself that each quote really appears in its source chunk and that each target_id is a real chunk id, and marks the records that fail.
+- Keep the two model names as two constants at the top of the script, so they can be changed in one place (see the fallback in decision 16). The first part of every call is the same text (the definition file and the id list), so prompt caching may be used to lower the cost, but only if it stays simple.
+- Cost: first run it on 5 chunks only. Show Ezra the records, the token counts and the estimated cost of the full run, and wait for Ezra's OK before the full run. Never print or commit the API key.
+- Output: outputs/gold_review.csv with one row per record: the reader's fields, the two automatic checks, the evaluator's verdict and reason, and two empty columns for Ezra (ezra_verdict, ezra_note). Also print the number of records per label and per verdict.
+- Done when: every chunk was read, every record has a verdict, the CSV exists, and the counts are in STATUS.md.
+- After the task, by hand (Ezra): check the records in outputs/gold_review.csv as agreed in decision 16. The checked list is then saved as data/gold_references.csv. Its rows already have chunk ids, so the step in T3 that matches gold rows to chunks by their quoted sentence is not needed.
 
 ### T3. Reference graph (about 2 h, Nov 19 or Nov 25)
 - Input: outputs/chunks.json.
