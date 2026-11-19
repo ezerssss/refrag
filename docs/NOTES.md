@@ -38,13 +38,43 @@ Nov 16 evening:
 Nov 16, after T1 (commit `0a7e9ce`):
 - The main session checked T1. All "Done when" checks hold: 28 chunks with ids conduct-1 to conduct-28, conduct-2 starts with "Specific Misconduct.", conduct-25 starts with "Sanctions", and the CSV files exist. An extra check of the font sizes on the conduct pages shows a clean split: 530 lines at 11 pt (body), 26 lines at 8 or 9 pt (footnotes), 2 lines at 18 pt (title).
 - Ezra's four decisions after T1 are in the plan as decisions 11 to 14: the baseline is judged on the full index and questions are written like a student would ask, footnotes are removed, no hand edits to the data, and no bge query prefix.
-- T1 result to remember: on the 28 conduct sections, the baseline already gets conduct-2 and conduct-25 in the top 3 for all 5 penalty questions. See risk 2 in section 5.
+- T1 result to remember: on the 28 conduct sections, the baseline already gets conduct-2 and conduct-25 in the top 3 for all 5 penalty questions. See risk 2 in section 6.
 
 Nov 17:
 - T2 is split into two sessions. T2a is the whole University Policies part (the conduct rules again plus the other rule sets). T2b is Academic Information and Support Services, then the full `chunks.json`. The main session checks T2a before T2b starts.
 - T2b also runs the 5 penalty questions from T1 on the full index and saves the ranks (`outputs/t2_baseline_full.csv`). This is the check that decision 11 waits for.
 
-## 3. What the course requires
+Nov 19:
+- State of things: T2a has not been run yet, so chunking is one day behind the plan. This is fine as long as T2a and T2b are done before Nov 25.
+- The gold reference review has not started. It is not needed for T2a, T2b or the T3 code. It is needed by Nov 25, for drafting the multi-hop questions in T5 (one question per link marked Correct). It is also needed for the extractor's recall and for open decisions 4, 8, 9 and 10.
+- Decided by Ezra: term mentions are not counted as references. They are counted separately, and the paper gives the rough count. This is decision 15 in the plan.
+- Ezra plans to redo the gold reference list with a model sweep. See section 3. The design is not final.
+- Ezra wants findings and decisions logged in the repo so they can be looked up later. Where they go: decisions about the tasks go in the plan under "Decided", with a number. This section keeps a dated log of everything settled. Section 8 keeps material for the paper.
+
+## 3. The gold list sweep (Ezra's plan, Nov 19, design not final)
+
+Why: checking the list by reading everything is not sustainable for Ezra. The old list also has gaps. It was made in one read in a claude.ai chat, it saves references by heading and not by chunk id, sections with no candidate were not all read in full, and it lives in a claude.ai page and not in this repo.
+
+Ezra's design:
+- A reader (Haiku) looks at each section and lists the references it finds. Each one is a record with the source section id, the quoted text, the target section id, and a label: explicit, implicit or term.
+- Each label has a clear definition and a few examples: a clean one, an unclear one, and a wrong one.
+- An evaluator (Sonnet) gets the definition, the source section and the target section. It says if the reference is correct. If not, it says why.
+- Ezra reviews what the evaluator does not accept.
+
+The main session's view (given to Ezra on Nov 19):
+- Worth doing, and better than the old review page. Every section gets read, the output has chunk ids, and the written definition is needed for the paper anyway.
+- It cannot be the very next step. It reads sections by id, and the sections come from chunking (T2a and T2b). What can start now is the definition of a reference with its examples.
+- Suggested changes:
+  1. Make it a plain script that calls the Claude API once per section, not Claude Code subagents. The steps are fixed, so nothing needs an agent. A script is in the repo, the prompts and the model ids are fixed in it, and the paper can describe it.
+  2. Cost is small either way. Rough estimate: about 184 reader calls and a few hundred evaluator calls, a few US dollars in total at Nov 2026 prices (Haiku 5.5 at $0.10 in and $0.50 out per million tokens, Sonnet 5.5 at $2 and $10). So the reader model should be picked for quality, not for price. The batch API is not worth the extra code at this size.
+  3. The evaluator only catches wrong candidates. It never sees what the reader missed. So the reader should list anything that might be a reference, and Ezra reads a small random sample of sections in full (for example 15) to see what was missed.
+  4. Ezra checks everything the evaluator did not accept, plus a random sample of what it accepted (for example 20). The paper then says: drafted by a model, checked by a second model, and N items checked by one person.
+  5. The sweep makes the answer key only. The reference graph still comes from the regex and fuzzy matching program, as the proposal says. The proposal also says that reference expansion adds no LLM calls when building the index. Using the sweep's output as the graph would be a different study.
+- What it does not replace: the proposal promises that Ezra checks every edge the program extracts. That stays. An extracted edge that is already confirmed in the gold list does not need a second check.
+- What it changes: the API key is needed earlier than T5. The proposal lists the Claude API for drafting questions and demo answers, so the paper has to say it was also used to draft the gold list. The count of term mentions for the paper can come from the sweep, which is better than the unchecked 73.
+- Waiting on Ezra: the order (chunking first), script or subagents, and whether the main session drafts the definition.
+
+## 4. What the course requires
 
 Taken from the two guides in `paper/guides/`. Those files are not in git and may go missing, so the important parts are copied here.
 
@@ -77,7 +107,7 @@ Paper presentation (Nov 27, 10:00 am, on Laksono and Rijati): 5 minutes, then 5 
 2. Was the methodology sound? Why or why not?
 3. Does the methodology fit the objectives?
 
-## 4. How (b) can beat (c), and when it cannot
+## 5. How (b) can beat (c), and when it cannot
 
 This is the part of the design to understand best, because the main result depends on it. It assumes k = 5, m = 3, and that open decision 2 goes the proposed way (when there are fewer than 3 neighbours, the empty slots are filled with the next most similar sections).
 
@@ -94,10 +124,10 @@ What follows from this:
 - If the top 5 have no neighbours at all, (b) and (c) return the same 8 sections. The graph is small, so this will be true for most questions. Expect many ties. That is the "no effect on single-hop questions" hypothesis, and it also means the significance test runs on only a few questions that differ.
 - The size of the effect depends on where the second needed section ranks. That is why T1 saves the rank of conduct-2 and conduct-25.
 
-## 5. Risks, biggest first
+## 6. Risks, biggest first
 
 1. **The explicit result may rest on one link.** Of about 50 "Section N" mentions in the handbook, about 13 are the same link (conduct Section 25 to Section 2), and there are only about a dozen distinct section-to-section links. The multi-hop explicit questions could end up being the same pair of sections asked many ways. What to do: spread the questions over as many different links as the gold list gives, and report how many different links the questions cover.
-2. **No room to show an effect.** See section 4. If the second needed section already ranks in the top 8, the graph adds nothing.
+2. **No room to show an effect.** See section 5. If the second needed section already ranks in the top 8, the graph adds nothing.
    - T1 (Nov 16) gave the first signal, and it points this way. On the 28 conduct sections, conduct-2 and conduct-25 are both in the top 3 for all 5 penalty questions. So the main example of the proposal ("penalty for cheating" finds Section 2 but misses Section 25) did not happen here.
    - Why it is not final: the index had 28 sections, and Section 25 was the only one about penalties. The full handbook has other sections about penalties (the Anti-Sexual Harassment Code, the fraternity rules, the academic rules on dismissal), and they will compete with it. The rank can only stay the same or get worse.
    - Why it may hold anyway: every question asks for a "penalty", "punishment" or "suspension", and Section 25 is full of those words. Even "What happens to a student caught gambling on campus?", which has no penalty word, put Section 25 at rank 2.
@@ -109,7 +139,7 @@ What follows from this:
 
 About implicit references: the gold list has 26 named-rule candidates, 7 of them likely. That helps the number of implicit questions. But the graph only has what the program extracts. Some targets cannot be found by matching headings, for example conduct Section 28 has no heading, and some references name a whole rule set. So more implicit references in the handbook does not mean the same number of implicit edges. T3 will show the real count.
 
-## 6. Laksono and Rijati (2026): facts to reuse
+## 7. Laksono and Rijati (2026): facts to reuse
 
 The main session read this paper up to the first results table (Table II). The later parts (the extra ablation and the discussion) were not read in full, so check those before quoting them.
 
@@ -143,7 +173,25 @@ Weak points, useful for the review part of the paper presentation and for showin
 - One law, 63 articles, 40 questions, one validator, and no check of the text against the official version. They say themselves it is a proof of concept.
 - Answer quality was not evaluated.
 
-## 7. Small things worth remembering
+## 8. Material for the paper
+
+Things worked out in the main session that can go into the paper. Each one says which part it is for.
+
+### Term mentions as future work (for the Conclusion, "future work", 5 points)
+
+Worked out with Ezra on Nov 19.
+
+- What a term mention is: a section uses a term that another section explains, with nothing that points to it. The example in the plan is "apply for leave of absence". There is no section number and no phrase like "in accordance with" or "as provided in".
+- Ezra's point: if these could be linked correctly, they could help the search that follows references. That is right. A correct link helps no matter what kind it is.
+- Why they do not help in this study, two reasons:
+  1. The program that finds references looks for a section number or a pointing phrase. A term mention has neither, so the link never gets into the reference graph, and the search has nothing to follow.
+  2. They could be found by looking for any section's heading anywhere in another section's text. But headings like "Registration" or "Grades" appear all over the handbook, so most sections would be linked to many others. When nearly everything is linked, "the 3 most similar linked sections" is almost the same as "the next 3 most similar sections". The search that follows references then returns about the same sections as plain search with 8, and there is no difference left to measure. A link only helps when links are rare enough to mean something.
+- How to say it as future work: find a way to link term mentions that keeps only the useful ones. For example, link a term only to the section that defines it, or only when the term is rare in the handbook.
+- Also for the Methodology: the proposal defines an implicit reference as pointing "indirectly through a term or topic defined somewhere else". Read word for word, that covers term mentions. If they are left out, the paper has to say that an implicit reference in this study needs a pointing phrase.
+
+Where the number 73 comes from: the plan's "Gold reference list" section. On Nov 16 a claude.ai session read the three handbook parts and listed 128 candidates, 73 of them term mentions. Nobody has checked this count. If the paper uses it, it should say "about 70, from a first read, not checked one by one".
+
+## 9. Small things worth remembering
 
 - Printed page N of the handbook is PDF index N + 4. (From T0, also in STATUS.md.)
 - `get_text()` sometimes puts each word of a justified line on its own line. Join lines with spaces before any regex or fuzzy matching. (From T0.)

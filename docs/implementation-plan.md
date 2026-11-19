@@ -18,6 +18,7 @@ Scope is fixed by the approved proposal. Do not add anything from the CUT list i
 - These rough counts are replaced by the full read on Nov 16 afternoon. See "Gold reference list" below.
 
 ## Gold reference list (decided Nov 16 afternoon)
+Note, Nov 19: Ezra plans to redo this list with a model sweep over the chunks, in place of the review page below. The design is not final. See docs/NOTES.md, section 3. Until it is final, the text below stays as it was.
 Ezra asked for a hand-validated list of references made by reading, so that the checking can start now and be done little by little.
 - What it is: Claude read all three handbook parts and listed every sentence that may point to another section. Ezra checks each one in a review page (Correct, Wrong target, Not a reference) and adds the ones Claude missed.
 - Review page: the artifact "Handbook Reference Review" (https://claude.ai/artifact/5GBYLEDPMRHVHfo6nbyuqZ). Answers are saved in the artifact, so the review can continue on any device. The button at the bottom copies everything as CSV. When the review is done, save it as data/gold_references.csv.
@@ -50,7 +51,7 @@ Ezra asked for a hand-validated list of references made by reading, so that the 
 4. How many implicit questions are possible. Wait for the validated gold list. The full read found 26 named-rule candidates (7 likely), which is more than the two links found by the first text search, so the implicit group may be large enough to test.
 6. The fuzzy-match threshold. Ezra picks it during T3 from outputs/implicit_candidates.csv, before any retrieval condition is run.
 7. Whether to use the form-reference fallback below. Decide on Nov 25, after the T3 edge check.
-8. Whether term mentions count as implicit references. Claude's suggestion: no. Count explicit, positional and named rule as references, and report term mentions as a separate count, because the patterns were never meant to catch them. Ezra decides after reviewing some.
+8. Decided on Nov 19. See decision 15.
 9. What to do with references that name a whole rule set (finding 5) and with references that have more than one target section.
 10. Whether to add the missing explicit forms (cross rule set, page numbers) to the regex. Cost: about 30 minutes in T3. If added, say in the paper that they were added after the gold list was seen.
 
@@ -78,6 +79,7 @@ Not part of the current plan. No coding session should start this on its own.
 12. Footnotes are removed from all chunks (decided Nov 16, after T1). The paper says that footnotes were dropped, and that one of them had real content: "For U. P. Visayas, cases of cheating will go directly to the Student Disciplinary Tribunal (SDT)" (footnote of conduct Section 25).
 13. No hand edits to the chunk data (decided Nov 16, after T1). The rules in the code decide the headings and the text. What they miss is reported as a limitation. First case: conduct Section 3 keeps an empty heading, because its heading runs into the sentence with no period. This costs nothing in T3 so far. The only reference to Section 3 is "in accordance with section 3 of these rules" in Section 26, which is found by its number.
 14. No bge query prefix (decided Nov 16, after T1). Questions are embedded as they are, without "Represent this sentence for searching relevant passages: ". The model makers say version 1.5 retrieves well without it, and leaving it out keeps the setup simpler. The paper should say that no prefix was used.
+15. Term mentions are not counted as references (decided Nov 19). A term mention is when a section only uses a term that another section explains, with nothing pointing to it, like "apply for leave of absence". In this study an implicit reference needs a pointing phrase, like "in accordance with the rules on Dismissal". The paper has to say this, because the proposal defines an implicit reference more widely ("through a term or topic defined somewhere else"). Term mentions are counted separately and the paper gives the rough count. They are also a future work idea. The reasons are in docs/NOTES.md, section 8.
 
 ## Tasks
 
