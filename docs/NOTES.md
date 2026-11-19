@@ -9,6 +9,29 @@ Where things live:
 
 If a note here turns into a decision about the tasks, it moves to the plan.
 
+## 0. Where things stand (update this every time something changes)
+
+Last updated: Nov 19, evening.
+
+- Done: T0 (repo), T1 (conduct rules chunked, baseline on 28 sections).
+- Running now: T2a (chunking the University Policies part), started by Ezra on Nov 19 in a task session.
+- Next, in order: check T2a. Then T2b (Academic Information and Support Services, full chunks file, baseline on the full index). Then T2c (the gold list sweep). Then T3 (the reference-finding program).
+- Ezra's to-do: read `docs/reference-definition.md` before T2c. Put the API key in `rag/.env` before T2c. Ask Ma'am Ambita about the sweep (section 1, item 2).
+- Everything in the plan and in this file is committed and pushed, up to decision 17.
+- Dates that do not move: Nov 24 informal progress report, Nov 26 slides for the paper presentation, Nov 27 paper presentation, Dec 1 informal progress report, Dec 4 final presentation and report.
+
+How the main session works when a task comes back:
+1. Read the task's entry in `docs/STATUS.md`, the output files, and the script.
+2. Check every "Done when" line of the task in the plan against the real files. Run at least one check of its own that the task session did not run.
+3. Say plainly what the result means for the project, good or bad.
+4. Write Ezra's decisions into the plan (numbered, under "Decided") and log them in section 2 of this file.
+5. Give the next step with the exact prompt for the next task session.
+
+How to talk to Ezra (also in the memory notes):
+- Plain words. No plan labels like "(b)", "the extractor" or "open decision 8" without saying what they are.
+- Reply in this order: answer Ezra's points, what was written or changed, the next step, and last a short numbered list of what is needed from Ezra, each with a recommendation.
+- Ask before every commit and every push, with the file list and the message.
+
 ## 1. Waiting on Ezra
 
 1. **Repo visibility.** The paper must have the GitHub link and the dataset link as footnotes. `CLAUDE.md` says the repo stays private. This has to be settled before Dec 4.
@@ -19,13 +42,8 @@ If a note here turns into a decision about the tasks, it moves to the plan.
    - Something to bring to her: the proposal already says a language model drafts the test questions and the researcher checks each one. The sweep is the same idea for the references.
    - If she says no: the recall number can be left out of the paper. The proposal only promises precision, which comes from Ezra's check of the extracted edges. The sweep would then be used only to help draft questions, which Ezra checks one by one anyway.
 3. **Check `docs/reference-definition.md`.** It is the instruction text for the sweep. Part 6 lists six choices the main session made in the draft.
-4. **Sample sizes for the hand check of the sweep.** Ezra's point (Nov 19): a fixed number like 15 is not enough if there are 200 items. The sample has to be big enough to stand for the whole group. The main session proposed the rule below. Ezra has not confirmed it yet.
-   - Records that count as references (explicit and implicit, accepted by the evaluator): check all of them. These are what the recall number is computed on, and there should only be a few dozen. The proposal already promises a full check for the questions and for the extracted edges, so this matches.
-   - Term mentions: check a random sample. The size comes from the usual sample size formula for a share (Cochran's formula, with the correction for a small group), at 95% confidence and a margin of plus or minus 10 points. That gives 34 out of 50, 50 out of 100, 66 out of 200, and 81 out of 500.
-   - Missed references: read 30 random sections in full. If no missed reference is found in 30, the "rule of three" says that at most about 10% of sections have one (3 divided by 30), with 95% confidence. If some are found, report how many.
-   - The script picks the random samples with a fixed seed, so the same sample can be drawn again.
-   - The paper reports each sample size and what was found in it.
-   - Before these go in the paper, the main session checks the exact sources to cite for the formula and the rule of three.
+4. **Sources for the sample size rule.** The hand check rule is decided (decision 17 in the plan). Ezra's point behind it: a fixed number like 15 is not enough if there are 200 items, so the size has to depend on the size of the group. Still to do, by the main session and before the paper is written: find the exact sources to cite for Cochran's formula and for the rule of three. Not needed from Ezra.
+5. **How the multi-hop question groups are defined (for T5).** Not discussed with Ezra yet. The main session's view: a question belongs to the explicit or implicit group by the kind of reference in the gold list, not by whether the program found that reference. That way the test also includes links the program missed, which is what the second research question is about (links have to be found correctly before they can help).
 
 ## 2. Log of what was settled in the main session
 
@@ -63,6 +81,8 @@ Nov 19:
 - Decided by Ezra: the gold reference list is redone with a model sweep. This is decision 16 in the plan, and the task is T2c. Chunking comes first. It is a script with API calls, not subagents. Sonnet 5.5 reads and Opus 5.5 evaluates, because Ezra wants the evaluator to be the stronger model and not the same model as the reader. The reader lists everything that might be a reference. Ezra checks samples by hand, of the accepted items too. The sweep is only the answer key. See section 3.
 - On hold: saying in the paper that the Claude API was used for the gold list. Ezra consults Ma'am Ambita first. See section 1.
 - The main session drafted `docs/reference-definition.md`, with real sentences from the handbook as examples. Ezra has not checked it yet.
+- Decided by Ezra: the hand check rule for the sweep. All explicit and implicit records, a sample of term records sized by Cochran's formula, and 30 chunks read in full. This is decision 17 in the plan.
+- T2a was started by Ezra in a task session on the evening of Nov 19.
 - Decided by Ezra: the evaluator judges everything the reader outputs, term mentions too. Ezra is okay with the API cost. If the trial run on 5 chunks shows the full run costs too much, the fallback is Haiku 5.5 as reader and Sonnet 5.5 as evaluator. The stronger model still judges.
 - Ezra wants findings and decisions logged in the repo so they can be looked up later. Where they go: decisions about the tasks go in the plan under "Decided", with a number. This section keeps a dated log of everything settled. Section 8 keeps material for the paper.
 

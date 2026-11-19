@@ -90,6 +90,12 @@ Not part of the current plan. No coding session should start this on its own.
     - The sweep makes the answer key only. It is used to see how many of the real references the regex and fuzzy matching program found. The reference graph still comes from that program.
     - What a reference is, the labels and the examples are in docs/reference-definition.md. Ezra checks that file before the sweep runs.
     - On hold: how, and whether, the paper describes the sweep. Ezra asks Ma'am Ambita first.
+17. How Ezra checks the sweep by hand (decided Nov 19). The size of each check depends on the size of the group, so that the sample can stand for the whole group.
+    - Explicit and implicit records: Ezra checks all of them, whatever the evaluator said. This includes records that the evaluator moved to one of these two labels. They are what the recall number is computed on.
+    - Term records: Ezra checks a random sample, drawn from all term records. The size comes from Cochran's sample size formula with the correction for a small group, at 95% confidence and a margin of plus or minus 10 points. With n0 = 1.96 x 1.96 x 0.25 / (0.10 x 0.10) = 96.04 and N records, the size is n0 / (1 + (n0 - 1) / N), rounded up. That is 34 for 50 records, 50 for 100, 66 for 200 and 81 for 500.
+    - Missed references: Ezra reads 30 random chunks in full and notes any reference that is not in the sweep's output. If none is found, the rule of three says at most about 10% of chunks have a missed reference (3 / 30), with 95% confidence. If some are found, the number is reported.
+    - The samples are drawn by the script with a fixed random seed, so the same sample can be drawn again.
+    - The paper reports each sample size and what was found. The sources to cite for the formula and the rule of three still have to be checked.
 
 ## Tasks
 
@@ -167,7 +173,8 @@ Not part of the current plan. No coding session should start this on its own.
 - The script also checks by itself that each quote really appears in its source chunk and that each target_id is a real chunk id, and marks the records that fail.
 - Keep the two model names as two constants at the top of the script, so they can be changed in one place (see the fallback in decision 16). The first part of every call is the same text (the definition file and the id list), so prompt caching may be used to lower the cost, but only if it stays simple.
 - Cost: first run it on 5 chunks only. Show Ezra the records, the token counts and the estimated cost of the full run, and wait for Ezra's OK before the full run. Never print or commit the API key.
-- Output: outputs/gold_review.csv with one row per record: the reader's fields, the two automatic checks, the evaluator's verdict and reason, and two empty columns for Ezra (ezra_verdict, ezra_note). Also print the number of records per label and per verdict.
+- Output: outputs/gold_review.csv with one row per record: the reader's fields, the two automatic checks, the evaluator's verdict and reason, a column that says if the row is in Ezra's check (decision 17), and two empty columns for Ezra (ezra_verdict, ezra_note). Also print the number of records per label and per verdict.
+- Also output: outputs/gold_sections_to_read.csv with 30 random chunk ids for Ezra to read in full (decision 17). Use one fixed random seed for this and for the term sample, and write the seed in STATUS.md.
 - Done when: every chunk was read, every record has a verdict, the CSV exists, and the counts are in STATUS.md.
 - After the task, by hand (Ezra): check the records in outputs/gold_review.csv as agreed in decision 16. The checked list is then saved as data/gold_references.csv. Its rows already have chunk ids, so the step in T3 that matches gold rows to chunks by their quoted sentence is not needed.
 
