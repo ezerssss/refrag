@@ -1,0 +1,112 @@
+page,what
+18,"Nested lettered lists with hanging indents and medium-bold inline terms (New First-Year:, Sophomore:) that look like headings but are not."
+20,"A long Google Drive link breaks over two lines inside a lettered list item under CLASSIFICATION OF STUDENTS, so the URL text is split."
+22,An indented italic pledge in quotes sits inside the ADMISSION text.
+23,Italic subheading Validation of Advance Credits inside ADMISSION; a program might take it for a new heading.
+24,"Three-column table of core GE courses (course number, title, units) with no ruled lines; row and column order can mix."
+25,Italic subheading Proficiency Examination in Physical Education (PEPE) inside the PE chunk; numbered list with hanging indents.
+27,"Online Enrollment Flowchart: a picture full of words (lanes STUDENT, PROGRAM ADVISER, OCS / DIVISION STAFF, SCHOLARSHIP STAFF, CASHIER; steps 1-11), then a footnote starting with * under it; picture words and footnote are not chunk text."
+28,Italic subheadings Free Tuition Policy (end of REGISTRATION) and Within the University (start of CROSS-REGISTRATION) sit right around a main heading.
+29,Italic subheadings To another Institution and From another Institution inside CROSS-REGISTRATION.
+32,"Grading scale printed as two side-by-side columns (1 to 2.25 left, 2.5 to INC right) with no lines; reading by row or by column gives a different order. The left column prints 2.25 - Very Good where 1.75 is expected (handbook typo)."
+34,"Italic subheadings University Scholarship and College Scholarship, and an underlined italic subheading Additional Requirements for Honorific Scholarships that looks like a main heading because it is underlined."
+35,Main heading SCHOLASTIC DELINQUENCY carries a raised footnote mark 1; below it a decision tree picture full of words (with a bold caption) fills the page; footnote [1] OVPAA MEMORANDUM NO.: 2023-55 at the bottom after a short rule.
+36,"Run-in headings Warning., Probation., Dismissal., Permanent Disqualification. are italic (not bold) at the start of indented paragraphs; unlabelled indented paragraphs follow Dismissal and Permanent Disqualification."
+37,"Unlabelled paragraphs about INC, grade 4 and readmission follow Permanent Disqualification with no heading, so they fall into that run-in chunk; a sentence in parentheses (NOTE: ...) breaks over the page into p38."
+40,Two-column deadline table (As of the end of the ... / day before ...) with labels wrapped over two lines; the table is split by the page break into p41.
+41,"Rest of the deadline table at the top, then a small italic table of Latin honors with grades (Summa cum laude 1.20 ...)."
+42,"Nested list a./b. with roman items i., ii., ii. (the third item is misnumbered ii.); italic subheading Additional Rules followed by bullets."
+43,A bullet continues from p42 with an indented a./b./c. list and an indented paragraph inside it; italic subheading Academic Costumes inside COMMENCEMENT EXERCISES.
+44,"Last page of the part, mostly blank after ACADEMIC EXCELLENCE AND CLASSROOM METHODS; the next part title is on p45."
+45,Part title box and office heading A. sit above the first service heading; three heading levels start on one page.
+48,"Table of tuition discount levels (UP Baguio, Cebu, Mindanao, Pampanga, Visayas) with merged cells and shaded empty cells."
+49,"Second tuition discount table (UP Diliman, Los Banos, Manila) at the top of the page, with multi-line cells."
+50,Numbered list with nested bullet lists under SLAS Online Application.
+53,"Centered italic list titles ""A. UP-FUNDED SCHOLARSHIPS"" and ""B. GOVERNMENT SCHOLARSHIPS"" look like office headings ""A."" and ""B."" but are not; numbered lists with bullets."
+54,"Centered italic ""C. PRIVATE SCHOLARSHIPS"" looks like office heading C.; list numbering skips (7 then 9, 1 then 3)."
+55,Long numbered list of private scholarships with bullets; one bullet in smaller print.
+56,Numbered scholarship list with bullets and an indented paragraph in parentheses under a bullet.
+57,Numbered scholarship list with bullets and dash sub-lists; some bullets in smaller print.
+59,RESIDENTIAL SERVICES starts at the top of the page; dorm names in italics run through the paragraphs.
+60,"Two-column table of dormitory managers (dorm name left, name, address, phone and email stacked right); reading row by row vs column by column gives different text."
+62,Health contact details as an indented list with nested sub-items and linked email addresses; much of the page is blank.
+64,Lettered policy list (a. to d.) with long URLs inside the text; list continues on the next page.
+65,"Bullets carried over from page 64, then two pictures (Web and Online Services, Ways to Access eBooks) whose labels and captions are part of the picture, not text."
+66,"Online Assistance icons with captions and the Email Addresses table are both pictures; only the italic and underlined headings are text, so the library chunk ends on the heading Email Addresses."
+67,"Office heading D. runs over two lines; underlined capital subheadings (VISION, MISSION, PROGRAMS) look like the OSA service headings but are not in the table of contents; nested bullet and numbered lists."
+69,Underlined capital subheading LEARNING SPACES AND SERVICES looks like a service heading but stays inside the TLRC chunk.
+71,"Centered underlined two-line heading (D.I.WA.TA ...) and underlined OTHER INITIATIVES:, both inside the TLRC chunk."
+72,Staff list in capitals (names with job titles) and a boxed block of contact details at the bottom of the page.
+73,"Office heading E. then underlined capital subheadings (VISION, MISSION, OBJECTIVES) that stay inside the chunk."
+74,"Underlined subheadings MAJOR THRUSTS and EXTENSION, ADVOCACY AND NETWORKS with bullet lists; italic word inside a heading line."
+76,"Bullet lists, a two-line plain heading (WINFISH), and underlined OTHER SERVICES: list running to the page bottom."
+77,"Staff names in capitals followed by job titles in smaller print, and contact lists; last page of the part."
+78,"Next part begins with a boxed document title; there is no printed part title ""University Policies and Guidelines for Students"" on the page (it may be a picture)."
+78,Whole document with a boxed subheading (Rights of Students) in the middle and lettered lists that wrap onto a second line.
+80,Document title has a * footnote mark; a long footnote on the approval history sits after a short rule at the bottom of the page.
+81,"Three footnotes (*—, **, ***) sit between the body and the start of Section 5, which begins on the last line below the footnotes; item l has an inline [*—] mark; Section 3 has no clear heading end."
+82,Section 10 starts on the last line right above the footer with no blank line before it; italic Latin words (motu proprio).
+86,"Section 25 heading is 'Sanctions*' with a footnote mark and no period; nested lists (a. then 1., 2.); two footnotes at the bottom."
+87,Deeply nested lists whose indentation does not match the logic (item i. is indented under h.2); a footnote on STFAP at the bottom.
+88,"Third-level list (a) to (e) under item 3, then a paragraph indented under it, then back to lettered items j. and k."
+89,Inline footnote mark *— after 'stolen property.'; the footnote (Sections 25(a) to 25(l)) sits at the bottom under Section 26.
+91,Section 28 ends the conduct rules; a boxed title of a new document follows mid-page with a * footnote at the bottom; subheading 'A. Power of ...' is not a numbered section.
+92,Two documents on one page: end of the Special Power text and a boxed title of the next document mid-page; long italic quoted paragraphs.
+94,Document title followed by a centered approval line in parentheses that is neither title nor body; section labels and headings are in italics and end with a period and a dash.
+95,Lettered definitions with hanging indents; Section 4 heading ends with a dash and runs straight into the list.
+97,"Section 5 heading stands alone on its line, followed by a blank line before its text."
+98,"Nested lists (lettered offense groups with numbered items) inside Section 7, continuing on the next page."
+100,Lettered list with a numbered sublist under (b) that runs onto page 101.
+103,Section 16 heading stands alone; its body is lettered run-in subheadings ((a) How Commenced. –) that look like section headings but are not.
+104,"Run-in lettered subheadings (Interview, Notices, Response to Report, Prima Facie Determination) inside Section 16, with a numbered list running onto page 105."
+108,"Run-in lettered subheadings (Quorum, Prohibited Pleadings) inside Section 21 that look like headings; these continue to page 110."
+111,Table-like layout of penalties: offense level then '1st offense – ...' with wrapped text aligned in a second column.
+112,"Section 24 label and heading are not italic, unlike every other section in this document; indented lettered lists."
+113,Section 27 has a paragraph with no blank line before 'Any person who violates...'.
+114,Section 30 heading runs into a dash with no space ('Requirement.–'); the document ends on this page.
+115,"Document title in a black box, then an approval line in brackets under it; footnote at the bottom (*UPV Dean of Students is now ...) whose mark sits on ""Dean of Students*"" in the body."
+116,"Two numbered lists, one with italic subheadings and one indented list with items that wrap over two lines."
+117,"Footnote at the bottom after a rule line (*The Office of Student Personnel Services ...), mark on ""Office of Student Personnel Services*"" in the body."
+119,"Deeply nested lists: lettered items, numbered items, italic a) b) subheadings and (1) (2) items with hanging indents."
+120,"Nested (1) (2) items with an indented paragraph inside item (1), then a centred part heading and a numbered list."
+122,"Document ends with a ""Note:"" paragraph in smaller print with a hanging indent at the bottom of the page; it looks like a footnote but has no rule line or mark and is part of the document."
+123,"Title in a black box with an approval line under it; outline numbering I.1, I.2, I.2.a with hanging indents, and run-in labels like ""I.3 Platform for Service Delivery - Online and face-to-face""."
+124,"Outline items III.1.a to III.4.c with hanging indents; III.3.b has no space after its label (""III.3.b.Off-campus"")."
+125,Two web links (Facebook and Twitter) printed underlined; rest of the page is blank.
+126,"Whole page is three bullet lists under plain headings; some items have italic notes in brackets like ""(if any)""."
+127,"Document title in a black box with a footnote mark on its last word, an approval line under it, and a footnote at the bottom after a rule line (*The Rules and Regulations on Student Conduct and Discipline ...)."
+128,"Centred chapter title ""Rule I - Actionable Misconduct and Penalties"" in the middle of the page, with a plain paragraph between it and Section 1; Section 1 label is italic and followed by "" - "" with no heading; lettered and numbered lists."
+129,Lettered items B to E with hanging indents and indented paragraphs that belong to item C.
+131,"""Section 2."" stands alone on its own line with no heading and no dash; its text starts on the next line with ""A.""."
+133,"Two centred chapter titles (Rule II and Rule III) in the middle of the page, between sections."
+134,"Centred chapter title (Rule IV) in the middle of the page; ""in flagrante"" in italics inside Section 2 of Rule III."
+136,"Lettered list A to M; footnote at the bottom (*Section 7 is adopted from ...) with its mark on ""prohibited:*""; centred chapter title (Rule V) mid-page."
+137,"Nested lists (A., 1., 2.) inside Section 5, with run-in labels like ""Self-Defense - ""."
+138,Centred chapter title (Rule VI) mid-page; Section 5 lists continue from the previous page.
+139,"""Section 4. - Whe"" is printed in a smaller font and the word ""Whenever"" changes size in the middle (""Whe"" small, ""never"" normal), so a program may split the word."
+140,"Centred chapter title (Rule VII) at the top; lettered list A to C, then a closing paragraph that still belongs to Section 3."
+141,"Centred chapter title (Rule VIII) mid-page; after the last section a short rule line, then a ""Note:"" paragraph in smaller print with some words in a darker font; it looks like a footnote but is a closing note on when the rules took effect."
+142,"Document title in a black box with a two-line subtitle in brackets, then WHEREAS clauses and a centered two-line chapter title (Rule I) before Section 1."
+143,Section 4 ends in a lettered list A to F with hanging indents.
+144,Centered chapter title (Rule II) in the middle of the page between Section 8 and Section 9; Section 9 list A to F runs onto the next page mid-item.
+145,"List item F continues from page 144; nested lettered lists a) to e) inside item H, then a second a) to d) list after plain text, all still Section 9."
+146,"Lettered list A to F with hanging indents inside Section 10, then two plain paragraphs that still belong to Section 10."
+147,Italic section headings that wrap over two or three lines and end in a dash instead of a period (Sections 13 to 16); Section 14 heading has two dashes; centered chapter title (Rule III); Section 16 starts with no blank line and runs onto page 148.
+148,"End of Section 16, centered chapter title (Rule IV), Section 17, then a centered NOTA BENE label and a bulleted list with underlined phrases and bracketed italics."
+149,"Bulleted list continues from page 148, then a plain 'Reference' subheading and an italic citation, all inside the NOTA BENE note."
+150,"Privacy Notice title in a black box, a bracketed subtitle, a centered 'Policy' subheading, a numbered list (1) to (4), and underlined link text."
+151,Centered two-line subheading in the middle of the page inside the one-chunk Privacy Notice.
+152,Indented block quotation (the student pledge) between plain paragraphs.
+153,URL broken across two lines and an indented block quotation that runs onto page 154.
+154,"Block quotation continues with an italic subheading and underlined text, then a plain paragraph with a URL and a case citation."
+155,"Indented block quotation at the top of the page, continuing the case citation from page 154."
+157,Numbered list 1 to 3 inside running text.
+159,"Indented block quotation, then a centered three-line subheading that contains a backslash (Legal\Basis)."
+160,Numbered list 1 to 8 with long items; a URL broken across lines in item 1.
+161,"Numbered list 9 to 14 continues from page 160, then a plain closing paragraph."
+162,"Subheading at the top of the page; very long URLs broken mid-word across several lines; an indented list of forms with links; the printed text has 'Part 7, page )' with the page number missing."
+163,Forms list with long broken URLs continues; a paragraph with link text and a broken URL; then a centered two-line subheading.
+164,Numbered list of rights 1 to 3 with hanging indents; item 3 runs onto page 165.
+165,"Item 4 of the rights list, two subheadings (one centered, one left), and a short numbered list 1 to 3 of contact ways."
+166,"Address list of campus data protection officers: short lines, one line holds both 'Landline' and 'Email'; the UP Mindanao entry is cut by the page break."
+167,"End of the UP Mindanao address from page 166, two more addresses, a paragraph, and a numbered list whose items have extra lines under them; the rest of the page is blank."

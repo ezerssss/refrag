@@ -70,7 +70,7 @@ def read_document(handbook, document):
             title.append(line["text"])
             continue
 
-        if line["size"] < 10:
+        if line["size"] < 10 and previous != "title":
             if previous == "footnote" and not line["text"].startswith("*"):
                 footnotes[-1]["footnote"] += " " + line["text"]
             else:
@@ -89,6 +89,10 @@ def clean(lines):
     return re.sub(r"\s+", " ", " ".join(lines)).strip()
 
 
+def drop_footnote_marks(text):
+    return re.sub(r"\s*\[?\*+—?\]?", "", text)
+
+
 def chunk(handbook, document):
     title, page, lines, footnotes = read_document(handbook, document)
 
@@ -100,7 +104,7 @@ def chunk(handbook, document):
             "document": title,
             "chapter": "",
             "page": page,
-            "text": f"{title} {clean(lines)}",
+            "text": f"{title} {drop_footnote_marks(clean(lines))}",
         }
     ]
 

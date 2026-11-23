@@ -82,6 +82,10 @@ def clean(lines):
     return re.sub(r"\s+", " ", " ".join(lines)).strip()
 
 
+def drop_footnote_marks(text):
+    return re.sub(r"\s*\[?\*+—?\]?", "", text)
+
+
 def heading_of(text):
     match = re.match(r"(.+?)(?:[.*–]|-\s)", text)
 
@@ -101,16 +105,17 @@ def chunk(handbook, document):
             continue
 
         text = clean(piece["lines"])
+        heading = heading_of(text) if piece["kind"] == "section" else ""
 
         chunks.append(
             {
                 "id": piece["id"],
-                "heading": heading_of(text) if piece["kind"] == "section" else "",
+                "heading": heading,
                 "part": PART,
                 "document": title,
                 "chapter": "",
                 "page": piece["page"],
-                "text": text,
+                "text": drop_footnote_marks(text),
             }
         )
 

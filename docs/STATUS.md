@@ -216,3 +216,67 @@
 - Differs from the proposal:
   - The five new chunks and the titles in the whole-document texts are row 24 of `docs/PROPOSAL-CHANGES.md`. They also close row 6 (text in no chunk): no text is left out now except headers, footers, footnotes and titles. Row 15 can now say 34 chunks have no title in their embedded text, not 41. Suggested for all three: change the paper.
   - New, small: the Nota Bene chunk also holds the reference line under it (above). It is covered by the same sentence as row 24. Suggested: change the paper, no new row needed.
+
+## T2e. A second opinion on the chunks (2026-11-24)
+- What was done: the printed pages 16 to 167 were read as pictures, and a chunk list was made from them with the rules of decision 29 (and decisions 12, 20 and 27), without the chunking scripts or the chunk file. Then the list was compared with `outputs/chunks.json`, and every hard page was read against the chunk text that covers it. Nothing in `src/`, `outputs/chunks.json` or `data/chunk_corrections.csv` was changed.
+- How: the pages were rendered as pictures at 110 dpi, and bigger where the print was small. Claude read them in five parts that start at a document start (16-44, 45-77, 78-114, 115-141, 142-167), one helper per part, working at the same time. Each helper got only the chunk rules, written out from the plan, and was told not to open `src/`, `outputs/` or this file. Step 3 was split the same way. The compare script was a throwaway outside the repo.
+- Outputs in `rag/outputs/second_opinion/` (moved there from `outputs/` by Ezra's choice, so `outputs/` stays tidy. The plan names the old paths.)
+  - `chunks.csv`: 166 chunks in reading order, with part, document, kind, heading, page, first eight words and last eight words. Its start pages run from 16, in order, and the last chunk (privacy) runs to 167, so no page is left out.
+  - `hard_pages.csv`: 110 hard pages (tables, columns, boxes, pictures with words, footnotes, odd page breaks). 111 rows, because page 78 was listed by two helpers.
+  - `differences.csv`: 32 findings. Columns as in the plan, plus `step` (2 or 3) and `kind`.
+- Step 2, the counts:
+  - Chunks in my list: 166. In the chunk file: 165. Same count in every document but one (the fraternity rules).
+  - 162 chunks agree on the start page, the heading, the first eight words and the last eight words (lowercased words only).
+  - 3 differ: the heading of conduct-3, the heading of hazing-12, and the first words of hazing-preamble.
+  - 1 is only in my list: the "Note:" after fraternity Rule VIII, Section 1 on page 141. The chunk file drops it as a footnote. That is also why the fraternity rules have 37 chunks in my list and 36 in the file.
+  - Each of the four differences was looked at again on the page. hazing-12: the page prints "...and other U.P official or employee.", so the chunk file is wrong (its heading stops at the period in "U.P"). conduct-3: the page has no mark where a heading would end, so the empty heading is right under the rule (decision 13). hazing-preamble: the line in brackets under the title is in the chunk, as decision 29 says. My list had taken it as part of the title. Page 141: see the findings below.
+- Step 3: all 110 hard pages were read against the chunk text. On every page all the text is there, nothing extra came in, and the order is one a reader would follow, apart from the findings below. The two drawings in Academic Information (the Online Enrollment Flowchart on page 27 and the decision tree on page 35) are pictures: none of their words are in a chunk. The first line of conduct Section 5, printed below the footnotes on page 81, is in the right place. The tables (tuition discounts, dorm rates, the GE table, the Latin honors table, the deadline table) are read row by row.
+- Findings, 32 in all, by kind (the CSV has each one with a quote and a suggested fix):
+
+  | Kind | Rows | Chunk file wrong? |
+  |---|---|---|
+  | Space inside a web link | 11 | yes, sure |
+  | Footnote mark left in the text | 5 | unclear |
+  | Chunk boundary set by a rule | 4 | no (3), unclear (1) |
+  | Heading field | 3 | yes (hazing-12), no (conduct-3), unclear (hazing-14) |
+  | Small print removed as a footnote | 3 | yes (soa-policies), no (org-guidelines), unclear (page 141 note) |
+  | Reading order | 2 | yes, not sure (grading scale), no (privacy addresses) |
+  | Picture | 2 | no |
+  | Printed typo | 1 | no |
+  | Footnote list | 1 | no |
+
+  15 say the chunk file is wrong, 9 say it is fine, 8 are unclear. 24 are sure, 4 likely, 4 not sure.
+- The findings that need Ezra:
+  1. Web links that wrap over two lines get a space where the line breaks, sometimes inside a word: "ADMINIST RATION", "PRELIMINAR Y", ".p df", "%2 0REPORT". One is in academic-5 (page 20, the UP ACTS Guide link), ten are in privacy (pages 150 to 163). The rule that joins lines with one space causes it. A fix could be a rule (no space where a line breaks inside a link) or rows in the corrections file.
+  2. The approval line under the SOA Program Policies title (page 123, "(Approved as per Chancellor's NOA 23-1540 dated September 11, 2023)") is in no chunk. The footnote rule took it out because it is printed in small type. On the page it is not a footnote: it sits right under the title, with no rule line and no mark, the same as the approval lines on pages 94, 115 and 127, which are kept. Decision 29 drops only real footnotes. T2a noted this but did not raise it.
+  3. The heading of hazing-12 is cut at "U" (known since T2a, left under decision 13). The corrections file only changes text, not the heading field.
+  4. The "Note:" after the last fraternity section (page 141) says the rules took effect at UP Visayas on December 20, 1995. It sits under a footnote rule line in small print, but nothing in the text points to it. Is it a footnote (as now) or a note after the last section, like the hazing NOTA BENE (a 166th chunk)? The look-alike "Note:" at the end of org-guidelines (page 122, no rule line) is kept as text.
+  5. Footnote marks stay in the text after their footnote is removed: "[*—]" in conduct-2, "**" and "***" in conduct-4, "Sanctions*", "honors.**", "(STFAP)*" and "*—" in conduct-25. The rules do not say whether marks go. The Academic Information chunker drops its raised marks, but the policy chunkers keep theirs. The T2c session saw "Sanctions*" too.
+  6. The grading scale on page 32 is printed in two columns, and the chunk reads it across the rows: "1 - Excellent 2.5 - Satisfactory 1.25 - Excellent 2.75 ...". Each grade still sits next to its word. Not sure this needs a fix.
+  7. hazing-14's italic heading on the page runs to a second dash: "Continuing Applicability of SDT Rules - All other provision of the SDT Rules -". The heading field stops at the first dash. Not sure which is the heading.
+- Known and left as they are (listed so nothing is missed): the general paragraphs at the end of Permanent Disqualification (academic-25), the Scholastic Delinquency chunk that is only its heading and one sentence (academic-21), the library chunk that ends in four headings over pictures (support-7, so the library email addresses are in no chunk), the approval line at the start of ash-preamble, the run-on address list at the end of privacy, the misprint "2.25 - Very Good" on page 32, and the footnote list, which records where a footnote sits on the page, not the section it is about (finding 1 of the plan).
+- What this check cannot see: step 2 compares only the first and last eight words of a chunk, so a problem in the middle of a chunk is caught only on a hard page in step 3. Eight words are not enough to get past a long title: the first eight words of soa-policies are all title, so step 2 missed its approval line and step 3 found it. Pages that no helper called hard were read in step 1 but not checked against the chunk text. The word count of T2d covers them for missing text, though it used the same PDF library.
+- Differs from the plan:
+  - The pages were read by five helpers at the same time, not by one session from start to end, because 152 page pictures do not fit in one session. Each got the same written rules. The same goes for step 3.
+  - `second_opinion/differences.csv` has two columns more than the plan names: `step` and `kind`, so the counts above can be checked.
+  - The step 3 helpers also found things on easy pages and in fields the plan does not name (heading fields, the footnote list). They are in the findings, marked by kind.
+- Differs from the proposal: nothing new. If Ezra fixes the SOA approval line or the page 141 note, it touches row 1 (footnotes) and row 24 (no text dropped) of `docs/PROPOSAL-CHANGES.md`.
+- Fixes made after the check (Ezra's choices, Nov 24, in this session). The plan had the main session make the fixes. Ezra asked for them here.
+  1. Web links: 11 rows in `data/chunk_corrections.csv`, one per link (academic-5, and ten in privacy). Each row takes out the spaces that the line breaks put inside the link. These are the first rows of the file. Each row's `why` names the page.
+  2. The SOA approval line is back in soa-policies. The rule in `policy_documents.py`: the line right after a title is never a footnote, whatever its size. This changed no other document. `footnotes.csv` now has 16 footnotes, not 17.
+  3. Footnote marks ("*", "**", "***", "*—", "[*—]") are dropped from the text in `policy_sections.py`, `policy_fraternity.py` and `policy_documents.py`, the three chunkers whose documents have them. In `policy_sections.py` the heading is read before the marks are dropped, because the "*" after "Sanctions" is what ends conduct-25's heading. Without that order its heading would become "Sanctions a". The marks were in conduct-2, conduct-4, conduct-25, org-guidelines and fraternity-IV-7.
+  - Kept as they are, by Ezra's choice: the page 141 note stays out as a footnote. The grading scale read across its two columns is a limitation, because each printed line is read across the whole width of the page.
+- Checked after the fixes: `build_chunks.py` writes 165 chunks with the same ids in the same order. Compared with the chunk file before the fixes, only these chunks changed, and only in the ways above: academic-5, conduct-2, conduct-4, conduct-25, org-guidelines, soa-policies, fraternity-IV-7 and privacy. No heading changed. `search.py`: every piece is at most 512 tokens and the pieces join back into their text, 224 pieces as before. Black passes on the 8 files in `src/chunkers/` and `build_chunks.py`.
+- The baseline moved. `baseline.py` was run again so that `baseline.csv` fits the new chunk file. No question or setting changed. Only the text changes above did. Ranks of conduct-2 and conduct-25, before the fixes then after:
+
+  | Question | conduct-2 | conduct-25 |
+  |---|---|---|
+  | T1 knife | 8 / 8 | 6 / 4 |
+  | new gambling | 2 / 3 | 8 / 7 |
+  | new knife | 2 / 2 | 8 / 9 |
+  | new drinking beer in the dorm | 2 / 2 | 30 / 12 |
+  | tried earlier shabu | 22 / 23 | 39 / 28 |
+
+  The other seven questions kept their ranks. My guess, not measured: conduct-25 is cut into 4 pieces by token count, and dropping its marks moved the cuts, so all 4 piece vectors changed. The privacy pieces changed the same way. The big move for the beer question shows that the rank of a long section can shift a lot from a small change in its text.
+- Differs from the plan (fixes): the plan said this task changes nothing. Ezra decided the fixes here. The plan and the footnote count of 17 in it (task T2d, decision 12) are for the main session to update.
+- Differs from the proposal (fixes): row 1 (footnotes) now counts 16 removed footnotes, not 17, and the paper can say that footnote marks are dropped too. Suggested: change the paper.

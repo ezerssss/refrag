@@ -86,6 +86,10 @@ def clean(lines):
     return re.sub(r"\s+", " ", " ".join(lines)).strip()
 
 
+def drop_footnote_marks(text):
+    return re.sub(r"\s*\[?\*+—?\]?", "", text)
+
+
 def chunk(handbook):
     title, pieces, footnotes = read_rules(handbook)
 
@@ -97,7 +101,7 @@ def chunk(handbook):
             "document": title,
             "chapter": piece["chapter"]["title"] if piece["chapter"] else "",
             "page": piece["page"],
-            "text": re.sub(r"^-\s*", "", clean(piece["lines"])),
+            "text": drop_footnote_marks(re.sub(r"^-\s*", "", clean(piece["lines"]))),
         }
         for piece in pieces
         if piece["lines"]
