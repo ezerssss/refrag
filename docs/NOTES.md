@@ -11,20 +11,40 @@ If a note here turns into a decision about the tasks, it moves to the plan.
 
 ## 0. Where things stand (update this every time something changes)
 
-Last updated: Nov 23.
+Last updated: Nov 24, after midnight. Ezra asked for everything to be saved here before a compact.
 
-- Done: T0 (repo), T1 (conduct rules chunked, baseline on 28 sections).
-- T2a (chunking the University Policies part): done on Nov 23 and checked by the main session. 119 chunks. Not committed yet. Ezra commits it from the T2a session.
-- Next, in order: T2b (Academic Information and Support Services, full chunks file with a page for every chunk, baseline on the full index). Then the main session fills the three "id after T2b" examples in the prompt files. Then T2c (the gold list sweep). Then T3 (the reference-finding program).
-- T2b is on hold. Ezra reviews all uncommitted files first and commits them, then says when T2b starts. When it runs, the long chunks go in as they are.
-- Ezra's to-do: the open items in section 1. Put the API key in `rag/.env` before T2c. Ask Ma'am Ambita about the sweep (item 2) and about the 512-token limit (item 6).
-- Done by Ezra on Nov 23: the LaTeX source of the proposal is in `paper/report/` (`main.tex`, `references.bib`). It compiles with the LNCS class from the system TeX install. The build files and `main.pdf` are in `.gitignore`. For the final zip, copy `llncs.cls` and `splncs04.bst` into the folder, because the zip must hold the full LaTeX source.
-- Decided by Ezra on the night of Nov 23: sections over the 512-token limit are split into pieces with overlap, for the search only. Decision 25 in the plan has all of it. Ezra did not wait for Ma'am Ambita on this, and can still tell her in the progress report on Nov 24. Ezra plans to edit the paper on the same night, so the proposed paragraph was shown in the chat. Ezra agreed to the third version of the paragraph, and the main session put it into `paper/report/main.tex` at the end of Section 2.3. It compiles.
-- Ezra's plan for the night of Nov 23: finish the review, then T2b, then the answer key sweep (T2c). Before T2c the main session checks T2b and fills the three "id after T2b" examples in `rag/prompts/reference_definition.md`.
-- To do after Ezra's review: change the comments line in `CLAUDE.md` (Ezra's rule, saved in memory by the T2a session: no comments and no docstrings in the code, explanations go in STATUS.md), and check what the T2a session changed late on Nov 23 (it rewrote `rag/src/t1_conduct_baseline.py` and touched the chunking script and STATUS.md).
-- Planned, no date yet (Ezra, Nov 23): one sitting only for `docs/PROPOSAL-CHANGES.md`. Go through all 16 rows, the three never-discussed ones included, with before and after wording for each. It does not block any task. The wording for row 16 was shown twice on Nov 23 and is not agreed yet. The second version: "Each chunk keeps its heading, the part of the handbook it belongs to, its page number, its length in tokens, and a unique ID as metadata." Ezra asked to drop the word "document" and the sentence about chapters.
-- The 512-token limit: decided on Nov 23 (decision 25, split for the search only). Ask Ezra before changing any part of it.
-- Not committed yet (Ezra said "wait first" on Nov 23): `CLAUDE.md`, the plan, this file, the new `docs/PROPOSAL-CHANGES.md`, the three files in `rag/prompts/`, the removal of `docs/reference-definition.md`, and all of T2a's files.
+What is done:
+- T0 (repo), T1 (first search test on the 28 conduct sections) and T2a (University Policies chunked: 119 chunks) are done, committed and pushed. The commits are `0b831b7` ("dynamic chunking") and `ae42d50` ("memory"), both by Ezra on Nov 24.
+- The T2a session reworked its script late on Nov 23 (it reads the PDF row by row, its config lists the 11 documents, and it has no comments). The main session ran it again in a scratch folder after the commit: it exits cleanly, all four output files are the same as the committed ones, the numbering has no gaps, the conduct chunks equal the T1 chunks, and all 12 example sentences in the prompt files are still inside their chunks.
+- `rag/outputs/t1_baseline.csv` has 12 rows: the five old questions, Ezra's first shabu try, and Ezra's six natural questions. Section 6, risk 2 has what they showed.
+
+What is not committed: the comments line in `CLAUDE.md` and this state block, both changed after Ezra's commit. Ask Ezra before committing.
+
+What comes next, in order:
+1. T2b in a new task session. Everything it needs is in the plan under T2b: chunk Academic Information and Support Services, write `outputs/chunks.json` with the fields document, chapter and page, build the index with long sections split into pieces (decision 25), and run the eleven baseline questions twice, on the 28 conduct sections and on the whole handbook. No comments in the code.
+2. The main session checks T2b. Then it fills the three examples in `rag/prompts/reference_definition.md` that say "id after T2b". Then it brings up the introduction example with Ezra (pinned in the memory notes, row 18 of the proposal log).
+3. T2c, the answer key sweep, in a new task session. It starts with a trial on 5 chunks that shows Ezra the cost. It needs `ANTHROPIC_API_KEY` in `rag/.env`. On Nov 24 that file did not exist yet.
+4. Ezra's hand check of the sweep (decision 17), then T3, the reference-finding program.
+
+Decided on Nov 23 and 24 (all in the plan under "Decided"):
+- 18 and 19: how the sweep is built. JSON answers, checks by code, one row per target, the evaluator does not see the reader's label or note, the reader gets every section's full text, the evaluator gets only the source and the target, an HTML review page, three prompt files in `rag/prompts/`.
+- 20: documents with no numbered sections are one chunk each.
+- 21: differences from the proposal are raised and logged in `docs/PROPOSAL-CHANGES.md`.
+- 22: no matching on chapter titles. The chapter field stays.
+- 23: only the chunk text is embedded.
+- 24: the words document, chapter, section and chunk. The fields are `document` and `chapter`. "Rule set" is not used any more.
+- 25: sections over 512 tokens are split into pieces for the search only, 50 tokens of overlap, results are whole sections. Ask Ezra before changing any part of it.
+- 26: what a natural question is (first draft).
+- Also: footnotes stay out (decision 12 stands), no comments in code, the local answer model is parked.
+
+The paper:
+- The LaTeX source is in `paper/report/` (`main.tex`, `references.bib`) and compiles. Build files and `main.pdf` are ignored by git. For the final zip, copy `llncs.cls` and `splncs04.bst` into the folder.
+- Two changes are in `main.tex`, both agreed by Ezra: a paragraph on splitting long sections at the end of Section 2.3, and a sentence on how questions are written in Section 2.6.
+- Before writing any paper text, read the memory note on Ezra's writing style. The paper voice is not the short-sentence voice of these replies. Always show before and after, and edit only after Ezra agrees.
+- `docs/PROPOSAL-CHANGES.md` has 19 rows. Wording is agreed for rows 13 and 19 only. Row 16 was shown twice and is not agreed. Row 18 (the cheating example) is on hold until T2b. Ezra wants one sitting for the whole log, with no date yet.
+
+Still open with Ezra: section 1 below.
+
 - Dates that do not move: Nov 24 informal progress report, Nov 26 slides for the paper presentation, Nov 27 paper presentation, Dec 1 informal progress report, Dec 4 final presentation and report.
 
 How the main session works when a task comes back:
@@ -38,6 +58,7 @@ How to talk to Ezra (also in the memory notes):
 - Plain words. No plan labels like "(b)", "the extractor" or "open decision 8" without saying what they are.
 - Reply in this order: answer Ezra's points, what was written or changed, the next step, and last a short numbered list of what is needed from Ezra, each with a recommendation.
 - Ask before every commit and every push, with the file list and the message.
+- When Ezra says to get ready for a compact: follow the memory note `compact-readiness-routine`.
 
 ## 1. Waiting on Ezra
 

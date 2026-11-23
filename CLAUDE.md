@@ -70,7 +70,7 @@ This is for anything I will submit or reuse: the paper, the slides, the progress
 ## Code style
 - I have to defend this project. I do not need to know every line, but I must be able to explain the main logic and the interesting parts: the chunking, the reference extraction, the three conditions, and the metrics. I code well, so no hand-holding. Simple and readable beats clever.
 - One script per task in `src/`, small functions, plain names.
-- A short comment on why for anything that is not obvious. No comments that only repeat the code.
+- No comments and no docstrings in the code, not even a short one. I never write them. Plain names and a simple structure carry the meaning. If something needs explaining, it goes in the task's STATUS.md entry.
 - No classes, decorators or abstractions unless they clearly make the code shorter and easier to read.
 - Scripts are run from inside `rag/`. They read from `data/` and write to `outputs/`.
 - Every task has a "Done when" check in the plan. Run it and show me the output.
