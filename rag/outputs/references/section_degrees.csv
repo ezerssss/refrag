@@ -1,0 +1,166 @@
+id,heading,outgoing,incoming
+academic-1,LEARNING DELIVERY MODES FOR AY 2024-2025,0,0
+academic-2,ACADEMIC CALENDAR,0,0
+academic-3,ACADEMIC LOAD,0,1
+academic-4,MEDIUM OF INSTRUCTION,0,0
+academic-5,CLASSIFICATION OF STUDENTS,0,0
+academic-6,ADMISSION,0,0
+academic-7,READMISSION,0,0
+academic-8,GENERAL EDUCATION (GE) PROGRAM,0,0
+academic-9,PHYSICAL EDUCATION (PE) REQUIREMENTS,0,0
+academic-10,NATIONAL SERVICE TRAINING PROGRAM (NSTP),0,0
+academic-11,REGISTRATION,0,0
+academic-12,CROSS-REGISTRATION,1,0
+academic-13,WAIVER OF PREREQUISITES,0,0
+academic-14,CHANGE OF MATRICULATION,0,0
+academic-15,DROPPING OF COURSES,0,0
+academic-16,SUBSTITUTION OF COURSES,0,0
+academic-17,ATTENDANCE,0,0
+academic-18,GRADING SYSTEM,0,0
+academic-19,REMOVAL OF GRADE OF “4” OR COMPLETION OF “INC”,0,0
+academic-20,HONORIFIC SCHOLARSHIPS,0,0
+academic-21,SCHOLASTIC DELINQUENCY,0,0
+academic-22,Warning,0,0
+academic-23,Probation,0,1
+academic-24,Dismissal,1,1
+academic-25,Permanent Disqualification,1,0
+academic-26,LEAVE OF ABSENCE (LOA),0,0
+academic-27,MAXIMUM RESIDENCE RULE (MRR),0,0
+academic-28,HONORABLE DISMISSAL (HD),0,0
+academic-29,GRADUATION REQUIREMENTS,0,0
+academic-30,GRADUATION WITH HONORS,0,0
+academic-31,COMMENCEMENT EXERCISES,0,0
+academic-32,ACADEMIC EXCELLENCE AND CLASSROOM METHODS,0,0
+support-1,A. OFFICE OF STUDENT AFFAIRS (OSA),0,0
+support-2,GUIDANCE AND COUNSELING SERVICES,0,0
+support-3,STUDENT ORGANIZATION AND ACTIVITIES,0,0
+support-4,SCHOLARSHIPS AND FINANCIAL ASSISTANCE,0,0
+support-5,RESIDENTIAL SERVICES,0,0
+support-6,B. HEALTH SERVICES,0,0
+support-7,C. LIBRARY SERVICES,0,0
+support-8,D. TEACHING AND LEARNING RESOURCE CENTER (TLRC),0,0
+support-9,E. GENDER AND DEVELOPMENT PROGRAM,0,0
+rights,Student Rights and Obligations,0,0
+conduct-1,Basis of Discipline,0,0
+conduct-2,Specific Misconduct,0,2
+conduct-3,,0,1
+conduct-4,Student Disciplinary Tribunal,0,0
+conduct-5,Jurisdiction,0,0
+conduct-6,College Investigation,0,0
+conduct-7,Filing of Charges,0,0
+conduct-8,Preliminary Inquiry,0,0
+conduct-9,Answer,0,0
+conduct-10,Hearing,0,0
+conduct-11,Duration of Hearing,0,0
+conduct-12,Notice of Hearing,0,0
+conduct-13,Failure to Appear at hearing,0,0
+conduct-14,Postponement,0,0
+conduct-15,Committee Report,0,0
+conduct-16,Action by the Dean,0,0
+conduct-17,Decision of the Tribunal,0,0
+conduct-18,Finality of Decision,0,1
+conduct-19,Appeal to the President or Chancellor,0,0
+conduct-20,Action by the President or the Chancellor,0,1
+conduct-21,Action by the Board of Regents,0,0
+conduct-22,Rights of respondents,0,0
+conduct-23,Effect of Decision,0,0
+conduct-24,Records,0,0
+conduct-25,Sanctions,3,0
+conduct-26,Summary Actions,2,0
+conduct-27,Definitions,0,0
+conduct-28,,0,0
+special-power,Special Power as Regards Student Discipline Granted to the Dean of Students,0,0
+pending-cases,Immediate Reporting of Students with Pending Disciplinary Cases,0,0
+ash-preamble,,0,0
+ash-1,Declaration of Policy,0,1
+ash-2,Policy Standards and Guidelines on Sexual Harassment,1,0
+ash-3,Coverage,0,0
+ash-4,Definitions,0,0
+ash-5,Sexual Harassment Defined,0,1
+ash-6,Persons Liable,0,0
+ash-7,Classification of Acts,1,0
+ash-8,Anti-Sexual Harassment Council,0,0
+ash-9,Office of Anti-Sexual Harassment,0,0
+ash-10,Anti-Sexual Harassment Hearing Pool,0,0
+ash-11,Procedures,1,0
+ash-12,Alternative Dispute Resolution (ADR),0,0
+ash-13,Support Services,0,0
+ash-14,Right to Representation,0,0
+ash-15,Where to File,0,0
+ash-16,Procedures on the Determination of Sexual Harassment,0,1
+ash-17,Issuance of Formal Charge,0,0
+ash-18,Preventive Suspension,0,0
+ash-19,Protection Order,0,0
+ash-20,ASH Hearing Committee,0,0
+ash-21,Formal Procedure under the ASH Hearing Committee,0,0
+ash-22,Corrective Measures,0,0
+ash-23,Additional Corrective Measures,0,0
+ash-24,Alternative Circumstances,0,0
+ash-25,Prescriptive Period,0,0
+ash-26,Institution of Separate Actions,0,0
+ash-27,Confidentiality Clause,0,0
+ash-28,Responsible Officials,0,0
+ash-29,Protocols for the Prevention of Sexual Harassment,0,0
+ash-30,Anti-Sexual Harassment Orientation and Clearance Requirement,0,0
+ash-31,Review,0,0
+ash-32,Repealing Clause,0,0
+ash-33,Effectivity,0,0
+org-guidelines,UPV Guidelines for Student Organizations and Activities,0,0
+soa-policies,Student Organizations and Activities (SOA) Program Policies for AY 2024-2025,1,0
+soa-requirements,Student Organizations and Activities Updated List of Requirements for AY 2024-2025,0,1
+fraternity-preamble,,0,0
+fraternity-I-preamble,,0,0
+fraternity-I-1,,0,2
+fraternity-I-2,,1,0
+fraternity-I-3,,0,0
+fraternity-II-1,,1,0
+fraternity-II-2,,0,0
+fraternity-II-3,,0,0
+fraternity-III-1,,0,0
+fraternity-III-2,,0,0
+fraternity-III-3,,0,0
+fraternity-IV-1,,0,0
+fraternity-IV-2,,0,0
+fraternity-IV-3,,0,0
+fraternity-IV-4,,0,1
+fraternity-IV-5,,0,0
+fraternity-IV-6,,0,0
+fraternity-IV-7,,0,0
+fraternity-V-1,,0,0
+fraternity-V-2,,0,0
+fraternity-V-3,,0,0
+fraternity-V-4,,0,0
+fraternity-V-5,,0,0
+fraternity-V-6,,0,0
+fraternity-VI-1,,0,0
+fraternity-VI-2,,0,0
+fraternity-VI-3,,0,0
+fraternity-VI-4,,0,0
+fraternity-VI-5,,1,0
+fraternity-VII-1,,0,0
+fraternity-VII-2,,0,0
+fraternity-VII-3,,0,0
+fraternity-VII-4,,0,0
+fraternity-VII-5,,0,0
+fraternity-VII-6,,0,0
+fraternity-VIII-1,,0,0
+hazing-preamble,,0,0
+hazing-1,Coverage,0,0
+hazing-2,Hazing defined,0,1
+hazing-3,Notice,0,2
+hazing-4,Contents of Notice,0,3
+hazing-5,Action by the OSA Coordinator,2,1
+hazing-6,Duration of initiation,0,1
+hazing-7,Place of initiation,0,1
+hazing-8,School representatives,0,2
+hazing-9,"Hazing resulting in injuries, penalized",0,1
+hazing-10,Other Forms of Misconduct,2,0
+hazing-11,Appeals,0,0
+hazing-12,"Liability of faculty adviser, faculty members and other U.P official or employee",2,0
+hazing-13,Applicability of the Revised Rules and Regulations Governing Fraternities and Other Student Organizations,0,0
+hazing-14,Continuing Applicability of SDT Rules,0,1
+hazing-15,Existing Summary Powers of University Officials,0,0
+hazing-16,Existing disciplinary cases,0,0
+hazing-17,Effectivity,0,0
+hazing-nota-bene,NOTA BENE,7,0
+privacy,UP Privacy Notice for Students,0,0
