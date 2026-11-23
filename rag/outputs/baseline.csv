@@ -1,0 +1,13 @@
+question,top5,conduct-2_in_top5,conduct-2_rank,conduct-25_in_top5,conduct-25_rank
+What is the penalty for cheating in an exam?,conduct-25 conduct-2 conduct-26 academic-25 fraternity-VII-3,yes,2,yes,1
+What happens to a student caught gambling on campus?,conduct-2 fraternity-I-3 fraternity-I-1 conduct-25 fraternity-III-2,yes,1,yes,4
+How long is the suspension for bringing a knife to the university?,fraternity-I-1 ash-18 fraternity-I-3 fraternity-VII-3 fraternity-V-2,no,8,no,6
+What is the punishment for drinking alcohol inside a dormitory?,conduct-2 conduct-26 fraternity-I-3 fraternity-I-1 fraternity-preamble,yes,1,no,6
+What penalty does a student get for damaging university property?,conduct-25 conduct-2 fraternity-I-1 ash-18 conduct-26,yes,2,yes,1
+what happens if i got caught cheating during an exam?,conduct-25 conduct-2 conduct-26 privacy academic-25,yes,2,yes,1
+"i got caught gambling with my friends, are we in big trouble?",privacy conduct-2 fraternity-I-1 fraternity-III-2 hazing-9,yes,2,no,8
+is it okay to bring a knife to school?,fraternity-I-1 conduct-2 privacy support-8 academic-31,yes,2,no,8
+"me and my friends were drinking beer in the university dorm, is that okay?",fraternity-preamble conduct-2 fraternity-I-1 academic-3 fraternity-I-3,yes,2,no,30
+whats the penalty for damaging university property,conduct-25 fraternity-I-1 conduct-2 ash-18 conduct-26,yes,3,yes,1
+what will happen if I got caught with bringing shabu inside school?,conduct-2 fraternity-I-1 hazing-9 ash-18 privacy,yes,1,no,8
+What will happen if i bring shabu in the university?,privacy ash-18 fraternity-I-1 academic-5 hazing-7,no,22,no,39

@@ -163,3 +163,56 @@
   2. Section 2.3 says each section of the handbook becomes one chunk. In Support Services one chunk is one heading of the table of contents, which can hold many subheadings (support-4 holds about 30 scholarships). Suggested: change the paper.
   3. Footnotes (row 1 of the proposal log): the other two parts are now counted. Academic Information has 2, and one of them is a page reference. Support Services has none. Suggested: change the paper, in the same sentence as row 1.
   4. The ids of the two new parts are numbers in reading order that the handbook does not print. Section 2.3 only asks for a unique id, so this may need no change. Suggested: one phrase in the paper, if any.
+
+## T2d. One chunking script per layout (2026-11-24)
+- Built, all in `rag/src/`:
+  - `chunkers/pdf_reader.py`: the one shared step. `read_fragments` gives, for each printed line, the PDF fragments at that height with their text, size and bold flag. `make_line` joins them into one line with its text, font size, bold or not and printed page, and drops page footers and underscore lines. `read_lines` does both. It decides nothing about headings, sections or footnotes.
+  - Six chunkers, one per layout: `policy_sections.py` (conduct rules and the Anti-Sexual Harassment Code), `policy_fraternity.py`, `policy_hazing.py`, `policy_documents.py` (the 7 documents with no numbered sections), `academic.py` and `support.py`. Each has its own pages and title strings at the top and its own loop over the lines.
+  - `build_chunks.py` runs the chunkers in handbook order, applies `data/chunk_corrections.csv`, counts tokens and writes `outputs/chunks.json`, `footnotes.csv`, `long_sections.csv` and `part_stats.csv`.
+  - `search.py` has `split_into_pieces`, `build_index` and `rank_sections`, moved as they were. Run by itself, it prints the checks of decision 25.
+  - `baseline.py` runs the 12 baseline questions on the whole handbook into `outputs/baseline.csv`.
+- How the shared file stays free of switches: the old T2b script dropped fragments under 7 pt and noted the bold words at the start of a line. `academic.py` and `support.py` do this themselves. They call `read_fragments`, drop the small fragments, then call `make_line`. The policy chunkers call `read_lines`. No function in `pdf_reader.py` takes an argument that changes what it does.
+- Why `support.py` also drops fragments under 7 pt: the title of the next part, "University Policies and Guidelines for Students", is printed in 4 pt on printed page 78, before "Student Rights and Obligations". Without the rule it would land at the end of support-9. The old T2b script already did this for both parts.
+- Step 1, same output: with no rule changed, the new scripts wrote an `outputs/chunks.json` that is byte for byte the same as the committed one (`git show HEAD:rag/outputs/chunks.json`, checked with `cmp`). The 17 footnotes were the same too. Only one row changed: the fraternity title footnote now falls in `fraternity-preamble` and not "(before the first section)". The long sections and part stats were also the same.
+- Step 2, the two rule changes of decision 29:
+  - The text of each of the 7 whole-document chunks now starts with its title, then one space, then the old text.
+  - Five new chunks hold the text that was outside every section: `ash-preamble` (60 tokens, page 94), `fraternity-preamble` (394, page 127), `fraternity-I-preamble` (60, page 128, chapter "Rule I - Actionable Misconduct and Penalties"), `hazing-preamble` (162, page 142) and `hazing-nota-bene` (621, page 148, heading "NOTA BENE"). The texts of the four preambles are the same, word for word, as the four rows of the old `t2a_left_out.csv`. Each page was checked against the PDF.
+- Checks (the "Done when" list):
+  1. `python src/build_chunks.py` writes 165 chunks, with no empty chunk, no repeated id, and a page for every chunk.
+  2. Against the committed file: the 153 chunks that are not whole documents are the same in every field. Each of the 7 whole documents differs only in its text (its heading, one space, then the old text, checked exactly) and its token count. The old order is kept, and the 5 new chunks sit right before ash-1, before fraternity-I-preamble, before fraternity-I-1, before hazing-1, and after hazing-17.
+  3. Word count, with PyMuPDF's `get_text("words")`, a different way of reading than the chunkers use. Printed pages 16 to 167 have 42,092 words once each page's footer and the 12 underscore lines are taken out. The chunk texts have 41,264, the titles of parts, documents and chapters 113, the "SECTION N." labels 258 and the 17 footnotes 457. That is 42,092 in all. Five words differ, and none of them is lost text. Four are footnote marks: the raised "1" after "SCHOLASTIC DELINQUENCY", the "[1]" in front of its footnote (both under 7 pt), and the "*" after the titles of the conduct rules, the special power document and the fraternity rules (the title loses its "*"). The fifth is one "-" more in my count of labels than on the page, because the check counted a dash after every fraternity "Section N." label, and not every label has one. The check was a one-off script outside the repo. Ezra decided not to keep it (Nov 24), so only this result remains.
+  4. `python src/search.py`: every piece is at most 512 tokens with the model's own 2 tokens counted, and the pieces of every section join back into its text. 224 pieces for 165 sections.
+  5. `python src/baseline.py` writes `outputs/baseline.csv`.
+  6. No file in `src/` or `outputs/` has a task number in its name. A search of `src/`, the README and `.gitignore` finds no name of a deleted file.
+- Also checked: `data/chunk_corrections.csv` has the header only. A test row whose find text was in the chunk 15 times stopped the build with an error, an unknown id stopped it too, and a good row was applied once. The file was then put back to the header only and the chunk file rebuilt.
+- Deleted with `rm`, nothing staged: the four old scripts and the twelve old output files listed in the plan.
+- Sections over 512 tokens: 21 now, not 20. The new one is `hazing-nota-bene` (621 tokens, 2 pieces). org-guidelines, soa-policies and privacy grew a little with their titles, but got no new pieces.
+- Baseline on the whole handbook, ranks of conduct-2 and conduct-25, T2b then now:
+
+  | Question | conduct-2 (T2b / now) | conduct-25 (T2b / now) |
+  |---|---|---|
+  | T1 cheating | 2 / 2 | 1 / 1 |
+  | T1 gambling | 1 / 1 | 4 / 4 |
+  | T1 knife | 8 / 8 | 6 / 6 |
+  | T1 drinking | 1 / 1 | 5 / 6 |
+  | T1 damaging property | 2 / 2 | 1 / 1 |
+  | new cheating | 2 / 2 | 1 / 1 |
+  | new gambling | 2 / 2 | 8 / 8 |
+  | new knife | 2 / 2 | 8 / 8 |
+  | new drinking beer in the dorm | 1 / 2 | 27 / 30 |
+  | new damaging property | 3 / 3 | 1 / 1 |
+  | new shabu | 1 / 1 | 8 / 8 |
+  | tried earlier shabu | 22 / 22 | 40 / 39 |
+
+  - Only the two drinking questions changed in a way that matters. The new `fraternity-preamble` (the "Whereas" clauses on violence and "erring students on campus") is 1st for the beer in the dorm question and 5th for the T1 drinking question. It pushes conduct-2 and conduct-25 down one place in the first case and conduct-25 down one place in the second. No other new chunk is in any top 5. Why the preamble scores so high is a guess, not measured: it talks about students' misconduct in general, as these questions do.
+- Differs from the plan:
+  - The plan says `hazing-nota-bene` runs "from NOTA BENE to the end of that note". The note is followed on the same page by a bold "Reference" line and one paragraph that gives RA 11053's full title and date ("Approved 29 June 2018"). That paragraph is in no section either, so under decision 29 it cannot be dropped. It is now the end of `hazing-nota-bene`, which runs to the end of the hazing pages. Splitting it off would make a 166th chunk. Ezra confirmed on Nov 24 that it stays in `hazing-nota-bene`.
+  - The Nota Bene brings the section numbers of RA 11053 into a chunk ("Sec. 2a", "Sec. 4", "Sec. 14", finding 7). T3 must skip them as outside-law references, like those in the Privacy Notice.
+  - `baseline.csv` has no column for which set a question is from, though the plan asks for one. Ezra dropped it on Nov 24, because the labels made the printout hard to follow. The 12 questions are the same, word for word and in the same order: the 5 T1 questions, then Ezra's 6 new ones, then the earlier shabu question. `baseline.py` now prints one short block per question: the question, the two ranks, and the top 5. The numbers did not change.
+  - `long_sections.csv` has id, heading and tokens, as the plan says. The old T2b file also had the number of pieces. That number is now printed by `search.py`.
+  - The hazing chunker has no footnote rule, because the hazing rules have no footnotes. The output is the same without it.
+  - Black is not installed in `rag/.venv`. I ran it from a throwaway venv outside the project, and all 10 new files pass. Nothing was added to `requirements.txt`.
+  - In `rag/README.md` I also changed "`src/`: one script per task", which is no longer true, besides the line that named `src/t0_check_pdf.py`. That line is now a three-step "Run" list.
+- Differs from the proposal:
+  - The five new chunks and the titles in the whole-document texts are row 24 of `docs/PROPOSAL-CHANGES.md`. They also close row 6 (text in no chunk): no text is left out now except headers, footers, footnotes and titles. Row 15 can now say 34 chunks have no title in their embedded text, not 41. Suggested for all three: change the paper.
+  - New, small: the Nota Bene chunk also holds the reference line under it (above). It is covered by the same sentence as row 24. Suggested: change the paper, no new row needed.

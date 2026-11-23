@@ -16,9 +16,11 @@ cp .env.example .env   # add ANTHROPIC_API_KEY (needed only for question draftin
 
 ## Layout
 - `data/`: the handbook PDF and the test questions
-- `src/`: one script per task
+- `src/`: one script per job; `src/chunkers/` has one chunker per layout of the handbook
 - `outputs/`: chunks, edges and results (index files are not tracked)
 - `notebooks/`: scratch notebooks
 
-## Check
-`.venv/bin/python src/t0_check_pdf.py` prints printed page 80 of the handbook.
+## Run
+1. `.venv/bin/python src/build_chunks.py` chunks the handbook into `outputs/chunks.json`.
+2. `.venv/bin/python src/search.py` builds the search index and prints its checks.
+3. `.venv/bin/python src/baseline.py` runs the baseline questions into `outputs/baseline.csv`.
