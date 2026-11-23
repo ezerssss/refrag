@@ -16,3 +16,16 @@ rag/outputs/*.npy
 # Other people's files, never committed
 paper/references/
 paper/guides/
+
+# LaTeX build files of the report. main.tex, references.bib and figures stay tracked.
+# main.pdf is rebuilt by latexmk, so it is ignored too.
+paper/report/*.aux
+paper/report/*.bbl
+paper/report/*.blg
+paper/report/*.fdb_latexmk
+paper/report/*.fls
+paper/report/*.log
+paper/report/*.out
+paper/report/*.synctex.gz
+paper/report/*.toc
+paper/report/main.pdf

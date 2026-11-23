@@ -9,9 +9,9 @@ Read `docs/implementation-plan.md` before doing anything. It has the tasks, the 
 refrag/
 ├── CLAUDE.md
 ├── .gitignore
-├── docs/      implementation-plan.md, STATUS.md (task results) and NOTES.md (main session notes)
+├── docs/      implementation-plan.md, STATUS.md (task results), NOTES.md (main session notes) and PROPOSAL-CHANGES.md (what differs from my proposal)
 ├── paper/     my proposal (tracked), report/ (LaTeX source of the final report), plus references/ and guides/ (gitignored, never committed)
-└── rag/       ALL code and data: data/, src/, outputs/, notebooks/, requirements.txt, .env, .venv/
+└── rag/       ALL code and data: data/, src/, outputs/, notebooks/, prompts/ (the prompt text of the gold list sweep), requirements.txt, .env, .venv/
 ```
 - Every path in the plan (`data/`, `src/`, `outputs/`, `notebooks/`, `requirements.txt`, `.env`) is inside `rag/`. So `data/questions.csv` in the plan means `rag/data/questions.csv`.
 - The handbook PDF lives at `rag/data/upv-student-handbook-for-ay-2024-2025.pdf`.
@@ -28,6 +28,11 @@ refrag/
 - If something in the plan turns out wrong or too big, stop and tell me. Do not change the scope yourself.
 - When a task is done, add a short entry to `docs/STATUS.md` (create it if missing): the task, the date, what was built, how it was checked, and anything that differs from the plan. I use these notes for the paper.
 
+## Differences from the proposal
+My proposal is `paper/CMSC197NLP_Magbanua_MiniProject_Proposal.pdf`. Whenever something is built or decided that differs from it, or is not in it, tell me. Name the proposal section and suggest one of two fixes: change the code to match the paper, or change the paper to match the code. Do not let it pass silently.
+- Task sessions: list these in the STATUS.md entry under "Differs from the proposal".
+- Main session: keep the full list in `docs/PROPOSAL-CHANGES.md` and bring up the open rows with me until each one is settled.
+
 ## Git rules
 - Never commit or push on your own. Ask me first, every time.
 - Before a commit, show me the list of files and the commit message, and wait for my OK.
@@ -43,7 +48,8 @@ Title: "Evaluating Reference-Aware Retrieval in RAG for the UPV Student Handbook
 Standard RAG gets sections by similarity to the question, so it misses sections that are needed only because another section refers to them. Example: "penalty for cheating" gets conduct Section 2 (the misconduct list), but the penalty is in conduct Section 25 (Sanctions), which refers back to Section 2.
 
 - Corpus: three parts of the handbook: Academic Information; Support Services and Facilities; University Policies and Guidelines for Students.
-- Chunking: one chunk per section. Rule sets that restart at Section 1 get ids that include the rule set, like `conduct-2`.
+- Words: a document is one titled text inside a part of the handbook (the conduct rules, the Privacy Notice). A chapter is a group of sections inside a document. The handbook calls it a "Rule", and only the fraternity and hazing rules have them. A section is one numbered piece. A chunk is one section, or one whole document when the document has no numbered sections. Use these words in code, data and notes. Do not say "rule set".
+- Chunking: one chunk per section. Documents whose numbering starts at Section 1 get ids that include the document, like `conduct-2`.
 - Reference graph: explicit references by regex, implicit references by patterns plus RapidFuzz matching to section headings. Two dicts: outgoing and incoming edges. I check every edge by hand.
 - Conditions: (a) top-k baseline. (b) top-k, plus the out- and in-neighbours of those k ranked by the same similarity score, add the top m. (c) top-(k+m) as a quantity control. k=5 and m=3, both set in one config.
 - Test set: about 40 questions in three groups: single-hop, multi-hop explicit, multi-hop implicit.

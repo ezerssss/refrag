@@ -1,0 +1,371 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{color}
+\renewcommand\UrlFont{\color{blue}\rmfamily}
+
+\begin{document}
+
+\title{Evaluating Reference-Aware Retrieval in RAG\\for the UPV Student Handbook}
+\subtitle{CMSC 197 Mini-Project Proposal}
+
+% Instructor goes last as required by the guide.
+\author{Ezra I. Magbanua\inst{1} \and
+    Ara Abigail E. Ambita\inst{1}}
+
+\authorrunning{E. I. Magbanua and A. A. E. Ambita}
+
+\institute{Department of Computer Science, University of the Philippines Visayas,\\
+    Miagao, Iloilo, Philippines\\
+    \email{eimagbanua@up.edu.ph, aeambita@up.edu.ph}}
+
+\maketitle
+
+% \begin{abstract}
+% Retrieval-augmented generation (RAG) retrieves the chunks of a document that
+% are most similar to a question and gives them to a language model. This does
+% not work well when the answer is spread across sections that are connected
+% only by a cross-reference, since the referenced section may not be similar to
+% the question. Prior work on Indonesian law showed that following explicit
+% article references after retrieval helps with these multi-hop questions, but
+% it did not handle implicit references and did not rank the added sections.
+% This study evaluates reference-aware retrieval on the UP Visayas Student
+% Handbook, which contains both explicit references (``Section~2 (a)'') and
+% implicit references (``the rules on Dismissal''). The handbook will be split
+% into section-based chunks, and a reference graph will be built from both kinds
+% of references. After retrieving the top-$k$ sections, the sections they refer
+% to and the sections that refer to them will be ranked by similarity to the
+% question, and the top $m$ will be added. This will be compared against a
+% baseline and a quantity control that retrieves the same number of sections,
+% using recall and Full-Hit Rate on about 40 test questions grouped into
+% single-hop, multi-hop explicit, and multi-hop implicit questions.
+
+% \keywords{Retrieval-Augmented Generation \and Chunking \and Cross-References \and Multi-Hop Retrieval}
+% \end{abstract}
+
+% %-------------------------------------------------------------------------
+\section{Introduction}
+
+Retrieval-augmented generation (RAG) combines a language model with a
+retriever that searches an external collection of documents. Instead of relying
+only on what the model learned during training, the retriever first finds
+parts of documents that may be related to the question, and the model then uses them to generate an answer~\cite{lewis2020rag}. To do this, the documents are first split into smaller pieces called chunks, and each chunk is converted into a vector embedding, a list of numbers that represents its meaning. When a
+question is asked, it is also converted into a vector embedding, and the
+top-$k$ chunks whose embeddings are most similar to the question are given to
+the model~\cite{lewis2020rag,prior2026german}.
+
+How the documents are split into chunks affects what the retriever can find. A
+study comparing 36 chunking strategies found that no single strategy works best
+for every domain, and that the best strategy depends on the domain and the
+structure of the documents~\cite{shaukat2026chunking}. For structured
+documents, following the document's own structure seems to work best. On the
+German Civil Code, chunking by sections and subsections found the correct
+sections most often, while other methods that ignore this structure performed
+worse~\cite{prior2026german}.
+
+Structured documents, however, also contain cross-references. A clause can
+refer to another clause directly by its number, which is an explicit
+reference, or indirectly through a term or topic defined somewhere else, which
+is an implicit reference~\cite{prior2026german}. This is a problem for RAG
+because the referenced section does not always share the same words or meaning
+as the question. In Indonesian law, prohibition articles and the sanction
+articles that punish them are placed in separate sections and are only linked
+through cross-references. A question about the sanction for a violation is more
+similar to the prohibition article than to the sanction article that actually
+contains the answer, so RAG systems that rely only on similarity fail to
+retrieve both~\cite{laksono2026citation}. Prior et al.~\cite{prior2026german}
+also did not handle cross-references in their study and leave reference-aware
+chunking strategies as future work.
+
+The same problem appears in the UP Visayas (UPV) Student Handbook. The handbook
+contains the University's academic rules and its Rules and Regulations on
+Student Conduct and Discipline. Section 2 of the conduct rules lists the
+specific forms of misconduct, such as cheating in examinations, while
+Section 25 lists the sanction for each one by referring back to Section 2, as
+in ``the misconduct defined in Section 2 (a).'' A student who's asking about the penalty for cheating will probably retrieve Section 2, since it contains the word ``cheating,'' but the penalty can be found in Section 25. The academic
+rules also contain implicit references. One example is the rule on permanent
+disqualification, which applies to a student ``dropped in accordance with the
+rules on Dismissal.'' This contains a topic instead of a section number.
+
+There are already existing works that have started to address this problem.
+Laksono and Rijati~\cite{laksono2026citation} built a citation graph from the
+explicit article references in an Indonesian law. After retrieval, they added
+the articles linked to the retrieved ones, which they call citation-graph
+expansion. This got more of the needed articles than a baseline that simply
+retrieved more chunks, and the improvement only came from multi-hop questions
+whose articles were connected by an explicit reference. Most of the improvement
+came from reverse expansion, which adds articles that refer to a retrieved
+article, rather than forward expansion, which adds articles that a
+retrieved article refers to. However, their approach has two limitations:
+\begin{enumerate}
+    \item \textbf{Implicit references.} The graph only contains explicit article
+          references. Multi-hop questions whose articles are related implicitly or
+          thematically were not improved, which the authors note needs a different
+          approach.
+    \item \textbf{Selection of added chunks.} Expanded articles are simply added to
+          the end of the retrieved list with a fixed score and are not ranked against
+          each other. The authors list developing an integrated scoring scheme and
+          extending reference extraction as future work.
+\end{enumerate}
+Sannier et al.~\cite{sannier2017crossref} have also worked on finding
+cross-references automatically. They detect cross references in legal texts
+and link them to the provisions they point to, using the structure of the text
+and a set of natural language patterns.
+
+This study builds on these works by evaluating reference-aware retrieval on the
+UPV Student Handbook. It will:
+\begin{enumerate}
+    \item build a reference graph from both the explicit section references and
+          the implicit topic references in the handbook,
+    \item after retrieving the top-$k$ sections, collect the sections they refer
+          to and the sections that refer to them, then rank these collected sections using the same similarity score used to get the top-$k$ and add only the top-$m$, and
+    \item compare this against a baseline that retrieves the same total number of
+          sections (top $k+m$) without using the graph.
+\end{enumerate}
+Results will be reported separately for three groups of questions: single-hop
+questions, multi-hop questions connected by explicit references, and multi-hop
+questions connected by implicit references. The goal is not to build a
+complete handbook assistant, but to test whether reference-aware retrieval also
+works on an institutional document with both explicit and implicit references.
+
+\subsection{Research Questions and Hypotheses}
+\begin{description}
+    \item[RQ1.] Does reference-aware retrieval get more of the sections needed to
+          answer a question than a baseline that retrieves the same number of sections?
+    \item[RQ2.] Does this differ between multi-hop questions connected by explicit
+          references and those connected by implicit references?
+\end{description}
+Following the results of Laksono and Rijati~\cite{laksono2026citation}, we
+expect reference-aware retrieval to improve multi-hop questions with explicit
+references and to have no effect on single-hop questions. We expect a smaller
+gain for implicit references, since these links must first be resolved
+correctly.
+
+%-------------------------------------------------------------------------
+\section{Methodology}
+
+\subsection{Overview}
+The study will follow a build-and-compare process with five tasks: (1)
+preparing the handbook text, (2) splitting it into section-based chunks, (3)
+building the reference graph, (4) running the retrieval conditions, and (5)
+evaluating them on a set of test questions. Only the retrieval step changes
+between conditions. The embedding model, the vector store, and the chunks stay
+the same, so any difference in the results comes from how the sections are
+retrieved.
+
+\subsection{Corpus and Preprocessing}
+The text of the handbook will be extracted from the PDF, and repeated page
+headers, footers, and page numbers will be removed. The study will cover three
+parts of the handbook as listed in its table of contents: \emph{Academic
+    Information}, \emph{Support Services and Facilities}, and \emph{University
+    Policies and Guidelines for Students}. The first and third parts contain most
+of the cross-references in the handbook, while the second part contains very
+few, which allows the study to check whether reference-aware retrieval affects
+questions on sections without references. All other parts will be excluded,
+including the messages, the vision and mission, the university's history, and
+the annexes.
+
+\subsection{Section-Based chunking}
+Each section of the handbook will become one chunk. Following Laksono and
+Rijati~\cite{laksono2026citation}, who split their law at the article level
+using a pattern on the article heading, the conduct rules and other policies in
+\emph{University Policies and Guidelines for Students} will be split on their
+``SECTION N.'' headings, the academic rules in \emph{Academic Information} will
+be split on their run-in headings such as ``Probation.'' and ``Dismissal.'',
+and \emph{Support Services and Facilities} will be split on its subheadings
+such as ``Guidance and Counseling Services'' and ``Scholarships and Financial
+Assistance.'' This granularity was chosen for two reasons. First, chunking by
+sections found the correct sections most often on the German Civil
+Code~\cite{prior2026german}. Second, the references in the handbook point to
+whole sections, so each chunk matches one node in the reference
+graph~\cite{laksono2026citation}. Each chunk will keep its heading, the part of
+the handbook it belongs to, and a unique ID as metadata.
+
+Some sections of the handbook are longer than what the embedding model can
+read. The model only reads the first 512 tokens of a text and ignores the rest,
+so a long section such as Section 25 of the conduct rules would only be found
+through its first part. To handle this, sections longer than 512 tokens will be
+split into smaller pieces of at most 512 tokens, with an overlap of 50 tokens
+between consecutive pieces so that a sentence cut at the end of one piece still
+appears whole in the next. Each piece will be embedded separately but will keep
+the ID of the section it came from. If several pieces of the same section are
+retrieved, only the most similar one will be counted, so the retriever still
+returns whole sections and each chunk still matches one node in the reference
+graph.
+
+\subsection{Reference Graph Construction}
+References will be extracted from each chunk in two ways:
+\begin{enumerate}
+    \item \textbf{Explicit references.} Regular expressions will find phrases such
+          as ``Section~2 (a),'' ``Sections~3 and~4,'' and ``the preceding section,''
+          similar to the regular-expression extraction of Laksono and
+          Rijati~\cite{laksono2026citation}. Since some rule sets in the handbook restart their numbering from Section~1, the same section number can appear in more than one rule set. A reference such as “Section~2” will therefore be linked to Section~2 of the same rule set where the reference appears.
+    \item \textbf{Implicit references.} Patterns will find phrases such as ``in
+          accordance with the rules on X,'' ``subject to X,'' and ``as provided in X,''
+          adapted from the approach of Sannier et
+          al.~\cite{sannier2017crossref}. The referenced topic X will then be matched to
+          the section headings using fuzzy string matching, and a link will only be
+          accepted if the match score is above a set threshold. For example, ``the rules
+          on Dismissal'' will be matched to the section headed ``Dismissal.''
+\end{enumerate}
+Like Laksono and Rijati~\cite{laksono2026citation}, the graph will be stored as
+two Python dictionaries: one for outgoing edges (the sections a section refers
+to) and one for incoming edges (the sections that refer to it). Each edge will
+also be labelled as explicit or implicit. All extracted edges will then be
+checked by hand against the handbook, and the precision of the automatic
+extraction, meaning the share of extracted edges that are correct, will be
+reported.
+
+\subsection{Experimental Design}
+Three conditions will be compared:
+\begin{enumerate}
+    \item \textbf{Baseline (a):} the top-$k$ sections most similar to the question.
+    \item \textbf{Reference-aware retrieval (b):} start from the top-$k$ sections
+          of (a). In the reference graph, collect their out-neighbours (the sections
+          they refer to) and their in-neighbours (the sections that refer to them),
+          excluding sections already retrieved. Rank these collected sections using the
+          same similarity score the retriever uses to get the top-$k$, and add only the
+          top $m$ after the original $k$.
+    \item \textbf{Quantity control (c):} the top-$(k+m)$ sections most similar to
+          the question, without using the graph. This follows the quantity control of
+          Laksono and Rijati~\cite{laksono2026citation}, which separates the effect of
+          the graph from the effect of simply retrieving more sections. In this study,
+          (b) and (c) retrieve exactly the same number of sections.
+\end{enumerate}
+The values of $k$ and $m$ are configurable. They will start at $k=5$ and $m=3$.
+$k$ is kept small compared to the total number of sections so that the
+baseline does not already retrieve most of the document, and $m$ is kept
+smaller than $k$ so that the added sections supplement the original retrieval
+rather than replace it. Both may be adjusted once the number and length of the
+sections are known.
+
+The retrieved sections will be passed to a language model to generate answers,
+but only as a demonstration that the pipeline works. Like Laksono and
+Rijati~\cite{laksono2026citation}, the generated answers will not be formally
+graded, since only the retrieval step changes between conditions.
+
+\subsection{Evaluation Data}
+A set of about 40 questions will be created. Following Laksono and
+Rijati~\cite{laksono2026citation}, a language model will draft the questions
+and their answers, and the researcher will then check each one against the
+handbook and fix any errors. The questions will be written the way a student
+would ask them, in the first person and in everyday words instead of the
+wording of the handbook, and they will be written before any retrieval is run,
+so that no question is chosen or removed because of how a condition performed
+on it. Each question will be labelled with the sections
+needed to fully answer it and placed in one of three groups:
+\begin{enumerate}
+    \item \textbf{Single-hop:} one section is enough to answer the question.
+    \item \textbf{Multi-hop explicit:} the answer needs two or more sections
+          connected by an explicit reference.
+    \item \textbf{Multi-hop implicit:} the answer needs two or more sections
+          connected by an implicit reference.
+\end{enumerate}
+As in Laksono and Rijati~\cite{laksono2026citation}, the questions will be
+validated by a single researcher, which is a limitation of this study. To allow
+others to check them, the questions and their labels will be released together
+with the code.
+
+\subsection{Evaluation Metrics}
+Two metrics from Laksono and Rijati~\cite{laksono2026citation} will be used:
+\begin{enumerate}
+    \item \textbf{Recall:} the share of the needed sections that were retrieved.
+          If a question needs two sections and only one is retrieved, the recall is 0.5.
+    \item \textbf{Full-Hit Rate:} whether \emph{all} the needed sections were
+          retrieved, 1 if yes and 0 if not, averaged over the questions. This is
+          stricter than recall, since a multi-hop question cannot be fully answered with
+          only part of the needed sections.
+\end{enumerate}
+Both metrics will be reported for each condition and for each group of
+questions. Conditions (a) vs.\ (b) and (b) vs.\ (c) will be compared using the
+Wilcoxon signed-rank test, which Laksono and Rijati~\cite{laksono2026citation}
+used because it works for small, paired samples.
+
+\subsection{Rationale for the Design}
+Section-based chunking was chosen because methods that keep the document's
+structure found the correct sections most often on the German Civil Code. On
+the same corpus, LLM-heavy methods such as contextual chunking, RAPTOR, and
+Lumber-style chunking performed relatively worse and were slower to
+build~\cite{prior2026german}. Reference expansion adds no LLM calls when
+building the index, and each added section can be traced back to a specific
+reference. Ranking the added sections by similarity is a simple version of the
+integrated scoring that Laksono and Rijati~\cite{laksono2026citation} list as
+future work. Finally, evaluating only the retrieval step follows both Laksono
+and Rijati~\cite{laksono2026citation} and Prior et al.~\cite{prior2026german},
+and keeps the comparison focused on the part of the pipeline that actually
+changes.
+
+%-------------------------------------------------------------------------
+\section{Dataset}
+
+\paragraph{Corpus.} The corpus is the UP Visayas Student Handbook for Academic
+Year 2024--2025, published by the University of the Philippines Visayas and
+publicly available as a PDF on the UPV
+website.\footnote{\url{https://our.upv.edu.ph/media/attachments/2025/06/02/upv-student-handbook-for-ay-2024-2025.pdf}}
+The handbook is about 200 pages long and contains the University's academic
+policies, student services, and rules on student conduct. This study will use
+three of its parts:
+\begin{enumerate}
+    \item \textbf{Academic Information} (pp.~16--44): rules on admission,
+          registration, grading, scholastic delinquency, leave of absence, and
+          graduation. Its rules are organized under run-in headings and refer to each
+          other implicitly, as in ``in accordance with the rules on Dismissal.''
+    \item \textbf{Support Services and Facilities} (pp.~45--77): information on
+          guidance and counseling, scholarships, and residential, health, and library
+          services. This part contains very few cross-references.
+    \item \textbf{University Policies and Guidelines for Students}
+          (pp.~78--167): the Rules and Regulations on Student Conduct and Discipline, the
+          UP Anti-Sexual Harassment Code, and the rules on student organizations and
+          fraternities. These are organized into numbered sections and contain many
+          explicit references, as in ``the misconduct defined in Section~2 (a).''
+\end{enumerate}
+
+\paragraph{Test questions.} No question-answering dataset exists for this
+handbook, so a set of about 40 questions will be created as described in T5.
+The questions, their labelled sections, and their groups will be released on
+GitHub together with the code.
+
+\paragraph{Descriptive statistics.} The following will be reported:
+\begin{itemize}
+    \item the number of sections in each part of the handbook,
+    \item the distribution of section lengths in tokens,
+    \item the number of explicit and implicit references (edges in the reference
+          graph), and the precision of their automatic extraction, which is the share of
+          extracted references that the manual check finds correct,
+    \item the number of incoming and outgoing references per section, including
+          the most-referenced sections, and
+    \item the number of questions in each of the three groups: single-hop,
+          multi-hop explicit, and multi-hop implicit.
+\end{itemize}
+
+%-------------------------------------------------------------------------
+\section{Tools and Packages}
+\begin{itemize}
+    \item \textbf{Python} and \textbf{Jupyter Notebook} for all experiments.
+    \item \textbf{PyMuPDF} for extracting text from the handbook PDF.
+    \item \textbf{Python \texttt{re}} (regular expressions) for splitting sections
+          and finding explicit references.
+    \item \textbf{RapidFuzz} for fuzzy matching of implicit references to section
+          headings.
+    \item \textbf{LangChain} for the retrieval pipeline: documents, embeddings, the
+          vector store, and the retriever.
+    \item \textbf{BAAI/bge-small-en-v1.5}, an open-source English embedding model
+          from Hugging Face designed for retrieval, small enough to run without a GPU.
+    \item \textbf{FAISS} as the vector store, which Laksono and
+          Rijati~\cite{laksono2026citation} also used.
+    \item \textbf{Claude (Anthropic API)} for drafting the test questions and
+          generating the demonstration answers.
+    \item \textbf{pandas} and \textbf{matplotlib} for analysis and charts.
+    \item \textbf{SciPy} for the Wilcoxon signed-rank test.
+    \item \textbf{GitHub} for the code and dataset, and \textbf{Overleaf} for the
+          report.
+\end{itemize}
+
+%-------------------------------------------------------------------------
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\end{document}

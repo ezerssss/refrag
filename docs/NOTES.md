@@ -11,13 +11,20 @@ If a note here turns into a decision about the tasks, it moves to the plan.
 
 ## 0. Where things stand (update this every time something changes)
 
-Last updated: Nov 19, evening.
+Last updated: Nov 23.
 
 - Done: T0 (repo), T1 (conduct rules chunked, baseline on 28 sections).
-- Running now: T2a (chunking the University Policies part), started by Ezra on Nov 19 in a task session.
-- Next, in order: check T2a. Then T2b (Academic Information and Support Services, full chunks file, baseline on the full index). Then T2c (the gold list sweep). Then T3 (the reference-finding program).
-- Ezra's to-do: read `docs/reference-definition.md` before T2c. Put the API key in `rag/.env` before T2c. Ask Ma'am Ambita about the sweep (section 1, item 2).
-- Everything in the plan and in this file is committed and pushed, up to decision 17.
+- T2a (chunking the University Policies part): done on Nov 23 and checked by the main session. 119 chunks. Not committed yet. Ezra commits it from the T2a session.
+- Next, in order: T2b (Academic Information and Support Services, full chunks file with a page for every chunk, baseline on the full index). Then the main session fills the three "id after T2b" examples in the prompt files. Then T2c (the gold list sweep). Then T3 (the reference-finding program).
+- T2b is on hold. Ezra reviews all uncommitted files first and commits them, then says when T2b starts. When it runs, the long chunks go in as they are.
+- Ezra's to-do: the open items in section 1. Put the API key in `rag/.env` before T2c. Ask Ma'am Ambita about the sweep (item 2) and about the 512-token limit (item 6).
+- Done by Ezra on Nov 23: the LaTeX source of the proposal is in `paper/report/` (`main.tex`, `references.bib`). It compiles with the LNCS class from the system TeX install. The build files and `main.pdf` are in `.gitignore`. For the final zip, copy `llncs.cls` and `splncs04.bst` into the folder, because the zip must hold the full LaTeX source.
+- Decided by Ezra on the night of Nov 23: sections over the 512-token limit are split into pieces with overlap, for the search only. Decision 25 in the plan has all of it. Ezra did not wait for Ma'am Ambita on this, and can still tell her in the progress report on Nov 24. Ezra plans to edit the paper on the same night, so the proposed paragraph was shown in the chat. Ezra agreed to the third version of the paragraph, and the main session put it into `paper/report/main.tex` at the end of Section 2.3. It compiles.
+- Ezra's plan for the night of Nov 23: finish the review, then T2b, then the answer key sweep (T2c). Before T2c the main session checks T2b and fills the three "id after T2b" examples in `rag/prompts/reference_definition.md`.
+- To do after Ezra's review: change the comments line in `CLAUDE.md` (Ezra's rule, saved in memory by the T2a session: no comments and no docstrings in the code, explanations go in STATUS.md), and check what the T2a session changed late on Nov 23 (it rewrote `rag/src/t1_conduct_baseline.py` and touched the chunking script and STATUS.md).
+- Planned, no date yet (Ezra, Nov 23): one sitting only for `docs/PROPOSAL-CHANGES.md`. Go through all 16 rows, the three never-discussed ones included, with before and after wording for each. It does not block any task. The wording for row 16 was shown twice on Nov 23 and is not agreed yet. The second version: "Each chunk keeps its heading, the part of the handbook it belongs to, its page number, its length in tokens, and a unique ID as metadata." Ezra asked to drop the word "document" and the sentence about chapters.
+- The 512-token limit: decided on Nov 23 (decision 25, split for the search only). Ask Ezra before changing any part of it.
+- Not committed yet (Ezra said "wait first" on Nov 23): `CLAUDE.md`, the plan, this file, the new `docs/PROPOSAL-CHANGES.md`, the three files in `rag/prompts/`, the removal of `docs/reference-definition.md`, and all of T2a's files.
 - Dates that do not move: Nov 24 informal progress report, Nov 26 slides for the paper presentation, Nov 27 paper presentation, Dec 1 informal progress report, Dec 4 final presentation and report.
 
 How the main session works when a task comes back:
@@ -41,9 +48,19 @@ How to talk to Ezra (also in the memory notes):
 2. **Ask Ma'am Ambita about the gold list sweep.** Ezra is not sure an academic paper accepts an answer key that models drafted and checked. Ezra asks her before anything about it goes in the paper. Ezra's view: it should be fine if the method is scientific, which includes checking a large enough sample by hand, of the accepted items too.
    - Something to bring to her: the proposal already says a language model drafts the test questions and the researcher checks each one. The sweep is the same idea for the references.
    - If she says no: the recall number can be left out of the paper. The proposal only promises precision, which comes from Ezra's check of the extracted edges. The sweep would then be used only to help draft questions, which Ezra checks one by one anyway.
-3. **Check `docs/reference-definition.md`.** It is the instruction text for the sweep. Part 6 lists six choices the main session made in the draft.
+3. **Read the three prompt files in `rag/prompts/` once more before T2c.** They are the prompt text of the sweep: `reference_definition.md`, `reader_instructions.md`, `evaluator_instructions.md`. Ezra reviewed the first draft on Nov 19. The points from that review and from Nov 23 are all in.
 4. **Sources for the sample size rule.** The hand check rule is decided (decision 17 in the plan). Ezra's point behind it: a fixed number like 15 is not enough if there are 200 items, so the size has to depend on the size of the group. Still to do, by the main session and before the paper is written: find the exact sources to cite for Cochran's formula and for the rule of three. Not needed from Ezra.
 5. **How the multi-hop question groups are defined (for T5).** Not discussed with Ezra yet. The main session's view: a question belongs to the explicit or implicit group by the kind of reference in the gold list, not by whether the program found that reference. That way the test also includes links the program missed, which is what the second research question is about (links have to be found correctly before they can help).
+
+6. **The 512-token limit.** Decided on Nov 23, decision 25 in the plan: split into pieces with overlap, for the search only. Ask Ezra before changing any part of it. What follows is the list of options as it was given to Ezra before the decision.
+   - Leave it. Long sections are found by their first 512 tokens only, and the paper says so. No extra work.
+   - Split long sections into pieces for the search only. Each piece keeps its section id, and a section's score is the score of its best piece. The chunks, the reference graph and the answer key stay per section. About an hour of work in the search step.
+   - Use a search model with a longer limit. This changes a tool named in the proposal.
+   - Leave out the two very long chunks (the Privacy Notice and the organization guidelines). This loses the reference from the guidelines to the fraternity rules.
+   - Ezra's own idea (Nov 23, not final): split the very long chunks by token count and add a number to the id. Ezra will say when there is a decision.
+7. Settled on Nov 23: no matching on Rule (chapter) titles, and the field stays. Decision 22 in the plan. On the same day the field was renamed to `chapter`, and `rule_set` to `document` (decision 24).
+8. **What the `chapter` field (first called `rule`) is for**, since Ezra asked. A Rule is a chapter inside a document. Only the fraternity rules (8 Rules) and the hazing rules (4 Rules) have them, so the field is filled for 51 chunks and empty for the other 68. It is needed for the fraternity ids and for references like "Rule IV, Section 4". It is also the only label the 34 fraternity sections have, so it is shown to the sweep reader and to Ezra in the review file.
+9. Settled on Nov 23: only the chunk text is embedded. Decision 23 in the plan.
 
 ## 2. Log of what was settled in the main session
 
@@ -71,7 +88,7 @@ Nov 16, after T1 (commit `0a7e9ce`):
 - T1 result to remember: on the 28 conduct sections, the baseline already gets conduct-2 and conduct-25 in the top 3 for all 5 penalty questions. See risk 2 in section 6.
 
 Nov 17:
-- T2 is split into two sessions. T2a is the whole University Policies part (the conduct rules again plus the other rule sets). T2b is Academic Information and Support Services, then the full `chunks.json`. The main session checks T2a before T2b starts.
+- T2 is split into two sessions. T2a is the whole University Policies part (the conduct rules again plus the other documents). T2b is Academic Information and Support Services, then the full `chunks.json`. The main session checks T2a before T2b starts.
 - T2b also runs the 5 penalty questions from T1 on the full index and saves the ranks (`outputs/t2_baseline_full.csv`). This is the check that decision 11 waits for.
 
 Nov 19:
@@ -85,6 +102,28 @@ Nov 19:
 - T2a was started by Ezra in a task session on the evening of Nov 19.
 - Decided by Ezra: the evaluator judges everything the reader outputs, term mentions too. Ezra is okay with the API cost. If the trial run on 5 chunks shows the full run costs too much, the fallback is Haiku 5.5 as reader and Sonnet 5.5 as evaluator. The stronger model still judges.
 - Ezra wants findings and decisions logged in the repo so they can be looked up later. Where they go: decisions about the tasks go in the plan under "Decided", with a number. This section keeps a dated log of everything settled. Section 8 keeps material for the paper.
+
+Nov 19, late evening:
+- Ezra reviewed the first draft of `docs/reference-definition.md` and gave about 25 points. What Ezra decided is decision 18 in the plan. The file was rewritten as draft 2. It now has four parts: what a reference is (sent to both models), the reader's task, the evaluator's task, and the checks the script does by itself. The notes to Ezra that were in the old part 6 are gone from the file, because every word of parts 1 to 3 is now prompt text.
+- Things that changed in the definition because of Ezra's points: a condition like "subject to" is judged by what comes after it, not by the words. If a section of the handbook is about it, it is a reference. The pointing words are described by what they do, with a list that says it is not complete. This also keeps the gold list independent of the phrases the reference-finding program looks for. If the gold list only had those phrases, recall would look better than it is.
+- All 13 example sentences in draft 2 were checked by script: the 10 from the policies part are in the chunk named, and the 3 from Academic Information are in the PDF. Two examples of draft 1 were dropped because their source is in a text that T2a did not chunk.
+- Explicit references with an odd target (conduct-25 gives "Sec. 18" for permanent disqualification, and Section 18 is headed "Finality of Decision"): the evaluator's rule is that the number decides. It says in its reason that the topic looks off, and Ezra sees it in the hand check.
+- The main session checked T2a from the files. 112 chunks, no empty text, all ids unique, counts 28, 33, 34 and 17 as expected. Own checks that the task session did not run: the section numbers in every document and every fraternity Rule run from 1 with no gaps, no chunk has an uppercase "SECTION N." label inside its text, no chunk has page footer text, and the last chunk of each document ends at the end of its own section. The policies chunks are 19,665 tokens in total.
+- T2b now also adds `page` (the printed page where the section starts) to every chunk, because the review file of the sweep shows it.
+
+Nov 23:
+- Ezra decided the four open points of the sweep (decision 19 in the plan): one row per target, the evaluator is not shown the reader's label, the reader gets the full text of every section while the evaluator gets only the source and the target, and the script also makes an HTML review page.
+- The prompt text moved from `docs/reference-definition.md` to three files in `rag/prompts/`. The checks the script does by itself moved into task T2c in the plan. Two examples were added from the new whole-document chunks (a reference to another document, and a page reference), so the definition file has 15 examples, 12 of them with real ids and checked by script against the chunks.
+- Slip by the main session: it deleted `docs/reference-definition.md` before the split was written, while the second draft was not committed. The file was restored from the session transcript and the diff matched. Lesson: chain a delete after the step that replaces the file, and keep uncommitted drafts short-lived.
+- Ezra decided in the T2a session: parts with no numbered sections are one chunk each, with their title as the heading (decision 20). T2a now has 119 chunks. The main session checked them: unique ids, none empty, both references that were outside chunks are now inside one.
+- New rule from Ezra: anything that differs from the proposal is raised and logged (decision 21). The log is `docs/PROPOSAL-CHANGES.md`, started with 15 rows. The rule is in `CLAUDE.md` for both kinds of session.
+- Ezra's instruction on the 512-token limit: ask every time, never settle it. Saved in the memory notes and in open decision 3.
+- Words to use with Ezra, now decision 24 in the plan: document, chapter, section, chunk. The chunk fields are `document` and `chapter`. Ezra sent the rename to the T2a session on Nov 23. When T2a is checked again, confirm that the fields are renamed and that nothing else in the chunks changed.
+- The main session checked the rename in T2a on Nov 23. It ran the script in a scratch folder: it exits cleanly, and all four output files are byte for byte the same as the ones in the repo. The chunk fields are id, heading, part, document, chapter, text, tokens. 119 chunks, 51 with a chapter.
+- Ezra wants the old word gone everywhere ("we are now shifting the term"). The main session changed "rule set" to "document" in the plan, `CLAUDE.md`, this file, the prompt files and the proposal log. The only places left are quotes of the proposal and the line in decision 24 that says what the old word was. `CLAUDE.md` now has the words, so every session uses them.
+- Ezra reviews all the files before any commit, and the second chunking task (T2b) waits until after that (Nov 23).
+- Ezra said on Nov 23 that they are juggling other projects and work and had lost the picture of the handbook's layout. The main session gave the layout as a tree: the handbook has parts, the University Policies part holds 11 documents, two of those have chapters, and a section is one chunk. Start from that picture when a term like "document" or "Rule" comes up again.
+- Why the graph keeps both directions (Ezra asked): the link in the main example goes from conduct-25 (Sanctions) to conduct-2 (the misconduct list). A question about cheating finds conduct-2. From there the penalty section can only be reached by asking "which sections point to this one". That is the incoming direction. Laksono and Rijati found that this direction gave all of their gain.
 
 ## 3. The gold list sweep (decided Nov 19, decision 16, task T2c)
 
@@ -170,13 +209,21 @@ What follows from this:
    - T1 (Nov 16) gave the first signal, and it points this way. On the 28 conduct sections, conduct-2 and conduct-25 are both in the top 3 for all 5 penalty questions. So the main example of the proposal ("penalty for cheating" finds Section 2 but misses Section 25) did not happen here.
    - Why it is not final: the index had 28 sections, and Section 25 was the only one about penalties. The full handbook has other sections about penalties (the Anti-Sexual Harassment Code, the fraternity rules, the academic rules on dismissal), and they will compete with it. The rank can only stay the same or get worse.
    - Why it may hold anyway: every question asks for a "penalty", "punishment" or "suspension", and Section 25 is full of those words. Even "What happens to a student caught gambling on campus?", which has no penalty word, put Section 25 at rank 2.
+   - Found by Ezra on Nov 23: Section 25 itself has the word "cheating" twice, in its first lines ("All cases involving cheating or dishonesty shall be investigated..."). So the cheating question is easy for two reasons, and it is a weak example for the paper (row 18 in the proposal log). For the other four acts the picture is cleaner. Section 25 has no "gambling", "knife" or "alcohol". It names those acts only as "Section 2 (e)" and so on. It still ranked 1 to 3, because it has "penal" 34 times and "suspen" 20 times, and every question asks for a penalty.
+   - The questions are not bad. They are what a student would ask. The lesson is that a question asking for a penalty is close in meaning to the penalties section, with or without a reference. Wait for the run on the whole handbook before changing anything about the questions.
+   - First case where the reference search wins, found by Ezra on Nov 23 and rerun by the main session with the same result. Question: "What will happen if i bring shabu in the university?" On the 28 conduct sections the 8 most similar are 26, 4, 2, 3, 21, 16, 1, 5, and Section 25 is at rank 11. Section 2 is found because it has the word "shabu" in its list of drugs. Section 25 has no drug word at all and names the act only by its Section 2 letter. Plain search with 8 misses Section 25. The search that follows references gets it, because Section 25 points to Section 2, which is in the top 5.
+   - The same question with "illegal drugs" in place of "shabu" puts Section 25 at rank 2. So the win depends on one word. It is a real example and a good sign, not a result. It was also found by trying questions and looking at the outcome, so it cannot be used to pick the test questions.
+   - Still to check: the same question on the whole handbook, where fraternity-I-1 also talks about banned substances.
+   - Ezra's view, Nov 23: the five T1 questions are stiff and not how a student asks. The test questions should be more natural. A rule for what "natural" means has to be written down before the 40 questions are drafted (T5), so that nobody can say the questions were made to fit. Done the same night: decision 26 in the plan, agreed by Ezra as a first draft. Ezra also wants the baseline questions replaced by natural ones now. The main session proposed six, written without running any of them, and waits for Ezra's answer. Later the same night Ezra wrote the six questions himself (they are in the plan under T2b, word for word) and agreed to the sentence for Section 2.6 of the paper, which is now in `paper/report/main.tex`. The change to the introduction's cheating example is on hold until the run on the whole handbook, and pinned in the memory notes. Ezra also agreed that T2b runs the eleven questions twice, on the 28 conduct sections and on the whole handbook, so the effect of the splitting, of the bigger index and of the wording can each be seen.
+   - Ezra ran his six natural questions on the 28 conduct sections late on Nov 23 (old setup, no splitting). `rag/outputs/t1_baseline.csv` now has 12 rows. For all six, both needed sections are in the top 5. Rank of conduct-2 and conduct-25: cheating 2 and 1, gambling 1 and 2, knife 1 and 2, beer in the dorm 1 and 5, damaging property 1 and 2, shabu (new wording, "got caught with bringing shabu inside school") 1 and 3. So natural wording did not open a gap on this small index, and the shabu win from the earlier wording (rank 11) did not carry over to the new wording. The questions stay as written (decision 26).
+   - Why the small index is an easy test: the top 5 of 28 sections is 18% of everything there is to return. On the whole handbook, with about 200 sections, the top 5 is under 3%.
    - If the full index shows the same, the honest result for this link is "the baseline already finds both sections". That is a finding to report, and it differs from Laksono and Rijati, whose baseline got all needed articles for only half of their linked multi-hop questions. Lowering k would not change it, since both sections were in the top 3.
 3. **Long sections.** bge-small reads only the first 512 tokens of a chunk. Anything after the limit is invisible to the search. T1: in the conduct rules only Section 25 is over the limit (1525 tokens, the model reads up to about sanction h), and Section 2 is fine at 373. Section 25 still ranked in the top 3 for gambling and damaging property, whose penalties are past the cut. Open decision 3 waits for the T2 length table, because the other parts are not chunked yet.
 4. **Chunking the rest of the handbook (T2).** The PDF text is messy: run-in headings, subheadings, footnotes that land in the wrong section, and words that come out one per line. The plan already says to cut Support Services down first if this runs over.
 5. **Ezra's hours.** Only Ezra can do the gold reference review (128 candidates), the check of every extracted edge, and the validation of about 40 questions. The week of Nov 24 to 27 also has the first progress report, the paper presentation slides, the paper presentation, and T3 to T5.
 6. **Small samples.** Laksono and Rijati had 14 questions in their key group and did not reach significance (p = 0.059). The groups here will be about the same size or smaller. The plan already says small or null effects are reported as findings.
 
-About implicit references: the gold list has 26 named-rule candidates, 7 of them likely. That helps the number of implicit questions. But the graph only has what the program extracts. Some targets cannot be found by matching headings, for example conduct Section 28 has no heading, and some references name a whole rule set. So more implicit references in the handbook does not mean the same number of implicit edges. T3 will show the real count.
+About implicit references: the gold list has 26 named-rule candidates, 7 of them likely. That helps the number of implicit questions. But the graph only has what the program extracts. Some targets cannot be found by matching headings, for example conduct Section 28 has no heading, and some references name a whole document. So more implicit references in the handbook does not mean the same number of implicit edges. T3 will show the real count.
 
 ## 7. Laksono and Rijati (2026): facts to reuse
 
@@ -215,6 +262,16 @@ Weak points, useful for the review part of the paper presentation and for showin
 ## 8. Material for the paper
 
 Things worked out in the main session that can go into the paper. Each one says which part it is for.
+
+### A local answer model (for the Conclusion, "implications and possible uses", 5 points)
+
+Ezra's idea, Nov 23: the model that writes the answer could be a small one that runs on the same machine, so the whole thing is self-contained and could be deployed as an FAQ bot for the handbook. The reader and the evaluator of the answer key can stay Claude, because they run once, offline, and are not part of the system.
+
+- Where things stand: the search part already runs locally (bge-small and FAISS on the CPU). Only the answer step calls an outside model. The proposal names Claude for it (Section 4), and the answers are a demo that is not graded.
+- Main session's advice, given to Ezra: do not build it now. Nothing in the rubric pays for it, the chunking is behind, and it would be one more difference from the proposal. Keep the answer step as one small function that takes the question and the sections, so the model behind it can be swapped later with one change.
+- Ezra agreed on Nov 23: parked.
+- How to use it in the paper: one or two sentences under possible uses. The search needs no outside service, so with a small local model for the answer step the system could run on one machine as a handbook FAQ bot.
+- If time is left after the numbers are locked (T7), it is about an hour of work. It needs Ezra's OK first, because it adds a tool that is not in the proposal.
 
 ### Term mentions as future work (for the Conclusion, "future work", 5 points)
 
