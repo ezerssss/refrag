@@ -10,6 +10,7 @@ from transformers import AutoTokenizer
 PDF = "data/upv-student-handbook-for-ay-2024-2025.pdf"
 MODEL = "BAAI/bge-small-en-v1.5"
 MAX_TOKENS = 512
+PAGE_OFFSET = 4
 PART = "University Policies and Guidelines for Students"
 
 DOCUMENTS = [
@@ -87,7 +88,7 @@ def read_rows(handbook, first_page, last_page):
             if text and not FOOTER.fullmatch(text):
                 yield text, max(s["size"] for s in spans), all(
                     s["flags"] & 16 for s in spans
-                )
+                ), page - PAGE_OFFSET
 
 
 def read_document(handbook, document):
@@ -98,12 +99,14 @@ def read_document(handbook, document):
 
     chapter = None
     title_style = None
+    title_page = None
     previous = None
 
-    for text, size, bold in read_rows(handbook, *document["pages"]):
+    for text, size, bold, page in read_rows(handbook, *document["pages"]):
         if title_style is None:
             if text.startswith(document["start"]):
                 title, title_style, previous = [text], (size, bold), "title"
+                title_page = page
             continue
 
         if document.get("end") and text.startswith(document["end"]):
@@ -136,6 +139,7 @@ def read_document(handbook, document):
                 {
                     "number": label.group(1),
                     "chapter": chapter,
+                    "page": page,
                     "lines": [text[label.end() :]],
                 }
             )
@@ -147,7 +151,7 @@ def read_document(handbook, document):
 
         previous = kind
 
-    return " ".join(title).rstrip("*"), sections, unsectioned, footnotes
+    return " ".join(title).rstrip("*"), title_page, sections, unsectioned, footnotes
 
 
 def clean(lines):
@@ -164,7 +168,9 @@ def heading_of(text):
 
 
 def chunk_document(handbook, document):
-    title, sections, unsectioned, footnotes = read_document(handbook, document)
+    title, title_page, sections, unsectioned, footnotes = read_document(
+        handbook, document
+    )
 
     if not sections:
         chunk = {
@@ -173,6 +179,7 @@ def chunk_document(handbook, document):
             "part": PART,
             "document": title,
             "chapter": "",
+            "page": title_page,
             "text": clean(unsectioned[0]["lines"]),
         }
 
@@ -202,6 +209,7 @@ def chunk_document(handbook, document):
                 "part": PART,
                 "document": title,
                 "chapter": chapter["title"] if chapter else "",
+                "page": section["page"],
                 "text": re.sub(r"^-\s*", "", text),
             }
         )

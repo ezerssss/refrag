@@ -96,9 +96,9 @@ Example 6
 - Reason: it gives two section numbers. Each target gets its own record.
 
 Example 7
-- Section: id after T2b, the rule on permanent disqualification in Academic Information
+- Section: `academic-25`
 - Sentence: "Any student who was dropped in accordance with the rules on Dismissal and again fails"
-- Answer: one record. Target: id after T2b, the section headed "Dismissal". Label implicit.
+- Answer: one record. Target `academic-24`, label implicit.
 - Reason: "in accordance with the rules on" points, and "Dismissal" names the rule. There is no number.
 
 Example 8
@@ -108,9 +108,9 @@ Example 8
 - Reason: it points to a paragraph of the same section.
 
 Example 9
-- Section: id after T2b, the rule on studying abroad in Academic Information
+- Section: `academic-5`
 - Sentence: "then they may apply for leave of absence (LOA) from the University"
-- Answer: one record. Target: id after T2b, the section headed "Leave of Absence (LOA)". Label term.
+- Answer: one record. Target `academic-26`, label term.
 - Reason: leave of absence has its own section, and nothing in the sentence tells the reader to look there.
 
 Example 10
@@ -120,7 +120,7 @@ Example 10
 - Reason: "in accordance with the provisions of" points, and it names a whole document, not one section. In the hazing rules, "the Revised Rules and Regulations" is the short name of the fraternity rules.
 
 Example 11
-- Section: id after T2b, the rule on cross-registration in Academic Information
+- Section: `academic-12`
 - Sentence: "Admission is subject to availability of slots and must have the approval of the Dean of the unit concerned."
 - Answer: no records.
 - Reason: no section is about slots, and the approval of a Dean is not a section.

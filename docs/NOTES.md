@@ -11,20 +11,26 @@ If a note here turns into a decision about the tasks, it moves to the plan.
 
 ## 0. Where things stand (update this every time something changes)
 
-Last updated: Nov 24, after midnight. Ezra asked for everything to be saved here before a compact.
+Last updated: Nov 24, about 2 am, after the main session checked T2b.
 
 What is done:
-- T0 (repo), T1 (first search test on the 28 conduct sections) and T2a (University Policies chunked: 119 chunks) are done, committed and pushed. The commits are `0b831b7` ("dynamic chunking") and `ae42d50` ("memory"), both by Ezra on Nov 24.
-- The T2a session reworked its script late on Nov 23 (it reads the PDF row by row, its config lists the 11 documents, and it has no comments). The main session ran it again in a scratch folder after the commit: it exits cleanly, all four output files are the same as the committed ones, the numbering has no gaps, the conduct chunks equal the T1 chunks, and all 12 example sentences in the prompt files are still inside their chunks.
-- `rag/outputs/t1_baseline.csv` has 12 rows: the five old questions, Ezra's first shabu try, and Ezra's six natural questions. Section 6, risk 2 has what they showed.
+- T0 (repo), T1 (first search test on the 28 conduct sections) and T2a (University Policies chunked: 119 chunks) are done, committed and pushed. The last commit is `cdf473a` ("compacted"), by Ezra on Nov 24.
+- T2b is done and checked by the main session, and it is NOT committed. Ezra said "not yet" to the commit in the T2b session. The files: `rag/src/t2b_chunk_all.py`, `rag/src/t2a_chunk_policies.py` (gained the page field), `rag/outputs/chunks.json`, `rag/outputs/chunks_policies.json`, `rag/outputs/t2_baseline_full.csv`, three `t2b_*.csv` files and `docs/STATUS.md`.
+  - The whole handbook is 160 chunks: 32 Academic Information, 9 Support Services, 119 University Policies. 20 chunks are over 512 tokens, and the search index has 218 pieces.
+  - The main session's checks: both scripts were run again in a scratch folder and all nine output files are the same, byte for byte. In the two new parts, the only words on the PDF pages that are in no chunk are the two part titles, the two footnotes and one raised footnote mark.
+  - What the baseline showed is in section 6, risk 2, at the end.
+- The three prompt examples that waited for Academic Information ids are filled in (`rag/prompts/reference_definition.md`, examples 7, 9 and 11). Each sentence was checked to be inside its chunk.
 
-What is not committed: the comments line in `CLAUDE.md` and this state block, both changed after Ezra's commit. Ask Ezra before committing.
+What is not committed: all of T2b (above), plus the main session's edits of Nov 24: the plan (decision 27, two lines added to decision 25, the T2c line), `docs/PROPOSAL-CHANGES.md` (rows 1 and 13 updated, rows 20 to 22 added), `rag/prompts/reference_definition.md` and this file. Ask Ezra before committing.
+
+Open with Ezra since Nov 24, not decided:
+- Ezra feels the chunking scripts have become too complex and wants to drop the programmatic way and keep the chunks in one file. The main session's advice: do not redo anything. Make `rag/outputs/chunks.json` the source of truth from now on. Keep the two scripts in the repo as the record of how the file was first made, and do not run or change them again. A chunk that does not match the handbook is fixed in the file itself, with one line in a corrections list, and never to make a search result better. This would change decision 13 (no hand edits) and needs one sentence in Section 2.3 of the paper. If Ezra says yes, write it as a decision in the plan and add a row to the proposal log.
+- The introduction example (row 18 of the proposal log, pinned in the memory notes). The whole-handbook run is in, so this can be discussed now. Shabu is no longer the clean example. See risk 2.
 
 What comes next, in order:
-1. T2b in a new task session. Everything it needs is in the plan under T2b: chunk Academic Information and Support Services, write `outputs/chunks.json` with the fields document, chapter and page, build the index with long sections split into pieces (decision 25), and run the eleven baseline questions twice, on the 28 conduct sections and on the whole handbook. No comments in the code.
-2. The main session checks T2b. Then it fills the three examples in `rag/prompts/reference_definition.md` that say "id after T2b". Then it brings up the introduction example with Ezra (pinned in the memory notes, row 18 of the proposal log).
-3. T2c, the answer key sweep, in a new task session. It starts with a trial on 5 chunks that shows Ezra the cost. It needs `ANTHROPIC_API_KEY` in `rag/.env`. On Nov 24 that file did not exist yet.
-4. Ezra's hand check of the sweep (decision 17), then T3, the reference-finding program.
+1. Ezra answers the chunk file question above, and says yes or no to the commit of T2b.
+2. T2c, the answer key sweep, in a new task session. It starts with a trial on 5 chunks that shows Ezra the cost. It needs `ANTHROPIC_API_KEY` in `rag/.env`. The file exists since Nov 24 and git ignores it. The main session did not open it, so whether the key is in it is for Ezra to confirm. The prompt: `Do task T2c only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
+3. Ezra's hand check of the sweep (decision 17), then T3, the reference-finding program.
 
 Decided on Nov 23 and 24 (all in the plan under "Decided"):
 - 18 and 19: how the sweep is built. JSON answers, checks by code, one row per target, the evaluator does not see the reader's label or note, the reader gets every section's full text, the evaluator gets only the source and the target, an HTML review page, three prompt files in `rag/prompts/`.
@@ -35,13 +41,14 @@ Decided on Nov 23 and 24 (all in the plan under "Decided"):
 - 24: the words document, chapter, section and chunk. The fields are `document` and `chapter`. "Rule set" is not used any more.
 - 25: sections over 512 tokens are split into pieces for the search only, 50 tokens of overlap, results are whole sections. Ask Ezra before changing any part of it.
 - 26: what a natural question is (first draft).
+- 27: how the two parts with no section numbers are chunked, and their ids (Ezra's choices in the T2b session).
 - Also: footnotes stay out (decision 12 stands), no comments in code, the local answer model is parked.
 
 The paper:
 - The LaTeX source is in `paper/report/` (`main.tex`, `references.bib`) and compiles. Build files and `main.pdf` are ignored by git. For the final zip, copy `llncs.cls` and `splncs04.bst` into the folder.
 - Two changes are in `main.tex`, both agreed by Ezra: a paragraph on splitting long sections at the end of Section 2.3, and a sentence on how questions are written in Section 2.6.
 - Before writing any paper text, read the memory note on Ezra's writing style. The paper voice is not the short-sentence voice of these replies. Always show before and after, and edit only after Ezra agrees.
-- `docs/PROPOSAL-CHANGES.md` has 19 rows. Wording is agreed for rows 13 and 19 only. Row 16 was shown twice and is not agreed. Row 18 (the cheating example) is on hold until T2b. Ezra wants one sitting for the whole log, with no date yet.
+- `docs/PROPOSAL-CHANGES.md` has 22 rows. Rows 20 to 22 came from T2b. Wording is agreed for rows 13 and 19 only. Row 16 was shown twice and is not agreed. Row 18 (the cheating example) is on hold until T2b. Ezra wants one sitting for the whole log, with no date yet.
 
 Still open with Ezra: section 1 below.
 
@@ -152,6 +159,13 @@ Nov 24, after midnight:
 - The main session's advice, given to Ezra: keep removing them (decision 12) and say it honestly in the paper with the counts. Reasons: the test is about which sections are found, and a footnote does not change which sections a question needs. Putting them back is risky, because three footnotes are printed inside the wrong section, and several contain section numbers that the reference-finding program would turn into wrong links. Not changed unless Ezra says so.
 - Ezra agreed on Nov 24: footnotes stay out, because assigning them to the right chunk by rule is hard. Decision 12 stands. Ezra also asked whether chunks have to be made by a program at all. The main session's answer: keep it rule-based (the proposal promises splitting by pattern, the code is released, about 200 sections by hand is slow and cannot be rerun, and decision 13 says no hand edits). If a hand fix is ever truly needed, the accepted form is a small corrections file that the code applies and the paper reports, not edits in the output.
 
+Nov 24, about 2 am (T2b came back):
+- Ezra's choices in the T2b session are now decision 27 in the plan, with two lines added to decision 25 (a cut never falls inside a word, and scoring by the best piece stays although it lets the Privacy Notice into the top 5).
+- The T2b session noted that the plan was wrong on one point: the six natural questions had already been run once on the 28 conduct sections, by Ezra, before T2b.
+- Example 9 of the reference definition had its section described wrongly. The sentence "then they may apply for leave of absence (LOA) from the University" is in Classification of Students (`academic-5`), not in a section on studying abroad. Fixed when the ids were filled in.
+- Ezra asked whether to give up on chunking by program. See section 0, "Open with Ezra".
+- A thing to remember for T3: the feeling that the code is a pile of fixes for a handbook with no standard layout will come back there, and stronger. The difference is that the reference-finding program is the thing being tested (the second research question). Its misses are counted against the answer key and reported. So the way out there is a few general patterns and an honest count of what they miss, not fixes by hand and not a pattern for every odd case.
+
 ## 3. The gold list sweep (decided Nov 19, decision 16, task T2c)
 
 What was decided is in the plan. This section keeps how the idea started and what was discussed. Where the text below differs from the plan, the plan is right. Two things changed after the discussion: the models are Sonnet 5.5 as reader and Opus 5.5 as evaluator, and the paper wording is on hold.
@@ -245,6 +259,14 @@ What follows from this:
    - Ezra ran his six natural questions on the 28 conduct sections late on Nov 23 (old setup, no splitting). `rag/outputs/t1_baseline.csv` now has 12 rows. For all six, both needed sections are in the top 5. Rank of conduct-2 and conduct-25: cheating 2 and 1, gambling 1 and 2, knife 1 and 2, beer in the dorm 1 and 5, damaging property 1 and 2, shabu (new wording, "got caught with bringing shabu inside school") 1 and 3. So natural wording did not open a gap on this small index, and the shabu win from the earlier wording (rank 11) did not carry over to the new wording. The questions stay as written (decision 26).
    - Why the small index is an easy test: the top 5 of 28 sections is 18% of everything there is to return. On the whole handbook, with about 200 sections, the top 5 is under 3%.
    - If the full index shows the same, the honest result for this link is "the baseline already finds both sections". That is a finding to report, and it differs from Laksono and Rijati, whose baseline got all needed articles for only half of their linked multi-hop questions. Lowering k would not change it, since both sections were in the top 3.
+   - The whole handbook, run in T2b on Nov 24 (`rag/outputs/t2_baseline_full.csv`, 160 sections, long sections split). Twelve questions: the five from T1, Ezra's six natural ones, and Ezra's first shabu try. Rank of conduct-2 and conduct-25:
+     - Both in the top 5 for 6 questions: the two cheating questions, the two damaging-property questions, and the T1 gambling and drinking questions.
+     - conduct-2 in the top 5 and conduct-25 at rank 8 for 3 questions: Ezra's gambling, knife and new shabu questions. Plain search with 8 finds conduct-25 here, so the reference search can only tie.
+     - T1 knife question: 8 and 6. Neither is in the top 5, both are in the top 8. The reference search has nothing to start from, so plain search with 8 wins this one.
+     - Ezra's beer in the dorm question: 1 and 27. This is the only one of the twelve where the reference search can beat plain search with 8. It is not sure to. conduct-25 is added only if it is among the 3 most similar sections linked to the top 5, and fraternity-I-1 is also in that top 5 and may have many linked sections that rank higher. This is known only when the graph exists (T3).
+     - Ezra's first shabu try: 22 and 40. Nothing finds either.
+   - What it means: the bigger index did open a gap for plain search with 5 (6 of 12 miss conduct-25). Plain search with 8 closes most of it (10 of 12 have both). On this one link the reference search is at best level with plain search with 8. This is twelve questions on one link, picked partly by looking at results, so it is a sign and not a result. The 40 test questions cover many links.
+   - What pushes conduct-25 down: the fraternity rules on misconduct (fraternity-I-1 and I-3), ash-18 (Preventive Suspension) and the Privacy Notice.
 3. **Long sections.** bge-small reads only the first 512 tokens of a chunk. Anything after the limit is invisible to the search. T1: in the conduct rules only Section 25 is over the limit (1525 tokens, the model reads up to about sanction h), and Section 2 is fine at 373. Section 25 still ranked in the top 3 for gambling and damaging property, whose penalties are past the cut. Open decision 3 waits for the T2 length table, because the other parts are not chunked yet.
 4. **Chunking the rest of the handbook (T2).** The PDF text is messy: run-in headings, subheadings, footnotes that land in the wrong section, and words that come out one per line. The plan already says to cut Support Services down first if this runs over.
 5. **Ezra's hours.** Only Ezra can do the gold reference review (128 candidates), the check of every extracted edge, and the validation of about 40 questions. The week of Nov 24 to 27 also has the first progress report, the paper presentation slides, the paper presentation, and T3 to T5.

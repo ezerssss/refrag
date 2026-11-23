@@ -94,3 +94,72 @@
   6. The proposal does not mention the 512-token limit of the embedding model. Nine chunks are over it (see above). Open decision 3. Not settled yet.
   7. The proposal does not say how the start and end of each document are found. They are set by hand in the script's config: the PDF pages (from the table of contents), the text the title starts with, and where needed the line right after the document. Inside each document the sections are found by pattern, as Section 2.3 says. For the 7 documents with no numbered sections, the config gives the whole chunk, and only the title is found by font. Ezra decided on Nov 23 to keep the config and not read the boundaries from the table of contents in code. The paper still needs the sentence. Suggested wording, not yet agreed: "The start and end of each document were taken from the table of contents, and each document was split into sections by pattern."
 - Code clean-up (Nov 23, Ezra asked for simpler, more readable code): `t2a_chunk_policies.py` and `t1_conduct_baseline.py` were rewritten to read the PDF row by row (above). Checked by comparing outputs before and after. The four T1 outputs are byte-for-byte the same as the committed ones, baseline ranks included. In T2a, `chunks_policies.json` and `t2a_long_sections.csv` are byte-for-byte the same. `t2a_footnotes.csv` has the same rows, now in handbook order. `t2a_left_out.csv` now also lists the preambles (above). The T1 entry above describes the old T1 code, but its results still hold.
+
+## T2b. Academic Information, Support Services, the full chunk file and the baseline (2026-11-24)
+- Built: `rag/src/t2b_chunk_all.py`. It chunks Academic Information (printed pages 16 to 44) and Support Services and Facilities (45 to 77), adds the 119 policies chunks from `outputs/chunks_policies.json`, and writes `outputs/chunks.json` with 160 chunks in handbook order. Then it builds the search index with long sections split into pieces (decision 25) and runs the baseline questions. Run `src/t2a_chunk_policies.py` first, because T2b reads its output.
+- Also changed: `src/t2a_chunk_policies.py` now saves `page`, the printed page where a section starts (PDF index minus 4, from T0). Nothing else changed: `chunks_policies.json` is the same as before apart from the new field, and the three T2a CSV files are byte-for-byte the same. The pages match the table of contents (conduct 80, Anti-Sexual Harassment Code 94, org-guidelines 115, privacy 150).
+- Ezra's choices in this session (Nov 24), all as suggested:
+  1. Academic Information: a section starts at every bold heading in capital letters (the 28 in the table of contents) and at every run-in heading, which is a bold phrase that ends in a period at the start of a line, followed by plain text. The run-in rule finds exactly four, all in Scholastic Delinquency: Warning, Probation, Dismissal and Permanent Disqualification. So 32 chunks. Smaller bold subheadings, like "Within the University" under Cross-Registration, stay inside their chunk. Probation is the chunk right before Dismissal, so "the preceding rule" in Dismissal can be linked by position in T3.
+  2. Support Services: one chunk per heading in the table of contents. These are the office headings (A. to E., 14 pt) and the four services under the Office of Student Affairs (12 pt). So 9 chunks. The 11 pt bold lines in this part are a mix of subheadings, scholarship names, staff names and "VISION" or "MISSION", so they are not used.
+  3. Ids: `academic-1` to `academic-32` and `support-1` to `support-9`, numbered in reading order. The handbook does not number these sections, so the numbers are ours.
+  4. A cut between two pieces never falls inside a word. If token 510 is in the middle of a word (the tokenizer splits rare words into parts), the cut moves back to the start of that word. A piece can then be a few tokens shorter than 510, and the overlap a few tokens longer than 50.
+- Fields: every chunk has id, heading, part, document, chapter, page, text and tokens. In the two new parts:
+  - heading is the heading as printed, so the main headings are in capital letters ("LEAVE OF ABSENCE (LOA)"). A run-in heading loses its period ("Dismissal").
+  - document is the main heading the chunk belongs to. For Academic Information that is the chunk's own heading, and for the four run-in sections it is "SCHOLASTIC DELINQUENCY". For Support Services it is the office heading, so the four services have "A. OFFICE OF STUDENT AFFAIRS (OSA)".
+  - chapter is empty.
+  - text starts with the heading. This is unlike the 7 whole-document chunks of T2a, whose title is not in the text, and like the numbered sections, whose text starts with their heading. So the count of chunks with no title in the embedded text stays at 41 (decision 23).
+- How the text is read: the same row-by-row reading as T2a. Two small differences. Spans under 7 pt are dropped, because they are the raised footnote marks (the "1" after "SCHOLASTIC DELINQUENCY"). And a space is put after every bullet sign "●", because the PDF prints some bullets right against the next word. The tokenizer then read "●Grants" as "●" and "##grants" and not as the word "grants". 26 bullets in support-4, support-7 and support-9 had this.
+- Footnotes: Academic Information has two, found by font size as in T1 (body 10.5 to 12 pt, footnotes 8 and 9 pt). They are removed and listed in `outputs/t2b_footnotes.csv`:
+  - academic-11 (Registration): "* Please refer to the payment process through Land Bank from the Cash Office (page 169)". This is the "(page 169)" page reference in finding 3 of the plan. With the footnote removed, it is in no chunk. It points to the annexes, which are outside the corpus anyway.
+  - academic-21 (Scholastic Delinquency): "OVPAA MEMORANDUM NO.: 2023-55", the source of the rules.
+  - Support Services has no footnotes: no underscore line and no "*" note on any of its pages. Its tables and scholarship lists are printed at 8 to 9.5 pt, so the font-size rule would delete real text there. The rule is switched off for this part in the config.
+- Length per part (tokens, bge tokenizer), also in `outputs/t2b_part_stats.csv`:
+
+  | Part | Chunks | Min | Median | Max | Over 512 |
+  |---|---|---|---|---|---|
+  | Academic Information | 32 | 34 | 240.5 | 1476 | 4 |
+  | Support Services and Facilities | 9 | 117 | 952 | 4226 | 7 |
+  | University Policies and Guidelines for Students | 119 | 18 | 93 | 7429 | 9 |
+
+- Sections over 512 tokens and how many pieces each got (20 in all, also in `outputs/t2b_long_sections.csv`): academic-5 Classification of Students (1476, 4 pieces), academic-6 Admission (816, 2), academic-11 Registration (580, 2), academic-30 Graduation with Honors (603, 2), support-2 Guidance and Counseling (566, 2), support-4 Scholarships and Financial Assistance (4226, 10), support-5 Residential Services (952, 2), support-6 Health Services (592, 2), support-7 Library Services (1125, 3), support-8 TLRC (1848, 4), support-9 Gender and Development (1494, 4), conduct-25 (1525, 4), ash-4 (638, 2), ash-16 (998, 3), ash-21 (941, 2), org-guidelines (2610, 6), soa-policies (743, 2), fraternity-I-1 (1271, 3), hazing-9 (674, 2), privacy (7429, 17). The index has 218 pieces for 160 sections.
+- The search functions for T4: `build_index(chunks)` splits and embeds, and `rank_sections(index, question)` returns every section with its score, best first. A section's score is the score of its best piece. The piece size (510) and the overlap (50) are constants at the top of the script.
+- Checked:
+  - 160 chunks, no empty chunks, ids are unique, every chunk has a page.
+  - Every piece is at most 512 tokens with the model's own 2 tokens counted.
+  - The pieces of every section, joined back with the overlaps taken out, give the section's text exactly. The join uses only the piece texts: each piece is joined at the longest end of the text so far that it starts with.
+  - The 10 random chunks (seed 197): support-3, academic-1, academic-9, academic-11, academic-2, academic-13, academic-8, academic-3, academic-32, academic-30. I compared all 41 new chunks, not only these 10, with the PDF text from PyMuPDF's plain `get_text()`, as in T2a. 39 match word for word. The other two differ only by their removed footnote: academic-11 matches exactly once the footnote is put back, and academic-21 also has the raised "1" glued to its heading in the plain text. As in T2a this was a text comparison, not a look at the printed page.
+  - No text sits between the part title and the first heading in either part.
+- Baseline (`outputs/t2_baseline_full.csv`): the 5 T1 questions word for word, Ezra's 6 new questions word for word, and the earlier shabu question marked "tried earlier". Each was run twice with the same code: on an index of only the 28 conduct sections, and on the whole handbook. Both indexes split long sections. Columns: index, set, question, top 5, and yes/no and rank for conduct-2 and conduct-25.
+
+  | Question | conduct-2 rank (28 / whole) | conduct-25 rank (28 / whole) |
+  |---|---|---|
+  | T1 cheating | 2 / 2 | 1 / 1 |
+  | T1 gambling | 1 / 1 | 2 / 4 |
+  | T1 knife | 3 / 8 | 1 / 6 |
+  | T1 drinking | 1 / 1 | 3 / 5 |
+  | T1 damaging property | 2 / 2 | 1 / 1 |
+  | new cheating | 2 / 2 | 1 / 1 |
+  | new gambling | 1 / 2 | 2 / 8 |
+  | new knife | 1 / 2 | 2 / 8 |
+  | new drinking beer in the dorm | 1 / 1 | 5 / 27 |
+  | new damaging property | 2 / 3 | 1 / 1 |
+  | new shabu | 1 / 1 | 3 / 8 |
+  | tried earlier shabu | 3 / 22 | 4 / 40 |
+
+  - What the splitting changed: on the 28 conduct sections, the earlier shabu question now has conduct-25 at 4. In T1, with conduct-25 cut off at 512 tokens, it was 11. The other old ranks moved by at most one place.
+  - What the bigger index changed: conduct-2 stays in the top 3 for 10 of the 12 questions. conduct-25 drops out of the top 5 for 6 of the 12 (the T1 knife question, the new gambling, knife, drinking and shabu questions, and the earlier shabu question). For four of them it is at 6 or 8, so a top 8 still has it. For the new drinking question it is at 27, while conduct-2 is at 1. That is the case the reference graph is meant for: conduct-25 refers to conduct-2. For the earlier shabu question both are far down (22 and 40).
+  - What pushes conduct-25 down: mostly the fraternity rules on misconduct (fraternity-I-1 and I-3), ash-18 Preventive Suspension, and the Privacy Notice.
+- Differs from the plan:
+  - The plan says the six new questions had never been run. They had: `src/t1_conduct_baseline.py` already lists them, and `outputs/t1_baseline.csv` has them as rows 7 to 12 (commit 0b831b7). That run was on the 28 conduct sections without the split. I did not change either file.
+  - The Privacy Notice (privacy, 17 pieces) is in the top 5 for 5 of the 12 whole-handbook questions (the new cheating, gambling, knife and shabu questions, and the earlier shabu question), though it has nothing on penalties. Scoring a section by its best piece gives a section with many pieces many chances to score high. Ezra decided on Nov 24 to keep scoring by the best piece. Why it happens, from the scores of all 17 pieces:
+    - Only its best one or two pieces reach the top 5, and only just (for the new cheating question its best piece scores 0.613, and the 5th section also scores 0.613). Its middle piece scores 0.575 and is in the top 5 for no question. So the many pieces are what let it in.
+    - It happens only for the casual questions (5 of the 7), never for the 5 T1 questions. With casual wording every section scores lower: the 5th place needs 0.54 to 0.63, against 0.63 to 0.73 for the T1 questions. So a loosely related piece gets in more easily.
+    - The pieces that win are about students and rules, and are written to "you": "determine your academic progress and compliance with the University's retention and other rules; ... act on appeals on such matters", "any offense that you have committed ... for which disciplinary proceedings may be conducted". My guess, not measured: the model matches "a student in trouble with the rules", not penalties.
+  - The last four subheadings of Library Services (Web and Online Services, Ways to Access eBooks, Online Assistance, Email Addresses) are followed by pictures only, so support-7 ends in four headings with no text.
+  - Permanent Disqualification (academic-25) also holds the general paragraphs printed after it, on grades of INC and 4 in the GWA and on readmission of dismissed students. They belong to Scholastic Delinquency as a whole, but the run-in rule puts them in the last run-in section. Left as it is (decision 13).
+  - Support Services chunks are much bigger than the other sections. Scholarships and Financial Assistance (support-4) is 4226 tokens and holds the whole list of about 30 scholarships.
+- Differs from the proposal (each one needs a choice: change the paper, or change the code):
+  1. Section 2.3 says the text is split on headings such as "SECTION N.". Academic Information and Support Services have no section numbers. They are split on bold headings in capital letters and, in Academic Information, on run-in headings like "Probation.". Suggested: change the paper.
+  2. Section 2.3 says each section of the handbook becomes one chunk. In Support Services one chunk is one heading of the table of contents, which can hold many subheadings (support-4 holds about 30 scholarships). Suggested: change the paper.
+  3. Footnotes (row 1 of the proposal log): the other two parts are now counted. Academic Information has 2, and one of them is a page reference. Support Services has none. Suggested: change the paper, in the same sentence as row 1.
+  4. The ids of the two new parts are numbers in reading order that the handbook does not print. Section 2.3 only asks for a unique id, so this may need no change. Suggested: one phrase in the paper, if any.

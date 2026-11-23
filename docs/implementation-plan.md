@@ -128,12 +128,20 @@ Not part of the current plan. No coding session should start this on its own.
     - The search that follows references ranks the linked sections by the same score, the best piece of each.
     - The overlap is not tuned. It is picked before any result is seen and stays. Trying values until the results look good is the same trap as trying values of k, which is on the CUT list.
     - It is not in the proposal. It is row 13 in docs/PROPOSAL-CHANGES.md, and the paper gets a short paragraph on it.
+    - Added Nov 24 (Ezra's choice in the T2b session): a cut between two pieces never falls inside a word. If the cut lands in the middle of a word, it moves back to the start of that word. A piece can then be a few tokens shorter than 510, and the overlap a few tokens longer than 50.
+    - Added Nov 24: scoring a section by its best piece gives a section with many pieces many chances to score high. On the whole handbook the Privacy Notice (17 pieces) is in the top 5 for 5 of the 12 baseline questions, all of them casual ones, though it says nothing about penalties. Ezra saw this in the T2b session and decided to keep scoring by the best piece. It is the same for all three ways of searching, so the comparison stays fair. The paper gets a sentence on it.
 26. What a natural question is (first draft, agreed by Ezra on Nov 23). It applies to every question the search is tested with: the few baseline questions and the 40 test questions of T5.
     - Written in the first person, the way a student would type it in a chat.
     - Everyday words, not the wording of the handbook.
     - No section numbers and no document names.
     - Written before any search is run on it. No question is dropped or reworded because of how a search did on it.
     - Why: the five questions of T1 read like the handbook ("What penalty does a student get for damaging university property?"). Ezra's own question, "What will happen if i bring shabu in the university?", is how a student really asks, and it was the first case where plain search with 8 missed the penalty section. The rule is written down before the questions so nobody can say they were made to fit.
+27. How Academic Information and Support Services are chunked (Ezra's choices in the T2b session, Nov 24). Neither part has section numbers.
+    - Academic Information: a section starts at every bold heading in capital letters (the 28 in the table of contents) and at every run-in heading, which is a bold phrase that ends in a period at the start of a line. There are four, all under Scholastic Delinquency: Warning, Probation, Dismissal and Permanent Disqualification. So 32 chunks.
+    - Support Services: one chunk per heading of the table of contents. So 9 chunks. The smaller bold lines in this part are a mix of subheadings, scholarship names and staff names, and the font does not tell them apart. These chunks are much bigger than a section elsewhere (Scholarships and Financial Assistance is 4226 tokens).
+    - Ids: `academic-1` to `academic-32` and `support-1` to `support-9`, in reading order. The handbook does not print these numbers.
+    - The whole handbook is 160 chunks in outputs/chunks.json. 20 are over 512 tokens, and the search index has 218 pieces.
+    - The four differences from the proposal are rows 1 and 20 to 22 of docs/PROPOSAL-CHANGES.md.
 
 ## Tasks
 
@@ -217,7 +225,7 @@ Not part of the current plan. No coding session should start this on its own.
 
 ### T2c. Gold list sweep (about 2 h, after T2b, before Nov 25)
 - Added Nov 19 (decision 16). It makes the answer key that T3 uses for recall and T5 uses for drafting questions.
-- Needs first: outputs/chunks.json from T2b, the three prompt files in rag/prompts/ checked by Ezra, and ANTHROPIC_API_KEY in .env. The three examples in reference_definition.md that say "id after T2b" must have their real ids filled in by the main session. If one of these is missing, stop and tell Ezra.
+- Needs first: outputs/chunks.json from T2b, the three prompt files in rag/prompts/ checked by Ezra, and ANTHROPIC_API_KEY in .env. The three examples in reference_definition.md that waited for Academic Information ids were filled in by the main session on Nov 24 (academic-25 to academic-24, academic-5 to academic-26, and academic-12), and each sentence was checked to be inside its chunk. If one of these is missing, stop and tell Ezra.
 - Changed Nov 19 and Nov 23 (decisions 18 and 19). The prompt text is in three files in rag/prompts/. The script reads them and does not carry its own copy of the text. Do not change the prompt files. If one looks wrong, stop and tell Ezra.
 - Do: one script, src/t2c_gold_sweep.py, with two steps.
   1. Reader. For each chunk, one call to Claude Sonnet 5.5 (`claude-sonnet-5-5`). The system prompt is reference_definition.md, then reader_instructions.md, then every section of the handbook with its id, heading, page and full text. The user message names the one chunk to read. It returns a list of records: quote, target_id, label, note. The script adds the source id.
