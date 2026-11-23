@@ -53,16 +53,21 @@ def apply_corrections(chunks):
         if row["id"] not in by_id:
             raise SystemExit(f"Correction for {row['id']}: no chunk has this id")
 
-        text = by_id[row["id"]]["text"]
-        found = text.count(row["find"])
+        if row["field"] not in ("text", "heading"):
+            raise SystemExit(
+                f"Correction for {row['id']}: field must be text or heading"
+            )
+
+        value = by_id[row["id"]][row["field"]]
+        found = value.count(row["find"])
 
         if found != 1:
             raise SystemExit(
-                f"Correction for {row['id']}: the find text is in the chunk"
+                f"Correction for {row['id']}: the find text is in the {row['field']}"
                 f" {found} times, not once"
             )
 
-        by_id[row["id"]]["text"] = text.replace(row["find"], row["replace"])
+        by_id[row["id"]][row["field"]] = value.replace(row["find"], row["replace"])
 
     return len(corrections)
 
