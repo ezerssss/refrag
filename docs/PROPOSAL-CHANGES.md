@@ -10,7 +10,7 @@ The last two columns are separate on purpose. "System side decided" means Ezra h
 
 | # | What differs | Proposal section | Which side changes (proposed) | System side decided by Ezra | Paper wording agreed by Ezra |
 |---|---|---|---|---|---|
-| 1 | Footnotes are removed from the chunk text. One had real content: UPV cheating cases go straight to the Student Disciplinary Tribunal. | 2.2 (lists only headers, footers and page numbers as removed) | Paper | Yes (decision 12) | No |
+| 1 | Footnotes are removed from the chunk text. More than one has real content (corrected Nov 24, the log first said one). Of the 15 in University Policies, 3 change what applies at UPV (cheating cases go straight to the Student Disciplinary Tribunal, sanctions are classified by the gravity of the offense, autonomous units set up their own tribunals), 5 give a name or say what a name means, and 7 are approval history or amounts. The other two parts are not counted yet. | 2.2 (lists only headers, footers and page numbers as removed) | Paper | Yes (decision 12) | No |
 | 2 | Not every chunk has a heading. Conduct Sections 3 and 28 have none, and hazing Section 12 gets a cut one, because headings are never fixed by hand. | 2.3 ("Each chunk will keep its heading") | Paper | Yes (decision 13) | No |
 | 3 | The 34 fraternity sections have no headings in the handbook. They keep the title of their Rule (chapter) in a separate field instead. | 2.3 | Paper | Yes (decisions 22 and 24) | No |
 | 4 | The policies are split on "SECTION N." and also on "Section N.". The fraternity rules have Rules (chapters) whose sections start again at 1. | 2.3 (says "SECTION N." headings) | Paper | Not discussed yet. Built this way in T2a because the handbook is printed this way. | No |
