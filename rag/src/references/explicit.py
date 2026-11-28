@@ -2,6 +2,15 @@ import re
 
 NUMBERED_DOCUMENTS = {"conduct", "ash", "hazing"}
 
+DOCUMENT_NAMES = {
+    "Rules and Regulations on Student Conduct and Discipline": "conduct",
+    "SDT Rules": "conduct",
+    "Anti-Sexual Harassment Code": "ash",
+    "Revised Rules and Regulations Governing Fraternities, Sororities and Other"
+    " Student Organizations": "fraternity",
+    "Rules and Regulations Implementing Republic Act No. 8049": "hazing",
+}
+
 SECTION_REFERENCE = re.compile(
     r"\b(?:Rule (?P<rule>[IVX]+),?\s+)?Sec(?:tion)?s?\.?\s*"
     r"(?P<numbers>\d+(?:\s*,?\s*\([a-zA-Z]\))?"
@@ -32,8 +41,23 @@ def names_other_document(chunk, match):
     return OTHER_DOCUMENT.match(chunk["text"], match.end()) is not None
 
 
-def section_in_document(source, number):
-    return f"{source.split('-')[0]}-{number}"
+def named_document(chunk, match):
+    other = OTHER_DOCUMENT.match(chunk["text"], match.end())
+
+    if other is None:
+        return chunk["id"].split("-")[0]
+
+    name = chunk["text"][other.end() :].removeprefix("the ")
+
+    for full_name, document in DOCUMENT_NAMES.items():
+        if name.startswith(full_name):
+            return document
+
+    return None
+
+
+def section_in_document(document, number):
+    return f"{document}-{number}"
 
 
 def section_in_chapter(source, rule, number):
@@ -42,15 +66,14 @@ def section_in_chapter(source, rule, number):
     return f"fraternity-{chapter}-{number}"
 
 
-def section_targets(source, match):
-    document = source.split("-")[0]
+def section_targets(source, document, match):
     numbers = re.findall(r"\d+", match["numbers"])
 
     if document == "fraternity":
         return [section_in_chapter(source, match["rule"], n) for n in numbers]
 
     if document in NUMBERED_DOCUMENTS:
-        return [section_in_document(source, n) for n in numbers]
+        return [section_in_document(document, n) for n in numbers]
 
     return []
 
@@ -59,11 +82,15 @@ def section_references(chunk, ids):
     hits = []
 
     for match in SECTION_REFERENCE.finditer(chunk["text"]):
-        targets = section_targets(chunk["id"], match)
+        document = named_document(chunk, match)
 
-        if names_other_document(chunk, match):
+        if document is None:
             hits.append(hit(chunk, match, "", "names another document"))
-        elif not targets:
+            continue
+
+        targets = section_targets(chunk["id"], document, match)
+
+        if not targets:
             hits.append(hit(chunk, match, "", "document has no numbered sections"))
         else:
             for target in targets:
@@ -80,7 +107,9 @@ def preceding_references(chunk, previous):
 
     for match in PRECEDING_REFERENCE.finditer(chunk["text"]):
         if previous and previous["document"] == chunk["document"]:
-            hits.append(hit(chunk, match, previous["id"], ""))
+            link = hit(chunk, match, previous["id"], "")
+            link["type"] = "implicit"
+            hits.append(link)
         else:
             hits.append(hit(chunk, match, "", "no section before it"))
 

@@ -1,3 +1,5 @@
+Note: the two models of the answer key sweep saw the text below as it is. Since Nov 28 a position such as "the preceding section" counts as implicit, not explicit (decision 40 in docs/implementation-plan.md).
+
 # What a reference is
 
 The text you work with is the UPV Student Handbook, split into sections. Every section has an id.
