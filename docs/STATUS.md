@@ -428,3 +428,79 @@
   - The plan says only to add a row to `data/edges_checked.csv`. I also changed the `type` of the two "preceding" rows there, so the hand check file does not say explicit where the graph says implicit. No answer changed.
   - The table of names has "SDT Rules" and the Anti-Sexual Harassment Code because the plan lists them, though no section number in the handbook is followed by either name today.
 - Differs from the proposal: nothing new. "The preceding section" as implicit is row 36 of `docs/PROPOSAL-CHANGES.md`, and following a number into another document is row 38. Both are already there.
+
+## Tool task. The real handbook pages with the chunks and references drawn on them (2026-11-29)
+- Not part of the study. Nothing in the repo changed except this entry.
+- Built: the artifact "Handbook Pages", https://claude.ai/artifact/PDqedj88x9Nje7kgKWCPXy, private. The check page "Handbook Hand Check" and its store were not touched.
+- From now on, answers are changed on the new page. Its store started as an exact copy of the check page's store, and the old store is no longer kept up to date. When the main session reads Ezra's answers, it reads them from the new page.
+- What the page shows: printed pages 16 to 167 as pictures, one under the other, loaded as the reader scrolls. Each chunk has a thin box with its id above the box. A chunk that runs over several pages has one box per page, and the later ones say "cont.". Each answer key quote is shaded in the colour of its label: blue explicit, orange implicit, green term, grey not a reference. The label is Ezra's where he gave one, and the models' label for the records outside his check. The words of each of the 29 program links are underlined in maroon, so what the program found can be told apart from what the answer key has. Six buttons at the top hide or show each kind of mark. A box at the top jumps to a printed page or a chunk id.
+- A tap on a marked phrase opens a panel with the label, the quote, where it points, a button that goes to the target chunk and makes its box flash, what the two models said, and the answer buttons of the check page. A record has the label (with the hints of decision 44), whether the target is right, the right target and a note. A link has yes or no and a note. Where marks overlap, the panel lists all of them. A target that is a whole document or unknown says so instead of the button. A tap on a box opens a panel with the chunk's program links out and in and its answer key references out and in, each one a button that goes to the mark. For the 30 chunks to read, the panel also has "Nothing missed" and "Found a missed reference" with a note.
+- The arrow: when the selected phrase and the box of its target are both on screen, a dashed arrow is drawn from one to the other in the label's colour. Otherwise the "Go to" button does the job.
+- Laptop: the pages in the middle and the panel at the right. Phone: the pages fill the width and the panel slides up from the bottom.
+- How the positions were found (a script in the session's scratch folder, `viewer/build_pages.py`, not in the repo). It reads every word on the pages with PyMuPDF, with its rectangle, and leaves out the footer. It makes one long string of the letters and digits of all the words, so that spaces, line breaks, hyphens at a line end and punctuation do not matter. Each chunk's text is matched to this string the same way: its first characters give where it starts and its last characters where it ends. A box runs from the first line to the last line of the chunk on each page, across the text column. A numbered section's box also takes in its "SECTION N." label. Each quote is looked for inside its source chunk only, and each link's words inside its source chunk only. A link's words must not run into a digit, so "Section 2" does not match "Section 20". Every mention of a link is marked, also later ones written in a shorter form ("Section 2 (e)" for the link first found as "Section 2 (a)").
+- Pictures: 2 times the PDF size (842 by 1224 pixels), JPEG, 21 MB for the 152 pages.
+- Checked:
+  - Every chunk has a box, every box starts on the chunk's printed page, the boxes go down the pages in handbook order, and every page from 16 to 167 has at least one box.
+  - All 154 answer key quotes were found whole on the pages, so no quote needed its first and last words, and none is missing. The plan said 151, 2 and 1 for the test of Nov 28. That test searched the plain text, and this one ignores spaces and punctuation, which also finds row 49 and the quotes that cross a line break.
+  - All 29 link phrases were found. 28 have every mention marked (conduct-25 to conduct-2: 13 of 13). One link has fewer: hazing-10 to hazing-4 is named 3 times and 1 is marked, because the other mentions are written differently ("Section 4 (b) hereof").
+  - Headless Firefox on a test copy of the page with a stand-in store, at 1400 and 400 pixels wide: the boxes and tags, the shading and underlines, the panel of a link (with "Yes" from the stand-in store shown as saved), the panel of a record, the panel of a chunk, and the arrow from academic-24 "the preceding rule" to academic-23.
+  - The store of the new page has 111 records, 29 links and 30 chunks. Read back, every document is the same as in the old store, field for field: records 21 explicit, 28 implicit, 55 term, 7 not a reference; links 22 yes, 7 no; chunks 30 "nothing missed".
+- Not checked:
+  - The page on the live site in Claude, on a real phone or laptop. The screenshots came from a copy on my machine.
+  - That an answer changed on the live page is still there after a reload. The code that saves is the one of the check page, but I could not tap the live page. Please change one answer, reload, and change it back.
+  - The page in dark mode. The pages stay white paper, and the bar and panel turn dark.
+- Things to know:
+  - A box covers everything between the first and last line of its chunk, so the title of a document, a chapter title, a footnote or a picture that sits inside that span is inside the box too. Example: the decision tree on page 35 is inside the box of academic-21, because the chunk's heading is above it and its sentence is below it on page 36.
+  - The answer buttons are on the 111 records of Ezra's check only, as on the check page. The other 43 are marked and can be tapped, but not answered.
+  - The plan says the 43 records outside the check are all term. They are 42 term and 1 "not a reference" by the models' label.
+  - The page has no picture on its card in the gallery. One can be set from the Share menu.
+- Differs from the plan: the store copy and the tags above the boxes are as asked. The only extra is the button row that hides or shows each kind of mark.
+- Differs from the proposal: nothing. The page is a tool for checking and is not part of the method.
+
+## T2f. A second opinion on the labels: the evaluator only, with the new definition (2026-11-29)
+- Built:
+  - `rag/prompts/reference_definition_nov28.md`. A copy of `reference_definition.md` with the three labels in the wording of decision 44 and the rule of decision 42. Ezra OK'd the wording on Nov 29. The old file is not changed.
+  - `rag/src/gold_second_opinion.py`. It reads the 154 records of `outputs/gold/gold_review.csv` and sends each one to `claude-opus-5-5`, with the new definition and `evaluator_instructions.md` as the system prompt. The call and the message come from `gold_sweep.py` (`ask`, `evaluator_message`, `section_block`, the same answer form and the same high effort). Run with row numbers after it, it sends only those rows. That is how the trial ran.
+  - `rag/outputs/gold/second_opinion.csv`: row, source, target, is_reference, label, target_right, reason, ezra_label, ezra_target, checked, labels_agree. `label` is `none` when the model says it is not a reference, so it can be compared with Ezra's `none`.
+- What changed in the definition:
+  - The three labels: explicit gives the number of the target, implicit has no number but a word for a text (the list of decision 44, and its three kinds: a heading, a position, a whole document), and term has neither and only uses a concept another section is about. Then "Anything else is not a reference" and the "In short" line of decision 44.
+  - Added to "What is never a reference": a heading or an opening sentence that introduces the parts that come after it, even when the handbook prints each part as a section of its own (decision 42). In general words only. The academic-21 sentence is not quoted, because the model judges those four records (Ezra, Nov 29).
+  - One example changed its answer: Example 13, "the preceding section" in fraternity-I-2, from explicit to implicit.
+  - Five examples kept their answer but got a new reason, because the old reason leaned on "pointing words", which the new wording no longer defines: Example 3 (ash-17, term), 4 (conduct-3, implicit), 7 (academic-25, implicit), 9 (academic-5, term) and 10 (hazing-11, implicit). The heading "Pointing words alone are not enough" became "Words like "subject to" are not enough", with the same rule under it.
+  - The note at the top of the old file is left out, because every word in a prompt file is prompt text.
+- Checked before any paid call: a run with a fake API client on all 154 records. It made 154 calls, all to the evaluator model. No message held the reader's label, the first evaluator's answer or Ezra's answer, and the old note was not in the system prompt. The CSV and the table came out right, and with random answers the table showed disagreements, so the comparison works.
+- Trial, 5 records picked as hard cases (rows 8, 13, 46, 98, 147): 5 of 5 agree with Ezra. About $0.07.
+- Full run, all 154 records: every record has an answer, none was refused.
+- Agreement on the 111 records Ezra checked, his label (rows) against the model's (columns):
+
+  | Ezra \ model | explicit | implicit | term | not a reference | All |
+  |---|---|---|---|---|---|
+  | explicit | 21 | 0 | 0 | 0 | 21 |
+  | implicit | 0 | 28 | 0 | 0 | 28 |
+  | term | 0 | 0 | 55 | 0 | 55 |
+  | not a reference | 0 | 0 | 0 | 7 | 7 |
+  | All | 21 | 28 | 55 | 7 | 111 |
+
+  - The labels agree on 111 of 111.
+  - 11 of the 111 are the same link as one of the examples in the definition (rows 18, 29, 43, 68, 101, 103, 108, 109, 131, 132, 141). Without them: 100 of 100.
+  - Ezra had changed the label of the first two models on 14 records. The new pass agrees with Ezra on all 14.
+- Disagreements on the label: none among Ezra's 111. Two among the 43 records Ezra did not check, where the label is still the one the first models gave:
+  - Row 11, academic-20 to academic-3, "the normal academic load prescribed in the curriculum". First models: term. Now: not a reference. Its reason: the load is set by the curriculum, and academic-3 is about the maximum load, so it is an ordinary use of "academic load".
+  - Row 129, hazing-4 to hazing-6, the three-day limit. First models: term. Now: not a reference. Its reason: the sentence states the limit itself and does not depend on hazing-6.
+- Disagreements on the target, among Ezra's 111:
+  - Row 3, academic-7 to academic-5, "on the same basis as new transfer students". The model says academic-5 is right, because it defines transferees. Ezra moved the target to academic-6 (Admission).
+  - Row 125, fraternity-VII-3 to fraternity-I-1, "as defined in these rules". The model says the target is the whole fraternity rules, because misconduct is defined across several Rules. Ezra first gave the whole document, then set fraternity-I-1 on Nov 28 to match row 58 ("as defined by this Code").
+  - Rows 46 and 111 have no target in the record (`unknown`). The model answered "right" and its reason says the target is unknown, so here "right" means "unknown is right". Ezra gave the whole conduct rules and the whole fraternity rules. These two are not counted either way.
+  - Row 42, conduct-23 to conduct-18: the model says the target is wrong, and Ezra also moved it, to the whole conduct rules. They agree.
+- Tokens and cost (Opus 5.5 at $4 in, $5 cache write, $0.20 cache read, $20 out per million):
+  - Trial: 4,407 input, 4,226 cache write, 16,904 cache read, 1,288 output. About $0.07.
+  - Full run: 262,900 input, 0 cache write (the trial's cache was still there), 650,804 cache read, 34,500 output. About $1.87.
+  - In all about $1.94.
+- What to keep in mind when the number goes in the paper: the new wording was written on Nov 28 while Ezra's answers on these same records were being looked at (decision 44 came out of that), and 11 of the records are examples in the prompt. So the 111 of 111 shows that the written definition gives Ezra's labels when a model follows it. It is not an independent check of the labels. The model is also the same one that judged the first time.
+- Differs from the plan:
+  - The three records with target `unknown` (rows 46, 111, 127) could not use `evaluator_message`, which needs a section or a document. They are sent with "Target: unknown. No section or document was named." in place of the target.
+  - The 5 records that failed a check in the first run (row 83, and rows 104 to 107) are sent too, because the plan asks for an answer on all 154. They were never sent to the evaluator before.
+  - The reasons of five examples and one heading in the definition were reworded (above). The plan only asks to change the answers.
+  - `second_opinion.csv` has one column more than the plan names, `checked`, so the 43 records whose label is still the models' can be told apart.
+  - The table counts "not a reference" as a fourth label.
+- Differs from the proposal: the proposal has no answer key made by a model (row 10 of `docs/PROPOSAL-CHANGES.md`, and decision 43 says how the paper describes it). This second pass is one more use of the Claude API on the answer key. Suggested: change the paper, one sentence in the part that describes the answer key, with the agreement and the caution above.
