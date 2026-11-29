@@ -536,10 +536,34 @@ Not part of the current plan. No coding session should start this on its own.
   - Black passes and there are no comments.
 - Prompt: `Do task T5b only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
 
-### T6. Evaluation script (3 h, Nov 30 afternoon)
-- Do: Recall and Full-Hit Rate per condition and per group. Wilcoxon signed-rank for (a) vs (b) and (b) vs (c).
-- Added Nov 29 (decisions 45 and 46): the groups are single-hop, multi-hop explicit, multi-hop implicit and multi-hop with no link, and the linked questions are also split by whether the link is in the graph. Also report per way of searching the average sections returned, the average added from links and from the fill, and the average tokens returned (the `tokens` field of the chunks). Added later on Nov 29 (decisions 47 and 48): `src/retrieve.py` stops filling the empty slots, k and m become inputs, and the same script makes the side table of the nine settings after the main numbers are locked. The full brief is written when T5 is out.
-- Done when: the numbers for 2 questions match a hand calculation.
+### T6. Evaluation script (about 3 h; can be built while Ezra checks the questions of T5b)
+- Why: decisions 46, 47, 48 and 50. Read them first.
+- The rule that must not break: this task never searches a test question. It does not open `outputs/questions/` or the "Question Check" page, and `data/questions.csv` does not exist yet. Everything is built and tested on the 12 trial questions of `src/baseline.py`, which were searched long ago and are not part of the test set.
+- Another session (T5b) may be working in the repo at the same time. Do not touch `src/draft_questions.py`, `src/find_needed_sections.py`, `prompts/` or `outputs/questions/`. Add the STATUS.md entry at the very end of the file, in one edit, right before stopping.
+- 1. Change `src/retrieve.py`:
+  - No fill (decision 48). The search that follows references returns the top k plus the linked sections it finds, at most m. The `from_fill` column goes away.
+  - k and m become arguments with 5 and 3 as defaults, and the direction of the links becomes an argument: both (the default), outgoing only, incoming only.
+  - Run it on the 12 trial questions and say in STATUS.md which rows of `outputs/retrieval.csv` changed.
+- 2. New file `data/trial_questions.csv`, the 12 trial questions in the form the test questions will have: id, question, answer (empty), needed (`conduct-2 conduct-25`), group (multi-hop).
+- 3. New script `src/evaluate.py`. It takes the question file as its argument, so the same script later runs on `data/questions.csv`. For each question and each of the three ways of searching (plain with k, following references, plain with k+m):
+  - Recall: the share of the needed sections that were returned. Full hit: 1 when all were returned.
+  - The number of sections returned, the number that came from links, and the tokens returned (the sum of the `tokens` field of the returned chunks).
+  - Output `outputs/results/per_question.csv`, one row per question and way.
+  - Output `outputs/results/summary.csv`: for each way and each group the number of questions, mean Recall, Full-Hit Rate, mean sections, mean tokens, mean from links. The groups: all, single-hop, multi-hop, multi-hop with a link, multi-hop with no link, and multi-hop with a link split by "link in the graph" and "link not in the graph".
+    - A multi-hop question has a link when at least one pair of its needed sections is joined, in either direction, by a checked row of `data/gold_references.csv` whose label is explicit, or implicit with a section as target. This is the rule of Laksono and Rijati ("at least one ground-truth article pair"). The link is in the graph when such a pair is also in `outputs/references/edges.csv`.
+  - Output `outputs/results/tests.csv`: the Wilcoxon signed-rank test (SciPy, two-sided) on the per-question Recall, plain with k against following references, and following references against plain with k+m, for each group. When every difference in a group is zero the test cannot be run: write "no difference" and no p-value, do not let the script fail.
+  - Output `outputs/results/missed_sections.csv`, for the second research question: one row for each needed section that plain search with k did not return. Columns: the question, the section, the kind of reference in the answer key between it and any section plain search did return (explicit, implicit, none; explicit wins when there are both), whether that link is in the graph, whether following references returned the section, and whether plain search with k+m did. And a small table of counts by kind.
+- 4. New script `src/graph_recall.py`: how many links of the answer key the graph has. It reads `data/gold_references.csv` (checked rows) and `outputs/references/edges.csv`, prints found and total for explicit links and for implicit links to one section, counts the implicit references to a whole document apart, and writes the missed links to `outputs/references/missed_links.csv`. Expected today: 18 of 18 explicit, 4 of 12 implicit, 14 to a whole document.
+- 5. New script `src/compare_settings.py` (decision 47): it runs `evaluate` for k of 3, 5 and 10 with m of 1, 3 and 5, and for k 5 and m 3 with outgoing links only and incoming links only, and writes `outputs/results/settings.csv` with Recall, Full-Hit Rate, mean sections and mean tokens for each row and way. In this task it is run on the trial questions only. On the test questions it is run in T7, after the main numbers are locked.
+- Not in this task: no demo answers, no figures, no notebook (T7). No effect size. No depth 2.
+- Done when:
+  - On the 12 trial questions with 5 and 3: plain with 5 has Recall 0.667 and both sections on 5 of 12, following references 0.917 and 11 of 12, plain with 8 0.833 and 9 of 12 (the main session counted these on Nov 29; every trial question got 3 sections from links, so dropping the fill should not move them). If a number differs, say why.
+  - The Recall and the full hit of 2 questions match a calculation done by hand, shown in STATUS.md.
+  - A made-up question whose top 5 have no links shows that following references returns 5 sections and plain with 8 returns 8.
+  - A group where every difference is zero does not make the script fail.
+  - `graph_recall.py` prints 18 of 18, 4 of 12 and 14.
+  - Black passes and there are no comments.
+- Prompt: `Do task T6 only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
 
 ### T7. Run and lock (Dec 1 and Dec 2)
 - Do: run everything, save tables and figures, generate a few demo answers, fix what breaks, lock the numbers. Then write results, discussion and conclusion.
@@ -592,6 +616,9 @@ Not part of the current plan. No coding session should start this on its own.
 - Do not: change the check page or its store, change any file in the repo other than a short entry in docs/STATUS.md, or commit.
 - Done when: all 152 pages show on a phone and on a laptop, every chunk has a box, the phrases without a rectangle are listed in STATUS.md, a tap on a marked phrase shows its target and jumps to it, an answer changed there is still there after a reload, and the copied store has 111 records, 29 links and 30 chunks. Say in STATUS.md what was checked and what was not.
 - Prompt: `Do the optional tool task in docs/implementation-plan.md ("The real handbook pages with the chunks and references drawn on them") only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
+
+### Tidy-up after the lock (Ezra, Nov 29)
+- After T7 has locked the numbers and before the zip is made, the main session lists every script in `src/` as either part of the method (the results depend on it) or a one-off (the answer key run, the second opinion, the trial questions, the question drafting), and Ezra decides what stays in the zip. Nothing is removed before then.
 
 ### T8. One handbook file for the reference patterns (about 1 h, only after T7 has locked the numbers)
 Decision 37. If Dec 2 and Dec 3 are too full, this moves to after Dec 4. It changes no result.
