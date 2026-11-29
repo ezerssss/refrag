@@ -9,7 +9,7 @@ row,source,target,label,checked,models_label,models_target,quote,note
 8,academic-12,academic-6,term,yes,implicit,academic-6,Courses taken outside the University are subject to validation.,
 9,academic-13,academic-8,term,no,term,academic-8,The permission which may be granted under these rules does not apply to courses in the General Education Program.,
 10,academic-13,academic-15,term,no,term,academic-15,Waiver of prerequisite for a course that was dropped by the student in their own volition is not allowed.,
-11,academic-20,academic-3,term,no,term,academic-3,not less than 15 units of academic credit or the normal academic load prescribed in the curriculum,
+11,academic-20,,none,yes,term,academic-3,not less than 15 units of academic credit or the normal academic load prescribed in the curriculum,
 12,academic-20,academic-19,term,no,term,academic-19,Grades of INC must be completed by the end of the semester to be considered for the honorific scholarship.,
 13,academic-21,,none,yes,explicit,academic-22,"The faculty of each college or school shall approve suitable and effective provisions governing undergraduate delinquent students, subject to the following minimum standards:",
 14,academic-21,,none,yes,explicit,academic-23,"The faculty of each college or school shall approve suitable and effective provisions governing undergraduate delinquent students, subject to the following minimum standards:",
@@ -127,7 +127,7 @@ row,source,target,label,checked,models_label,models_target,quote,note
 126,fraternity-VII-4,conduct,implicit,yes,implicit,conduct,which shall operate pursuant to these rules and existing SDT rules,
 127,fraternity-VII-6,,none,yes,implicit,unknown,"shall be investigated or prosecuted, as the case may be, pursuant to or under such rules that are favorable to the respondent","This does not refer to a specific section, seems like it's subjective. If we treat it as an actual reference that would mean mapping out almost all of the handbook."
 128,hazing-4,hazing-3,term,yes,term,hazing-3,"The notice shall be in writing, addressed to the Office of Student Affairs, signed by the head and other concerned officers of the organization",
-129,hazing-4,hazing-6,term,no,term,hazing-6,The period of the initiation activities which shall not exceed three (3) days,
+129,hazing-4,hazing-6,term,yes,term,hazing-6,The period of the initiation activities which shall not exceed three (3) days,
 130,hazing-4,hazing-7,term,yes,term,hazing-7,The place of the initiation activities which shall be in the designated area within UP Visayas Campus,
 131,hazing-5,hazing-3,explicit,yes,explicit,hazing-3,A defective notice shall not be deemed compliance with Sections 3 and 4 hereof.,
 132,hazing-5,hazing-4,explicit,yes,explicit,hazing-4,A defective notice shall not be deemed compliance with Sections 3 and 4 hereof.,
