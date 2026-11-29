@@ -36,7 +36,7 @@ My proposal is `paper/CMSC197NLP_Magbanua_MiniProject_Proposal.pdf`. Whenever so
 ## Git rules
 - Never commit or push on your own. Ask me first, every time.
 - Before a commit, show me the list of files and the commit message, and wait for my OK.
-- Before a push, ask me again. A commit OK is not a push OK.
+- Before a push, ask me again. A commit OK is not a push OK. The one exception, since Nov 29: in the main session my OK on a commit also covers the push of that commit. Task sessions still ask.
 - Commit messages are plain and short. No `Co-Authored-By` line, no "Generated with Claude Code" line, and no other attribution line.
 - Do not change my git name, email or any git config.
 - The GitHub repo stays private. Do not change its visibility.
