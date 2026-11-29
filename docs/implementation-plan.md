@@ -230,7 +230,7 @@ Not part of the current plan. No coding session should start this on its own.
     - The paper says that in the wide sense of Prior et al. a term mention is an implicit reference too, gives the share of each of the three, and says term mentions are not put in the graph. That a graph with every term mention would mostly add noise is said as something to expect, under future work. It was not tested.
     - Ezra labels the answer key by this test. The models' labels came from the older wording and are not redone. On the answer key as the models left it, 26 of the 31 implicit records have a text word and 5 of the 92 term records do.
 
-45. The test questions (Ezra, Nov 29). It closes open decision 4 and replaces the three groups of the proposal.
+45. (The groups and the drafting from links are replaced by decision 50, later on Nov 29.) The test questions (Ezra, Nov 29). It closes open decision 4 and replaces the three groups of the proposal.
     - Single-hop and multi-hop questions come in equal numbers, as in Laksono and Rijati (20 single-hop, 14 multi-hop with an edge, 6 without). There is no fixed total. Ezra, Nov 29: more than 40 is fine, and the more even the better.
     - A multi-hop question is put in one of three groups by the answer key (`data/gold_references.csv`, Ezra's labels) and by nothing else: its two needed sections are joined by an explicit reference, by an implicit reference that points to one section, or by no reference at all.
     - Whether the program found the link plays no part in drafting, checking or grouping a question. After the questions are fixed, the evaluation marks each linked question as "link in the graph" or "link not in the graph" from `outputs/references/edges.csv`. The expectation, written down before any run: the reference search helps on questions whose link is in the graph, and does not help on single-hop questions, on questions with no link, or on questions whose link the program missed.
@@ -258,6 +258,15 @@ Not part of the current plan. No coding session should start this on its own.
     - A single-hop question has one needed section. A multi-hop question has two or more, and each adds a different part of the answer. A candidate whose answer part can be found in two different sections is fixed or dropped at Ezra's check.
     - Ezra thought about counting "any one of these sections" for a fact that the handbook states in more than one place, and chose to avoid the case: fix or drop.
     - The limits, for the paper (Ezra agreed): "fully" is measured against the written answer, and one researcher judged it. Recall here measures the least a correct answer needs. A section that gives background or is about the same topic could make an answer better, and it is not counted, because the study does not grade answers.
+50. The test questions are made again, in a simpler way (Ezra, Nov 29, in the T5 session and then with the main session). It replaces the groups and the drafting of decision 45.
+    - What went wrong in the first round: every multi-hop question had exactly two needed sections, 18 of the 38 joined two asks with "and" (two single-hop questions glued together), and the same question came back in several groups. The two-section limit came from the wording of decision 45 ("its two needed sections") and from drafting one question per link. Ezra never asked for a limit.
+    - Groups: single-hop (one needed section) and multi-hop (two or more, with no upper limit). The group is not chosen when the question is drafted. It follows from the needed sections.
+    - As in Laksono and Rijati (their Section H, read from the PDF on Nov 29): the multi-hop questions are then split into those where at least one pair of needed sections is joined by a reference, and those where none is. Here the reference is one of the answer key (explicit, or implicit to one section). The first kind is split once more by whether that link is in the graph.
+    - Explicit against implicit, the second research question, is no longer a group of questions. It is counted per needed section: for each needed section that plain search with 5 missed, was it joined to a returned section by an explicit link, an implicit link or none, and did the reference search bring it back.
+    - Questions are not drafted from links. Each is drafted from one seed section as its topic, with the whole handbook as background, and the model is not told how many sections the answer should need. One question is one ask: no "X and Y" questions. Each call sees the questions already written and must not ask the same thing again.
+    - The needed sections come from a pass over every section of the handbook, one section per call, so no section is skipped and the context stays small (Ezra's idea). Then the answer is written in parts, and decision 49 decides which sections are needed.
+    - Confirmed by Ezra on Nov 29, with a budget of 40 dollars for the round: (a) the 28 single-hop questions Ezra kept in the first round stay as questions and go through the same pass, and the 33 multi-hop ones of the first round are not used; (b) the seed sections of the new round are the sections that take part in a reference of the answer key, one question per section, so that questions land where references are; (c) the pass uses `claude-sonnet-5-5` for the section-by-section step and `claude-opus-5-5` for the answer step.
+    - The side table of decision 47 also gets two rows: following only outgoing links and only incoming links, as in the ablation of Laksono and Rijati. Depth 2 stays cut.
 ## Tasks
 
 ### T0. Repo and data (30 min, Nov 16)
@@ -501,6 +510,31 @@ Not part of the current plan. No coding session should start this on its own.
   - Black passes and there are no comments.
   - `docs/STATUS.md` has the entry, with the tokens and the cost, and how many links gave no natural question.
 - Prompt: `Do task T5 only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
+
+### T5b. Test questions, second round (about 3 h for the session, about 15 to 40 dollars, then Ezra's check)
+- Why: decision 50. Read it first, then decisions 26 and 49, and the T5 entry in docs/STATUS.md from "Ezra's check, and what it showed" to its end.
+- The rule that must not break is the one of T5: no search is run on a test question, and the session does not open `outputs/references/`, `outputs/retrieval.csv` or `outputs/baseline.csv`.
+- Keep the first round: `outputs/questions/candidates.csv` and `dropped.csv` are renamed to `round1_candidates.csv` and `round1_dropped.csv`. The store collection `answers` of the check page is not changed.
+- Step 1, the questions. Change `src/draft_questions.py` and `prompts/question_instructions.md`.
+  - Kept from round 1: the single-hop questions Ezra marked keep or fix (read them from the `answers` collection of the "Question Check" page, with his edits). Only the question text is kept. Their answers and needed sections are made again in step 2.
+  - New: one question for each section that is the source or the target of a checked explicit link, or of a checked implicit link to one section, in `data/gold_references.csv`. The section is the topic. The model gets the whole handbook as background, as in round 1, and is not told about any link, any other section, or how many sections the answer should need.
+  - Rules for a new question, on top of decision 26 and the style rules Ezra OK'd in round 1: one ask, so no question that joins two asks ("X and Y"); it must not ask the same thing as any question already in the list, and the call is given that list; the model may say that no natural question fits the section.
+- Step 2, the needed sections. New script `src/find_needed_sections.py`, new prompt files in `prompts/`.
+  - For every question and every one of the 165 sections, one call with `claude-sonnet-5-5`: the question and that one section, nothing else. It answers whether the section states anything a complete answer to the question would use, and if so quotes it. When unsure it says yes.
+  - Then one call per question with `claude-opus-5-5`: the question and only the sections that said yes, with their quotes. It writes the answer in one to three sentences, splits it into parts, and lists for each part every section that states it. By decision 49 a section is needed when it is the only one that states some part. A part that two or more sections state is marked for Ezra to fix or drop.
+  - The group follows: one needed section is single-hop, two or more is multi-hop.
+- Stop once, after a trial on 5 questions (2 kept from round 1 and 3 new): show Ezra the 5 questions with their answer parts and needed sections, how many sections said yes per question, the cost of the trial, and the cost and time estimated for the full run. Wait for his OK. If the estimate is over 40 dollars, say so first.
+- Output: `outputs/questions/candidates.csv` with id, origin (round 1 or the seed section), question, answer, needed, group; `outputs/questions/answer_parts.csv` with one row per answer part and the sections that state it; `outputs/questions/section_pass.csv` with one row per question and section that said yes, and the quote.
+- The check page: the same "Question Check" artifact, with the new candidates and a new store collection `answers2`. Each candidate shows the question, the answer part by part with the sections that state each part and the quoted words, the needed sections, a mark on every part stated in more than one section, and the sections that said yes but ended up not needed. Ezra answers keep, fix or drop with a note, as before. No tab per group; one list, with a filter for single-hop and multi-hop.
+- The session does not write `data/questions.csv`. The main session does, from the store.
+- Done when:
+  - Every question has a row for each section that said yes, and the number of calls of the section pass equals questions times 165.
+  - Every needed id exists in `chunks.json`, and no question has a section number or a document name.
+  - No new question joins two asks. Say how this was checked.
+  - STATUS.md says how many questions came out single-hop and multi-hop, how many needed sections the largest one has, how many parts were stated in more than one section, and the tokens and cost.
+  - The check page shows every candidate, and the old answers are still in `answers`. Say what was checked on the live page and what was not.
+  - Black passes and there are no comments.
+- Prompt: `Do task T5b only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
 
 ### T6. Evaluation script (3 h, Nov 30 afternoon)
 - Do: Recall and Full-Hit Rate per condition and per group. Wilcoxon signed-rank for (a) vs (b) and (b) vs (c).
