@@ -1,0 +1,22 @@
+group,way,questions,recall,full_hit_rate,sections,tokens,from_links
+all,baseline,12,0.667,0.417,5,6200.083,0
+all,reference_aware,12,0.917,0.917,8,7397.25,3
+all,quantity_control,12,0.833,0.75,8,7606.333,0
+single-hop,baseline,0,,,,,
+single-hop,reference_aware,0,,,,,
+single-hop,quantity_control,0,,,,,
+multi-hop,baseline,12,0.667,0.417,5,6200.083,0
+multi-hop,reference_aware,12,0.917,0.917,8,7397.25,3
+multi-hop,quantity_control,12,0.833,0.75,8,7606.333,0
+multi-hop with a link,baseline,12,0.667,0.417,5,6200.083,0
+multi-hop with a link,reference_aware,12,0.917,0.917,8,7397.25,3
+multi-hop with a link,quantity_control,12,0.833,0.75,8,7606.333,0
+multi-hop with no link,baseline,0,,,,,
+multi-hop with no link,reference_aware,0,,,,,
+multi-hop with no link,quantity_control,0,,,,,
+link in the graph,baseline,12,0.667,0.417,5,6200.083,0
+link in the graph,reference_aware,12,0.917,0.917,8,7397.25,3
+link in the graph,quantity_control,12,0.833,0.75,8,7606.333,0
+link not in the graph,baseline,0,,,,,
+link not in the graph,reference_aware,0,,,,,
+link not in the graph,quantity_control,0,,,,,

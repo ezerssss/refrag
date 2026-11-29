@@ -1,0 +1,15 @@
+group,comparison,questions,differences,statistic,p_value,result
+all,baseline vs reference_aware,12,6,0.0,0.0312,
+all,reference_aware vs quantity_control,12,2,0.0,0.5,
+single-hop,baseline vs reference_aware,0,0,,,no questions
+single-hop,reference_aware vs quantity_control,0,0,,,no questions
+multi-hop,baseline vs reference_aware,12,6,0.0,0.0312,
+multi-hop,reference_aware vs quantity_control,12,2,0.0,0.5,
+multi-hop with a link,baseline vs reference_aware,12,6,0.0,0.0312,
+multi-hop with a link,reference_aware vs quantity_control,12,2,0.0,0.5,
+multi-hop with no link,baseline vs reference_aware,0,0,,,no questions
+multi-hop with no link,reference_aware vs quantity_control,0,0,,,no questions
+link in the graph,baseline vs reference_aware,12,6,0.0,0.0312,
+link in the graph,reference_aware vs quantity_control,12,2,0.0,0.5,
+link not in the graph,baseline vs reference_aware,0,0,,,no questions
+link not in the graph,reference_aware vs quantity_control,0,0,,,no questions

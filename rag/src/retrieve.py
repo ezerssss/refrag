@@ -10,44 +10,49 @@ M = 3
 OUTPUT = "outputs/retrieval.csv"
 
 
-def baseline(ranking):
-    return ranking[:K]
+def baseline(ranking, k=K):
+    return ranking[:k]
 
 
-def quantity_control(ranking):
-    return ranking[: K + M]
+def quantity_control(ranking, k=K, m=M):
+    return ranking[: k + m]
 
 
-def neighbours_of(sections, outgoing, incoming):
+def neighbours_of(sections, outgoing, incoming, direction="both"):
+    graphs = {
+        "both": [outgoing, incoming],
+        "outgoing": [outgoing],
+        "incoming": [incoming],
+    }[direction]
+
     return {
         linked
+        for graph in graphs
         for section in sections
-        for linked in outgoing.get(section, set()) | incoming.get(section, set())
+        for linked in graph.get(section, set())
     }
 
 
-def reference_aware(ranking, outgoing, incoming):
-    top = ranking[:K]
-    linked = neighbours_of(top, outgoing, incoming)
+def reference_aware(ranking, outgoing, incoming, k=K, m=M, direction="both"):
+    top = ranking[:k]
+    linked = neighbours_of(top, outgoing, incoming, direction)
 
-    added = [s for s in ranking if s in linked and s not in top][:M]
-    fill = [s for s in ranking if s not in top and s not in added][: M - len(added)]
+    added = [s for s in ranking if s in linked and s not in top][:m]
 
-    return top + added + fill, len(added)
+    return top + added
 
 
 def retrieve(index, question, outgoing, incoming):
     ranking = [chunk_id for chunk_id, _ in rank_sections(index, question)]
 
-    with_references, from_links = reference_aware(ranking, outgoing, incoming)
+    with_references = reference_aware(ranking, outgoing, incoming)
 
     return {
         "question": question,
         "baseline": " ".join(baseline(ranking)),
         "reference_aware": " ".join(with_references),
         "quantity_control": " ".join(quantity_control(ranking)),
-        "from_links": from_links,
-        "from_fill": len(with_references) - K - from_links,
+        "from_links": len(with_references) - K,
     }
 
 
@@ -62,8 +67,13 @@ def print_checks(rows):
     ]
 
     print(
-        "Reference-aware and quantity control return the same number of sections:",
-        all(len(b) == len(c) == K + M for _, b, c in results),
+        f"Reference-aware returns {K} to {K + M} sections:",
+        all(K <= len(b) <= K + M for _, b, _ in results),
+    )
+
+    print(
+        f"Quantity control returns {K + M} sections:",
+        all(len(c) == K + M for _, _, c in results),
     )
 
     print(
@@ -96,8 +106,7 @@ def main():
 
         print(row["question"])
         print(f"  baseline: {row['baseline']}")
-        print(f"  added: {' '.join(added)}")
-        print(f"  from links {row['from_links']}, from fill {row['from_fill']}")
+        print(f"  added from links ({row['from_links']}): {' '.join(added)}")
         print()
 
     print_checks(rows)

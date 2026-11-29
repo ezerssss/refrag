@@ -1,0 +1,9 @@
+id,question,section,kind,in_graph,reference_aware,quantity_control
+trial-3,How long is the suspension for bringing a knife to the university?,conduct-2,explicit,yes,yes,yes
+trial-4,What is the punishment for drinking alcohol inside a dormitory?,conduct-25,explicit,yes,yes,yes
+trial-7,"i got caught gambling with my friends, are we in big trouble?",conduct-25,explicit,yes,yes,yes
+trial-8,is it okay to bring a knife to school?,conduct-25,explicit,yes,yes,no
+trial-9,"me and my friends were drinking beer in the university dorm, is that okay?",conduct-25,explicit,yes,yes,no
+trial-11,what will happen if I got caught with bringing shabu inside school?,conduct-25,explicit,yes,yes,yes
+trial-12,What will happen if i bring shabu in the university?,conduct-2,none,,no,no
+trial-12,What will happen if i bring shabu in the university?,conduct-25,none,,no,no

@@ -1,0 +1,37 @@
+id,group,link,in_graph,way,needed,returned,recall,full_hit,sections,from_links,tokens
+trial-1,multi-hop,yes,yes,baseline,conduct-2 conduct-25,conduct-25 conduct-2 conduct-26 academic-25 fraternity-VII-3,1.0,1,5,0,2892
+trial-1,multi-hop,yes,yes,reference_aware,conduct-2 conduct-25,conduct-25 conduct-2 conduct-26 academic-25 fraternity-VII-3 conduct-20 academic-24 conduct-18,1.0,1,8,3,3392
+trial-1,multi-hop,yes,yes,quantity_control,conduct-2 conduct-25,conduct-25 conduct-2 conduct-26 academic-25 fraternity-VII-3 fraternity-V-6 academic-22 fraternity-I-3,1.0,1,8,0,3357
+trial-2,multi-hop,yes,yes,baseline,conduct-2 conduct-25,conduct-2 fraternity-I-3 fraternity-I-1 conduct-25 fraternity-III-2,1.0,1,5,0,3519
+trial-2,multi-hop,yes,yes,reference_aware,conduct-2 conduct-25,conduct-2 fraternity-I-3 fraternity-I-1 conduct-25 fraternity-III-2 conduct-26 fraternity-I-2 conduct-20,1.0,1,8,3,4258
+trial-2,multi-hop,yes,yes,quantity_control,conduct-2 conduct-25,conduct-2 fraternity-I-3 fraternity-I-1 conduct-25 fraternity-III-2 conduct-4 conduct-26 academic-21,1.0,1,8,0,4025
+trial-3,multi-hop,yes,yes,baseline,conduct-2 conduct-25,fraternity-I-1 ash-18 fraternity-I-3 conduct-25 fraternity-VII-3,0.5,0,5,0,3649
+trial-3,multi-hop,yes,yes,reference_aware,conduct-2 conduct-25,fraternity-I-1 ash-18 fraternity-I-3 conduct-25 fraternity-VII-3 conduct-20 conduct-2 fraternity-I-2,1.0,1,8,3,4434
+trial-3,multi-hop,yes,yes,quantity_control,conduct-2 conduct-25,fraternity-I-1 ash-18 fraternity-I-3 conduct-25 fraternity-VII-3 fraternity-V-2 conduct-20 conduct-2,1.0,1,8,0,4319
+trial-4,multi-hop,yes,yes,baseline,conduct-2 conduct-25,conduct-2 conduct-26 fraternity-I-3 fraternity-I-1 fraternity-preamble,0.5,0,5,0,2659
+trial-4,multi-hop,yes,yes,reference_aware,conduct-2 conduct-25,conduct-2 conduct-26 fraternity-I-3 fraternity-I-1 fraternity-preamble conduct-25 conduct-3 fraternity-I-2,1.0,1,8,3,4458
+trial-4,multi-hop,yes,yes,quantity_control,conduct-2 conduct-25,conduct-2 conduct-26 fraternity-I-3 fraternity-I-1 fraternity-preamble conduct-25 fraternity-VI-2 hazing-9,1.0,1,8,0,4921
+trial-5,multi-hop,yes,yes,baseline,conduct-2 conduct-25,conduct-25 conduct-2 fraternity-I-1 ash-18 conduct-26,1.0,1,5,0,3794
+trial-5,multi-hop,yes,yes,reference_aware,conduct-2 conduct-25,conduct-25 conduct-2 fraternity-I-1 ash-18 conduct-26 conduct-20 fraternity-I-2 conduct-18,1.0,1,8,3,4322
+trial-5,multi-hop,yes,yes,quantity_control,conduct-2 conduct-25,conduct-25 conduct-2 fraternity-I-1 ash-18 conduct-26 fraternity-I-3 conduct-21 academic-24,1.0,1,8,0,4323
+trial-6,multi-hop,yes,yes,baseline,conduct-2 conduct-25,conduct-25 conduct-2 conduct-26 academic-25 privacy,1.0,1,5,0,10071
+trial-6,multi-hop,yes,yes,reference_aware,conduct-2 conduct-25,conduct-25 conduct-2 conduct-26 academic-25 privacy academic-24 conduct-3 conduct-20,1.0,1,8,3,10531
+trial-6,multi-hop,yes,yes,quantity_control,conduct-2 conduct-25,conduct-25 conduct-2 conduct-26 academic-25 privacy fraternity-I-3 conduct-24 academic-17,1.0,1,8,0,10746
+trial-7,multi-hop,yes,yes,baseline,conduct-2 conduct-25,privacy fraternity-I-1 conduct-2 fraternity-III-2 hazing-9,0.5,0,5,0,9796
+trial-7,multi-hop,yes,yes,reference_aware,conduct-2 conduct-25,privacy fraternity-I-1 conduct-2 fraternity-III-2 hazing-9 fraternity-I-2 conduct-25 hazing-12,1.0,1,8,3,11656
+trial-7,multi-hop,yes,yes,quantity_control,conduct-2 conduct-25,privacy fraternity-I-1 conduct-2 fraternity-III-2 hazing-9 fraternity-I-2 conduct-25 org-guidelines,1.0,1,8,0,14139
+trial-8,multi-hop,yes,yes,baseline,conduct-2 conduct-25,fraternity-I-1 conduct-2 privacy support-8 academic-31,0.5,0,5,0,11133
+trial-8,multi-hop,yes,yes,reference_aware,conduct-2 conduct-25,fraternity-I-1 conduct-2 privacy support-8 academic-31 conduct-25 conduct-26 fraternity-I-2,1.0,1,8,3,13183
+trial-8,multi-hop,yes,yes,quantity_control,conduct-2 conduct-25,fraternity-I-1 conduct-2 privacy support-8 academic-31 academic-21 academic-14 org-guidelines,0.5,0,8,0,13895
+trial-9,multi-hop,yes,yes,baseline,conduct-2 conduct-25,fraternity-preamble conduct-2 fraternity-I-1 academic-3 fraternity-I-3,0.5,0,5,0,2518
+trial-9,multi-hop,yes,yes,reference_aware,conduct-2 conduct-25,fraternity-preamble conduct-2 fraternity-I-1 academic-3 fraternity-I-3 conduct-26 conduct-25 fraternity-I-2,1.0,1,8,3,4568
+trial-9,multi-hop,yes,yes,quantity_control,conduct-2 conduct-25,fraternity-preamble conduct-2 fraternity-I-1 academic-3 fraternity-I-3 hazing-7 fraternity-I-preamble hazing-9,0.5,0,8,0,3295
+trial-10,multi-hop,yes,yes,baseline,conduct-2 conduct-25,conduct-25 fraternity-I-1 conduct-2 ash-18 conduct-26,1.0,1,5,0,3794
+trial-10,multi-hop,yes,yes,reference_aware,conduct-2 conduct-25,conduct-25 fraternity-I-1 conduct-2 ash-18 conduct-26 conduct-20 fraternity-I-2 conduct-18,1.0,1,8,3,4322
+trial-10,multi-hop,yes,yes,quantity_control,conduct-2 conduct-25,conduct-25 fraternity-I-1 conduct-2 ash-18 conduct-26 fraternity-I-3 conduct-21 fraternity-V-2,1.0,1,8,0,4236
+trial-11,multi-hop,yes,yes,baseline,conduct-2 conduct-25,conduct-2 fraternity-I-1 hazing-9 ash-18 privacy,0.5,0,5,0,10050
+trial-11,multi-hop,yes,yes,reference_aware,conduct-2 conduct-25,conduct-2 fraternity-I-1 hazing-9 ash-18 privacy conduct-26 conduct-25 fraternity-I-2,1.0,1,8,3,12100
+trial-11,multi-hop,yes,yes,quantity_control,conduct-2 conduct-25,conduct-2 fraternity-I-1 hazing-9 ash-18 privacy fraternity-I-3 conduct-26 conduct-25,1.0,1,8,0,12194
+trial-12,multi-hop,yes,yes,baseline,conduct-2 conduct-25,privacy ash-18 fraternity-I-1 academic-5 hazing-7,0.0,0,5,0,10526
+trial-12,multi-hop,yes,yes,reference_aware,conduct-2 conduct-25,privacy ash-18 fraternity-I-1 academic-5 hazing-7 fraternity-I-2 hazing-nota-bene fraternity-VI-5,0.0,0,8,3,11543
+trial-12,multi-hop,yes,yes,quantity_control,conduct-2 conduct-25,privacy ash-18 fraternity-I-1 academic-5 hazing-7 academic-6 fraternity-I-3 academic-3,0.0,0,8,0,11826
