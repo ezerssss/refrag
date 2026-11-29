@@ -45,10 +45,10 @@ Ezra asked for a hand-validated list of references made by reading, so that the 
 7. Section numbers of outside laws appear inside the corpus and will look like internal references: the Nota Bene after the RA 8049 rules ("Sec. 2a", "Sec. 4", "Sec. 14" of RA 11053), the Privacy Notice ("Section 13", "Sec. 9 of RA 9500", "Sec. 11 (f) of the DPA") and Library Services ("Section 188 of the Republic Act No. 8293").
 
 ## Open decisions (settle in the planning chat, not in a coding session)
-1. Final k. Decide from the baseline only, before looking at condition (b). After T1: wait for the baseline on the full index (decision 11). On the 28 conduct sections, both needed sections were in the top 3 for every question.
+1. Decided on Nov 29. See decision 46.
 2. Decided on Nov 24. See decision 32.
 3. Decided on Nov 23. See decision 25. Ezra still wants to be asked before any part of it is changed (the piece size, the overlap, where a section is cut).
-4. How many implicit questions are possible. Wait for the validated gold list. The full read found 26 named-rule candidates (7 likely), which is more than the two links found by the first text search, so the implicit group may be large enough to test.
+4. Decided on Nov 29. See decision 45.
 6. Decided on Nov 24. See decision 34.
 7. Whether to use the form-reference fallback below. Not now (Ezra, Nov 24): nothing has been tested yet, and the main comparison runs on the explicit links. Look at it again only after the first full results, and only if there is time.
 8. Decided on Nov 19. See decision 15.
@@ -56,6 +56,8 @@ Ezra asked for a hand-validated list of references made by reading, so that the 
 10. Decided on Nov 24. See decision 31.
 11. Decided on Nov 23. See decision 22.
 12. Decided on Nov 23. See decision 23.
+13. Decided on Nov 29. See decision 47.
+14. Decided on Nov 29. See decision 48.
 
 ## Fallback: form references (from Ezra's adviser, Nov 16)
 Not part of the current plan. No coding session should start this on its own.
@@ -167,7 +169,7 @@ Not part of the current plan. No coding session should start this on its own.
     - A reference to a page number is added to the patterns. There is one in the corpus: "Please see the Updated List of Requirements on page 126" in soa-policies, which points to soa-requirements. A page reference is linked to the chunk that starts on that printed page, and only when exactly one chunk starts there. "page 6 of the minutes of the 946th BOR meeting" in special-power names an outside document and must give no edge.
     - A reference to a section of another document is not added. There is one: "Rule VI, Section 5 of the Revised Rules and Regulations Governing Fraternities..." in org-guidelines, which points to fraternity-VI-5. Catching it needs a table of document names for a single link. It is reported as a miss.
     - Rows 25 and 26 in docs/PROPOSAL-CHANGES.md.
-32. When the search that follows references has fewer than m linked sections to add, the empty slots are filled with the next most similar sections that are not already in the result (decided by Ezra, Nov 24). So this search and plain search with k+m always return the same number of sections, 8 with k=5 and m=3, which the proposal promises in Section 2.5. When no section in the top k has any link, the two searches return the same 8 sections. Row 27 in docs/PROPOSAL-CHANGES.md.
+32. (Replaced on Nov 29 by decision 48: no fill.) When the search that follows references has fewer than m linked sections to add, the empty slots are filled with the next most similar sections that are not already in the result (decided by Ezra, Nov 24). So this search and plain search with k+m always return the same number of sections, 8 with k=5 and m=3, which the proposal promises in Section 2.5. When no section in the top k has any link, the two searches return the same 8 sections. Row 27 in docs/PROPOSAL-CHANGES.md.
 33. Fixes to the chunks after the second opinion (decided by Ezra in the T2e session, Nov 24, checked by the main session). The second opinion read printed pages 16 to 167 as pictures. 162 of 165 chunks agreed with its own list on start page, heading, first words and last words, and no text was missing, extra or out of order on the pages it checked. It gave 32 findings in outputs/second_opinion/differences.csv.
     - Fixed by rule, in the chunkers: the line right under a document title is never a footnote. This brings back the approval line of the SOA policies ("Approved as per Chancellor's NOA 23-1540..."), which the footnote rule had removed because its print is small. So 16 footnotes are removed, not 17.
     - Fixed by rule, in the three policy chunkers: the footnote marks left in the text are dropped ("*", "**", "***", "[*—]", "*—"), because their footnotes are gone. They were in conduct-2, conduct-4, conduct-25, org-guidelines and fraternity-IV-7.
@@ -228,6 +230,34 @@ Not part of the current plan. No coding session should start this on its own.
     - The paper says that in the wide sense of Prior et al. a term mention is an implicit reference too, gives the share of each of the three, and says term mentions are not put in the graph. That a graph with every term mention would mostly add noise is said as something to expect, under future work. It was not tested.
     - Ezra labels the answer key by this test. The models' labels came from the older wording and are not redone. On the answer key as the models left it, 26 of the 31 implicit records have a text word and 5 of the 92 term records do.
 
+45. The test questions (Ezra, Nov 29). It closes open decision 4 and replaces the three groups of the proposal.
+    - Single-hop and multi-hop questions come in equal numbers, as in Laksono and Rijati (20 single-hop, 14 multi-hop with an edge, 6 without). There is no fixed total. Ezra, Nov 29: more than 40 is fine, and the more even the better.
+    - A multi-hop question is put in one of three groups by the answer key (`data/gold_references.csv`, Ezra's labels) and by nothing else: its two needed sections are joined by an explicit reference, by an implicit reference that points to one section, or by no reference at all.
+    - Whether the program found the link plays no part in drafting, checking or grouping a question. After the questions are fixed, the evaluation marks each linked question as "link in the graph" or "link not in the graph" from `outputs/references/edges.csv`. The expectation, written down before any run: the reference search helps on questions whose link is in the graph, and does not help on single-hop questions, on questions with no link, or on questions whose link the program missed.
+    - Every link of the answer key gets a question where a natural one exists: up to 18 explicit and up to 12 implicit, so no link is picked over another. The no-link group has 6 (the main session's number, taken from Laksono and Rijati; Ezra has not confirmed it). The single-hop count is matched to the multi-hop total, so about 30 to 36 each.
+    - The paper names the model that drafted the questions (Claude Opus 5.5 through the Claude API, unless Ezra picks another at the first stop of T5).
+    - Rows 3 and 125 of the answer key keep Ezra's targets (academic-6 and fraternity-I-1). The second opinion of T2f said otherwise on both.
+47. Other values of k and m are tried, as a side table (Ezra, Nov 29). This lifts "sweeps over k or m" from the CUT list, for this table only.
+    - Only after T7 has locked the main numbers at 5 plus 3.
+    - The table shows Recall, Full-Hit Rate, average sections and average tokens for each setting. It does not replace the main result, and no setting is reported as "the best" result: a setting picked on the same questions it is scored on looks better than it is. The paper may say which setting did best on these questions and that choosing one needs a separate set of questions.
+    - The settings: k of 3, 5 and 10 with m of 1, 3 and 5 (the main session's proposal, not confirmed).
+    - So the evaluation takes k and m as inputs from the start.
+46. The main result is run with 5 results plus 3 added (Ezra, Nov 29). It closes open decision 1. The evaluation also reports, for each way of searching, the average number of sections returned, how many of the added sections came from links and how many from the fill, and the average number of tokens returned per question. The token count is there to show what a longer list costs.
+
+48. The search that follows references does not fill its empty slots (Ezra, Nov 29). It replaces decision 32.
+    - It returns the top 5 plus the linked sections it finds, at most 3, so 5 to 8 sections. Plain search with 8 always returns 8. The filled version is not reported at all.
+    - The sentence in Section 2.5 of the paper that the two "retrieve exactly the same number of sections" is changed. The paper says instead that the reference search never returns more than plain search with 8, and reports the average sections and tokens of each.
+    - How the result is read, written down before any run: if the reference search scores higher than plain search with 8, it does so with the same or fewer sections. If it scores the same, it is the cheaper one in tokens. If it scores lower, the paper says that plain search with 8 had more sections, so the two cannot be told apart on that number alone.
+    - The first research question in the paper also says "a baseline that retrieves the same number of sections", and so does the abstract. Both are reworded in the sitting (row 45 of docs/PROPOSAL-CHANGES.md).
+    - `src/retrieve.py` still fills today. The change is part of T6.
+49. What "the sections needed to fully answer" means (drafted by the main session, agreed by Ezra on Nov 29).
+    - Every question has one written answer of one to three sentences that says what the question asks for and nothing more.
+    - A section is needed when a part of that answer is stated in that section and in no other. The test: cover the section. If the answer can no longer be written from the handbook, the section is needed.
+    - A section that only repeats, gives background, or is about the same topic is not needed.
+    - A question is fully answered by a search when every needed section is in what the search returned.
+    - A single-hop question has one needed section. A multi-hop question has two or more, and each adds a different part of the answer. A candidate whose answer part can be found in two different sections is fixed or dropped at Ezra's check.
+    - Ezra thought about counting "any one of these sections" for a fact that the handbook states in more than one place, and chose to avoid the case: fix or drop.
+    - The limits, for the paper (Ezra agreed): "fully" is measured against the written answer, and one researcher judged it. Recall here measures the least a correct answer needs. A section that gives background or is about the same topic could make an answer better, and it is not counted, because the study does not grade answers.
 ## Tasks
 
 ### T0. Repo and data (30 min, Nov 16)
@@ -446,15 +476,35 @@ Not part of the current plan. No coding session should start this on its own.
 - Added Nov 24 (decision 32): when fewer than m linked sections exist, fill the remaining slots with the next most similar sections that are not already in the result. Save for each question how many of the m slots were filled from links and how many by the fill, because the paper needs that count. The graph comes from the function in src/build_graph.py (T3).
 - Done when: a test shows (b) and (c) return the same number of sections for every question, (b) always starts with the same k as (a), and one worked example is traced by hand.
 
-### T5. Test questions (start Nov 25, draft Nov 27, validate Nov 30 morning)
-- Do: draft about 40 questions with the Claude API, each with its needed section ids and its group. Ezra checks every one against the handbook.
-- Output: data/questions.csv with question, answer, needed ids, group, and a validated flag.
-- Done when: every row is validated and every needed id exists in chunks.json.
-- Added Nov 16, after T1: questions are written the way a student would ask them, not so that the baseline fails (decision 11).
-- Added Nov 16: multi-hop questions can be drafted from the validated gold list, one question per Correct link. Explicit links give the multi-hop explicit group and named-rule links give the multi-hop implicit group.
+### T5. Test questions (about 3 h for the session, then Ezra's check; Nov 29 and Nov 30)
+- Why: decisions 26, 45, 46 and 49. Read them first. Decision 49 says what a needed section is; put its test in the prompt and on the check page.
+- The one rule that must not break: no search is run on a test question in this task, and the session does not open `outputs/references/`, `outputs/retrieval.csv` or `outputs/baseline.csv`. Which links the program found must not be known while questions are drafted, picked or checked. The questions are grounded in the answer key only.
+- Read: `data/gold_references.csv` (use the rows with `checked` yes) and `outputs/chunks.json`.
+- First step, before any drafting (Ezra, Nov 29): look up how real students word questions like these. About 45 minutes, with web search. Look for datasets of questions students asked a university help desk, chatbot or forum, and for studies of how people word questions to a search or chat system (length, first person, missing context, informal spelling, mixed languages). Keep the searches general: no name, no project details.
+  - For each source: title, authors, year, link, what it is, and whether it was read in full, in part or only as an abstract. Only what was actually read may be used. A source that could not be opened is listed as not read.
+  - Write the findings in the STATUS.md entry under their own heading, and list which rules of decision 26 they support, which they add to, and which they go against.
+  - Do not change decision 26. Put the style rules that follow from the findings in `prompts/question_instructions.md` and show them to Ezra at the stop. If nothing usable is found, say so, and the prompt holds decision 26 as it is.
+  - The questions stay in English. If the sources show that students here mix English and Filipino, report it; the main session logs it as a limit.
+- Build `src/draft_questions.py`. It drafts candidates with the Claude API, model `claude-opus-5-5` at high effort, with `ask` and `load_api_key` from `src/gold_sweep.py`. Never print or commit the API key. The prompt text goes in `prompts/question_instructions.md` and holds the rules of decision 26 word for word.
+  1. Linked multi-hop candidates: one call for each distinct link whose label is explicit (18 links) or implicit with a section as target (12 links). The model gets the text of both sections and the quote, and writes one question a student would ask whose answer needs both sections, the answer, and one line per section on what that section adds. It may answer that no natural question exists for the link. A link whose target is a whole document or unknown is skipped.
+  2. Multi-hop candidates with no link: 10 candidates. Two sections that together answer one question, with no record between them in `data/gold_references.csv` in either direction and under any label, term included. The script checks this, not the model.
+  3. Single-hop candidates: 45, from sections drawn at random with a fixed seed, spread over the three parts of the handbook by their share of the 165 chunks. The answer must come from that one section.
+- Stop once, before the full run: show Ezra what the look-up found and the style rules in the prompt, run 3 calls (one of each kind), show the three questions and the cost so far with an estimate for the rest, and wait for his OK. He may also change the model here.
+- Output: `outputs/questions/candidates.csv` with id, kind (single-hop, multi-hop), link (explicit, implicit, none, empty for single-hop), needed (section ids with a space between), answer_key_rows, question, answer, what_each_section_adds, and order. `order` is a shuffled position inside each group from a fixed seed. No column says whether the program found the link.
+- The check page: a small private artifact, "Question Check", that works on a phone, with its own saved store (decision 39). Each candidate shows the question, the answer, and the full text of each needed section. Ezra answers keep, fix (he edits the question, the answer or the needed sections) or drop, with a note. Candidates are shown group by group in `order`, with a count of how many are kept in each group. Targets: every linked candidate is checked and all that pass are kept; 6 with no link; single-hop until the count equals the multi-hop total. Put the link in `docs/STATUS.md`.
+- The session does not write `data/questions.csv`. The main session writes it from the store after Ezra's check: question, answer, needed, group, link, validated.
+- Done when:
+  - Every needed id in `candidates.csv` exists in `chunks.json`.
+  - Every linked candidate matches a checked row of the answer key with that label, and every no-link candidate has no row between its two sections.
+  - No question has a section number or a document name in it.
+  - The check page opens, shows every candidate, and an answer is still there after a reload. Say which of these were checked on the live page and which were not.
+  - Black passes and there are no comments.
+  - `docs/STATUS.md` has the entry, with the tokens and the cost, and how many links gave no natural question.
+- Prompt: `Do task T5 only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
 
 ### T6. Evaluation script (3 h, Nov 30 afternoon)
 - Do: Recall and Full-Hit Rate per condition and per group. Wilcoxon signed-rank for (a) vs (b) and (b) vs (c).
+- Added Nov 29 (decisions 45 and 46): the groups are single-hop, multi-hop explicit, multi-hop implicit and multi-hop with no link, and the linked questions are also split by whether the link is in the graph. Also report per way of searching the average sections returned, the average added from links and from the fill, and the average tokens returned (the `tokens` field of the chunks). Added later on Nov 29 (decisions 47 and 48): `src/retrieve.py` stops filling the empty slots, k and m become inputs, and the same script makes the side table of the nine settings after the main numbers are locked. The full brief is written when T5 is out.
 - Done when: the numbers for 2 questions match a hand calculation.
 
 ### T7. Run and lock (Dec 1 and Dec 2)
