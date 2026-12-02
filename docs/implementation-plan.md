@@ -289,7 +289,14 @@ Not part of the current plan. No coding session should start this on its own.
     - The section pass: does this section help answer this student's question, yes or no, with the words copied.
     - The answer step: answer what was asked and nothing more, split the answer into parts, list every section that says each part. This is the one place that cannot be made shorter than that, because decision 49 needs every section of every part.
     - A question may hold two asks ("how do i file a leave and can i still be cum laude"). Such a question is multi-hop almost by its form; Ezra accepts that. The script no longer lists or drops questions with "and".
-    - The wording Ezra saw is in the T5c brief. The session writes the files from it and may only change the answer form at the end of each.
+    - The wording Ezra saw is in the T5c brief. The session writes the files from it and may only change the answer form at the end of each.54. The test set is 25 single-hop and 25 multi-hop questions (Ezra, Dec 2). It replaces the numbers of decision 51; the draw with a fixed seed stays.
+    - After the third round, Ezra's check, the strict read and his rewording, 61 questions were left: 36 single-hop and 25 multi-hop (`outputs/questions/roster.csv`).
+    - All 25 multi-hop questions go in. A draw of 20 would have thrown away 5 of the questions the comparison depends on.
+    - 25 of the 36 single-hop questions are drawn with seed 197, so the groups are even and nothing is picked by hand. The draw: the single-hop ids sorted, then `random.Random(197).sample(ids, 25)`. Left out: q003, q010, q013, q019, q020, q023, q028, q032, q072, q080, q097.
+    - `data/questions.csv` was written by the main session on Dec 2 from the roster (question, needed, group) and `outputs/questions/candidates.csv` (answer). The answer of a question the strict read changed may say more than its needed sections do. Answers are not graded.
+    - Of the 25 multi-hop questions, 10 have an explicit or implicit link of the answer key between two needed sections (4 explicit, 6 implicit) and 15 have none.
+    - Ezra's defence of questions with two asks (Dec 2): the two asks are about one situation of the student and belong together, the way a student would ask them in one message. The paper says this, and says how many of the 25 are of this form.
+
 ## Tasks
 
 ### T0. Repo and data (30 min, Nov 16)
