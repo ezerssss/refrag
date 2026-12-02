@@ -14,6 +14,7 @@ GROUPS = [
     ("single-hop", "Single-hop"),
     ("multi-hop", "Multi-hop"),
     ("multi-hop with a link", "Multi-hop\nwith a link"),
+    ("link in the graph", "Link in\nthe graph"),
     ("multi-hop with no link", "Multi-hop\nwith no link"),
 ]
 WAYS = [
@@ -39,7 +40,7 @@ def group_label(summary, group, label):
 
 
 def plot_metric(summary, metric, axis_label):
-    fig, ax = plt.subplots(figsize=(7, 3.6))
+    fig, ax = plt.subplots(figsize=(8, 3.6))
 
     for i, (way, label, color, hatch) in enumerate(WAYS):
         values = [float(summary[(group, way)][metric]) for group, _ in GROUPS]

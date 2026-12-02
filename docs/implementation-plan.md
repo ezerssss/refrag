@@ -300,6 +300,11 @@ Not part of the current plan. No coding session should start this on its own.
     - The paper describes the questions the way Laksono and Rijati describe theirs (their Section H, read again on Dec 2: drafted with a language model, checked by one researcher, how many were revised; no prompt, no claim about style, no length). On top of that it gives the model, the instructions the model got (first person, everyday words, no section numbers), the steps that find the needed sections, and how many questions Ezra dropped, reworded or wrote.
     - The paper makes no claim that the questions are worded like those of real students in other studies. What it can say: the researcher is a student of the university and kept only the questions he found natural.
     - The look-up of T5 stays in docs/STATUS.md as a note. Three example questions in `prompts/question_instructions.md` came from it. The paper does not need to say where the examples came from.
+56. The demo answers: four questions, each answered twice, once from the sections of the reference search and once from the plain top 8 (Ezra, Dec 3, at the stop of T7 before the paid call). It replaces the three questions with the plain top 5 and the reference search of the T7 brief.
+    - No answer from the plain top 5 is shown, because the list of the reference search starts with the same five sections. The file marks which sections were added by a link.
+    - The four are the first of each kind in `outputs/results/per_question.csv`, so nothing is picked by hand: q022 (a link brings in a needed section the plain top 8 misses), q068 (the plain top 8 finds a needed section the reference search misses), q079 (all three miss one), q001 (single-hop).
+    - Model `claude-opus-5-5`, told to answer from the returned sections only and to name the section behind each statement. The answers are not graded.
+    - Jupyter (`jupyter==1.1.1`) is in `requirements.txt` with Ezra's OK, only for the notebook the course asks for.
 
 ## Tasks
 
@@ -651,6 +656,7 @@ Not part of the current plan. No coding session should start this on its own.
   - Black passes and there are no comments.
 - Differs from the proposal: say in STATUS.md which model wrote the demo answers and how the 3 questions were chosen.
 - Prompt: `Do task T7 only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
+- State on Dec 3: done, committed by the task session as `d8a2992`, and checked by the main session. The demo is four questions with the reference search and the plain top 8 (decision 56), not three with the plain top 5. Nothing locked changed since `a97ea3e`. The main session's own checks: each of the four questions is the first of its kind in `per_question.csv`; all 30 bars of the two figures match `summary.csv`; the q022 answer agrees with the text of conduct-18 and conduct-23; no key and no path of the machine is in the new files; Black passes on `evaluate.py`, `compare_settings.py`, `answer.py` and `plot_results.py`. The brief left out the group "link in the graph" (7 questions) from the figures; the main session added it on Dec 3 with Ezra's OK (one line in `plot_results.py`, figure 8 inches wide, notebook run again, no result file changed).
 
 ### T3b. Label "the preceding" as implicit, and follow a section number into another document of the handbook (about 1 h)
 - Why: decisions 40 and 41.
@@ -716,7 +722,7 @@ Not part of the current plan. No coding session should start this on its own.
 - After T7 has locked the numbers and before the zip is made, the main session lists every script in `src/` as either part of the method (the results depend on it) or a one-off (the answer key run, the second opinion, the trial questions, the question drafting), and Ezra decides what stays in the zip. Nothing is removed before then.
 
 ### T8. One handbook file for the reference patterns (about 1 h, only after T7 has locked the numbers)
-Decision 37. If Dec 2 and Dec 3 are too full, this moves to after Dec 4. It changes no result.
+Decision 37. It changes no result. The numbers were locked on Dec 3 (commit `a97ea3e`), so it can run. Also check that every file in `outputs/results/` is the same byte for byte after a new run of `python src/evaluate.py data/questions.csv`.
 - Why: right now a reader with another corpus would have to edit `references/explicit.py` and `references/implicit.py` in several places. After this task they write one file like the handbook's and leave the rest alone.
 - Do: make `src/references/handbook.py` and move into it everything in the reference finding that is about this handbook:
   - the patterns for numbered references, "the preceding section or rule" and "page N", and the pattern that spots another document's name after a number,
@@ -727,10 +733,10 @@ Decision 37. If Dec 2 and Dec 3 are too full, this moves to after Dec 4. It chan
 - Keep it plain: a module of constants and small functions. No classes, no registry, no switch on the corpus name. Another corpus would be another file of the same shape.
 - Do not: change, add or drop any pattern. Do not touch the chunkers, `search.py` or `retrieve.py`. Do not try a second corpus.
 - Done when:
-  - The four files in `outputs/references/` are the same byte for byte before and after (copy them aside first, then `diff`). 28 edges.
+  - The four files in `outputs/references/` are the same byte for byte before and after (copy them aside first, then `diff`). 29 links.
   - `outputs/retrieval.csv` is the same byte for byte after a new run of `retrieve.py`.
   - A text search shows that "conduct", "ash", "hazing", "fraternity", the pointing phrases and every pattern appear in `handbook.py` only, not in `explicit.py`, `implicit.py` or `build_graph.py`.
-  - `data/edges_checked.csv` still matches all 28 edges (the precision printout lists none as not checked that was checked before).
+  - `data/edges_checked.csv` still matches all 29 links (the precision printout lists none as not checked).
   - Black passes and there are no comments.
 - STATUS.md entry: what moved where, and what a reader with another corpus has to write. The main session uses it for the paper.
 
