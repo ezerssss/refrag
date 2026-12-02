@@ -1,17 +1,6 @@
-import re
-
 from rapidfuzz import fuzz
 
-TOPIC = (
-    r"(?:the\s+)?(?P<topic>[^.,;:()]+?)"
-    r"(?=\s+(?:and|or|who|which|that)\b|[.,;:()]|$)"
-)
-
-POINTERS = {
-    "the rules on": re.compile(rf"\bthe rules on\s+{TOPIC}", re.IGNORECASE),
-    "subject to": re.compile(rf"\bsubject to\s+{TOPIC}", re.IGNORECASE),
-    "as provided in": re.compile(rf"\bas provided in\s+{TOPIC}", re.IGNORECASE),
-}
+from references import handbook
 
 
 def context_of(text, match):
@@ -32,7 +21,7 @@ def find_candidates(chunks):
     candidates = []
 
     for chunk in chunks:
-        for pointer, pattern in POINTERS.items():
+        for pointer, pattern in handbook.POINTERS.items():
             for match in pattern.finditer(chunk["text"]):
                 score, best = best_heading(match["topic"], chunk["id"], chunks)
 

@@ -900,3 +900,29 @@
   1. The end of Section 2.5 and the tools list (Section 4) say only that Claude generates the demo answers. The model is `claude-opus-5-5`, at high effort, told to answer from the returned sections only and name the section behind each statement. The four questions are the first of each kind in the results file (above). Suggested: change the paper, two sentences where the demo is described.
   2. Jupyter is not in the tools of the proposal (Section 4). It is there because the course wants one notebook in the zip, and it adds no logic. Suggested: change nothing in the paper, or one word in the tools list.
 - Added by the main session on Dec 3, with Ezra's OK: the figures have a sixth group, "Link in the graph" (the 7 multi-hop questions whose link between two needed sections is in the graph), after "Multi-hop with a link". It is one more line in the group list of `src/plot_results.py`, and the figure is 8 inches wide in place of 7 so the labels do not touch. The numbers come from the same `summary.csv`: Recall 0.71, 1.00, 0.93 and Full-Hit Rate 0.43, 1.00, 0.86. The notebook was run again from top to bottom with no error. Every file in `outputs/` and `data/` other than the four figure files has the same checksum before and after. Two runs of the script give the same PDFs. Black passes.
+
+## T8. One handbook file for the reference patterns (2026-12-03)
+- Built: `rag/src/references/handbook.py`. Everything in the reference finding that is about this handbook now sits in this one file, as constants and small functions:
+  - `THRESHOLD = 90`, moved from `build_graph.py`, since it was picked from this handbook's candidates.
+  - The documents with numbered sections (`NUMBERED_DOCUMENTS`) and the names the handbook uses for them (`DOCUMENT_NAMES`).
+  - The patterns for numbered references, "the preceding section or rule" and "page N", and the pattern that spots another document's name after a number. Moved from `explicit.py`.
+  - The rule for where the topic ends (`TOPIC`) and the three pointing phrases ("the rules on", "subject to", "as provided in"). Moved from `implicit.py`.
+  - Three functions that turn a match into chunk ids, each giving back the ids and, when there are none, the reason: `section_targets` (Section N of the same document, of the document named after it, or of a chapter of the fraternity rules), `preceding_targets` (the chunk before, if it is in the same document) and `page_targets` (the one chunk that starts on that printed page). The helpers they use moved with them unchanged.
+  - `EXAMPLE_LINK`, the conduct-25 to conduct-2 link that `build_graph.py` prints as a check. It is about this handbook too.
+- What stays the same for any corpus:
+  - `explicit.py` runs each of the three patterns over each chunk, asks the handbook file which chunks a match points to, and builds one hit row per target. A target that is not a chunk id gives "no section ..." as before. It has no pattern, no document name and no `re` import any more.
+  - `implicit.py` runs each pointing phrase over each chunk, matches the topic to every heading with `fuzz.ratio`, and keeps the hits at or above the threshold.
+  - `build_graph.py` keeps its job: it runs both, merges the hits into links, writes the four files, prints the checks and the precision, and has `load_graph()`. It reads the threshold and the example link from the handbook file.
+- What a reader with another corpus writes: one file of the same shape as `handbook.py`. In it: the threshold, the three patterns and the pointing phrases as their documents word them, and the three functions that say which chunk a match points to under their own id scheme. Then they change the one import line in `explicit.py`, `implicit.py` and `build_graph.py` to their file. The loops, the fuzzy matching, the graph, the search and the evaluation stay as they are. They still need their own chunkers.
+- Checked (the "Done when" list), from `rag/`, against copies of the outputs saved before the change:
+  - `python src/build_graph.py`: 29 links, 25 explicit and 4 implicit. The four files it writes in `outputs/references/` are the same byte for byte (`diff -r`). So is `missed_links.csv` after `python src/graph_recall.py`, which still prints 18 of 18, 4 of 12 and 14.
+  - `python src/retrieve.py`: `outputs/retrieval.csv` is the same byte for byte.
+  - `python src/evaluate.py data/questions.csv`: every file in `outputs/results/` is the same byte for byte. `settings.csv` was not written again, since `compare_settings.py` was not run.
+  - The precision printout lists no link as not checked: explicit 18 of 25 (72.0%), implicit 4 of 4, all 22 of 29 (75.9%). `data/edges_checked.csv` was not touched.
+  - A text search of `explicit.py`, `implicit.py` and `build_graph.py` finds none of "conduct", "ash", "hazing", "fraternity", the three pointing phrases, "the preceding section" or "rule", `re.compile` or a raw string. They are all in `handbook.py`.
+  - Black passes on the four files (from a throwaway venv, as before). No comments or docstrings.
+- Differs from the plan:
+  - The plan does not name `EXAMPLE_LINK`. Without it, `build_graph.py` would still have "conduct" in it and the text search would fail.
+  - `outputs/references/` has five files, not four. The fifth, `missed_links.csv`, comes from `graph_recall.py`. All five are the same.
+  - A small change of shape, with no change in any file it writes: a "preceding" hit that finds no chunk before it now also carries the type implicit. Before, only the linked one did. Unlinked hits are written with no type column, and none exists in the handbook anyway.
+- Differs from the proposal: nothing new. The part of the paper on how another reader can use the method is row 34 of `docs/PROPOSAL-CHANGES.md`. This entry gives the facts for it.

@@ -3,9 +3,8 @@ import json
 import os
 from collections import Counter
 
-from references import explicit, implicit
+from references import explicit, handbook, implicit
 
-THRESHOLD = 90
 OUTPUT = "outputs/references"
 EDGES = f"{OUTPUT}/edges.csv"
 CHECKED = "data/edges_checked.csv"
@@ -108,16 +107,16 @@ def main():
 
     print(f"Implicit candidates: {len(candidates)}")
 
-    if THRESHOLD is None:
+    if handbook.THRESHOLD is None:
         print(
             "No threshold yet. Pick one from"
             f" {OUTPUT}/implicit_candidates.csv"
-            " and set THRESHOLD in src/build_graph.py."
+            " and set THRESHOLD in src/references/handbook.py."
         )
         return
 
     hits = explicit.find_references(chunks)
-    hits += implicit.find_references(candidates, THRESHOLD)
+    hits += implicit.find_references(candidates, handbook.THRESHOLD)
 
     edges = merge_edges([h for h in hits if h["target"]])
     unlinked = [
@@ -133,15 +132,17 @@ def main():
 
     types = Counter(e["type"] for e in edges)
 
-    print(f"Threshold: {THRESHOLD}")
+    print(f"Threshold: {handbook.THRESHOLD}")
     print(
         f"Edges: {len(edges)} ({types['explicit']} explicit,"
         f" {types['implicit']} implicit)"
     )
     print(f"References with no edge: {len(unlinked)}")
+    source, target = handbook.EXAMPLE_LINK
+
     print(
-        "Edge conduct-25 -> conduct-2:",
-        any(e["source"] == "conduct-25" and e["target"] == "conduct-2" for e in edges),
+        f"Edge {source} -> {target}:",
+        any(e["source"] == source and e["target"] == target for e in edges),
     )
 
     print("Most referenced sections:")
