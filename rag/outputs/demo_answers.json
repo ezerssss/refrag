@@ -1,0 +1,443 @@
+{
+  "q022 reference_aware": {
+    "sections": [
+      "conduct-20",
+      "ash-18",
+      "conduct-23",
+      "conduct-25",
+      "fraternity-I-3",
+      "conduct-18",
+      "conduct-2"
+    ],
+    "answer": {
+      "statements": [
+        {
+          "text": "A two-week suspension is under 30 calendar days, so the 15-day finality rule for Dean decisions applies to it. Suspensions longer than 30 days are excluded from that rule.",
+          "sections": [
+            "conduct-18"
+          ]
+        },
+        {
+          "text": "The Dean's decision becomes final and executory 15 days after you receive it.",
+          "sections": [
+            "conduct-18"
+          ]
+        },
+        {
+          "text": "If you file a motion for reconsideration within 5 days of receiving the decision, it instead becomes final 15 days after you receive the action on that motion.",
+          "sections": [
+            "conduct-18"
+          ]
+        },
+        {
+          "text": "If the suspension becomes final within 30 days before any final examination, it takes effect in the next semester instead. The exception is a graduating student, for whom it takes effect immediately.",
+          "sections": [
+            "conduct-23"
+          ]
+        },
+        {
+          "text": "The rules on fraternities, sororities and other student organizations say a suspension takes effect immediately once the decision is final. Those rules cover cases under that set of rules.",
+          "sections": [
+            "fraternity-I-3"
+          ]
+        }
+      ],
+      "note": "These sections do not give a specific calendar date for your suspension. That depends on when you received the decision, whether you file a motion for reconsideration, and when your final exams fall, none of which is known here. The sections also do not say whether an appeal to the Chancellor or President delays when a suspension of 30 days or less takes effect."
+    },
+    "usage": {
+      "input_tokens": 5412,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 845
+    }
+  },
+  "q022 quantity_control": {
+    "sections": [
+      "conduct-20",
+      "ash-18",
+      "conduct-23",
+      "conduct-25",
+      "fraternity-I-3",
+      "fraternity-VII-3",
+      "fraternity-V-2",
+      "conduct-28"
+    ],
+    "answer": {
+      "statements": [
+        {
+          "text": "A Dean may impose a suspension of up to one calendar year, so a two-week suspension is within the Dean's authority.",
+          "sections": [
+            "conduct-25"
+          ]
+        },
+        {
+          "text": "Under the general student conduct rules, decisions take effect as provided in those rules. If the final suspension decision is made within 30 days before any final examination, it takes effect the following semester instead.",
+          "sections": [
+            "conduct-23"
+          ]
+        },
+        {
+          "text": "The exception is a graduating student: then the suspension takes effect immediately, even if it falls within that 30-day window.",
+          "sections": [
+            "conduct-23"
+          ]
+        },
+        {
+          "text": "A Dean's decision can be appealed to the President or Chancellor. They must act within 10 days, not counting Sundays and official holidays, after receiving the appeal.",
+          "sections": [
+            "conduct-20"
+          ]
+        },
+        {
+          "text": "If your case falls under the rules on fraternities, sororities and student organizations, a suspension takes effect immediately once the decision becomes final. While it lasts, you cannot enroll, attend classes, take exams, use University facilities, or graduate. Any exam taken or requirement submitted during the suspension is invalid.",
+          "sections": [
+            "fraternity-I-3"
+          ]
+        },
+        {
+          "text": "Under those same organization rules, a Student Disciplinary Tribunal (SDT) decision imposing suspension of one year or less is final and executory even if an appeal is pending. The appeal goes to the President through the Chancellor within 10 days of receiving the decision.",
+          "sections": [
+            "fraternity-V-2"
+          ]
+        },
+        {
+          "text": "Also under those organization rules, a Dean may preventively suspend a student for up to 30 calendar days. This applies when the student is caught committing, is about to commit, or has just committed a misconduct defined in those rules.",
+          "sections": [
+            "fraternity-VII-3"
+          ]
+        }
+      ],
+      "note": "These sections do not give the exact date when a Dean's suspension decision becomes final under the general student conduct rules. They also do not say whether filing an appeal of a Dean's decision delays the suspension. The answer also depends on whether your case is a regular disciplinary case, a fraternity or organization case, or a preventive suspension, and the question does not say which. Check the written decision you received or ask the Dean's office for the exact start date."
+    },
+    "usage": {
+      "input_tokens": 5431,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1447
+    }
+  },
+  "q068 reference_aware": {
+    "sections": [
+      "academic-4",
+      "academic-11",
+      "privacy",
+      "academic-6",
+      "support-4"
+    ],
+    "answer": {
+      "statements": [
+        {
+          "text": "For graduate study, which includes a master's program, the UP Language Policy says courses shall be in English.",
+          "sections": [
+            "academic-4"
+          ]
+        },
+        {
+          "text": "The policy also allows that some graduate courses may use Filipino as the medium of instruction.",
+          "sections": [
+            "academic-4"
+          ]
+        },
+        {
+          "text": "English is generally the University's medium of instruction and remains its primary international language.",
+          "sections": [
+            "academic-4"
+          ]
+        },
+        {
+          "text": "The shift to Filipino as the medium of instruction is planned for undergraduate courses, over a transition period.",
+          "sections": [
+            "academic-4"
+          ]
+        }
+      ],
+      "note": "These sections do not say whether master's classes can be taken fully online. They mention remote learning only in connection with learning-assistance applications, not graduate class formats. Ask your graduate program or college office about online options."
+    },
+    "usage": {
+      "input_tokens": 21294,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 352
+    }
+  },
+  "q001 reference_aware": {
+    "sections": [
+      "academic-1",
+      "support-8",
+      "support-7",
+      "academic-6",
+      "soa-policies",
+      "soa-requirements"
+    ],
+    "answer": {
+      "statements": [
+        {
+          "text": "Generally, no. For AY 2024-2025, undergraduate courses follow either Model 2 (blended block learning) or Model 3 (classic blended learning). Both include face-to-face sessions.",
+          "sections": [
+            "academic-1"
+          ]
+        },
+        {
+          "text": "The fully online option, Model 1 (blended online learning), is listed for graduate courses, which may choose Model 1, 2, or 3.",
+          "sections": [
+            "academic-1"
+          ]
+        },
+        {
+          "text": "Under Models 2 and 3, the face-to-face component should make up 50% to 75% of the course.",
+          "sections": [
+            "academic-1"
+          ]
+        },
+        {
+          "text": "Clinical rotations, internships, on-the-job training, intensive laboratories, community-based immersion, and similar programs are exceptions to the Model 2 or 3 rule for undergraduates.",
+          "sections": [
+            "academic-1"
+          ]
+        },
+        {
+          "text": "The hyflex mode may be adopted if its infrastructure is in place.",
+          "sections": [
+            "academic-1"
+          ]
+        },
+        {
+          "text": "Exemptions to the delivery mode may be pursued with the Chancellor based on need and circumstances.",
+          "sections": [
+            "academic-1"
+          ]
+        }
+      ],
+      "note": "These sections give the delivery-mode policy for AY 2024-2025 only. They do not say what applies if your current semester falls in a different year. They also do not say whether an individual student (rather than a course or unit) can request an exemption, or how to file one with the Chancellor. Finally, they do not explain what the exceptions (such as clinical rotations or internships) follow instead of Model 2 or 3."
+    },
+    "usage": {
+      "input_tokens": 8951,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 682
+    }
+  },
+  "q068 quantity_control": {
+    "sections": [
+      "academic-4",
+      "academic-11",
+      "privacy",
+      "academic-6",
+      "support-4",
+      "support-9",
+      "academic-1",
+      "academic-8"
+    ],
+    "answer": {
+      "statements": [
+        {
+          "text": "Graduate courses of study are to be in English, so your master's classes will generally be taught in English.",
+          "sections": [
+            "academic-4"
+          ]
+        },
+        {
+          "text": "Some graduate courses may still use Filipino as the medium of instruction.",
+          "sections": [
+            "academic-4"
+          ]
+        },
+        {
+          "text": "English is generally the medium of instruction across the University and remains its primary international language.",
+          "sections": [
+            "academic-4"
+          ]
+        },
+        {
+          "text": "Yes, graduate courses can be fully online. For AY 2024-2025, graduate courses may follow Model 1, Model 2, or Model 3 of blended learning.",
+          "sections": [
+            "academic-1"
+          ]
+        },
+        {
+          "text": "Model 1 (blended online learning) is fully online and combines asynchronous and synchronous online learning.",
+          "sections": [
+            "academic-1"
+          ]
+        },
+        {
+          "text": "Model 2 combines blocks of independent online study with intensive face-to-face sessions. Model 3 alternates face-to-face sessions with asynchronous online learning. In both, the face-to-face part should be 50% to 75%.",
+          "sections": [
+            "academic-1"
+          ]
+        },
+        {
+          "text": "The hyflex mode may be used if the infrastructure is in place. Exemptions to the delivery mode may be pursued with the Chancellor based on need and circumstances.",
+          "sections": [
+            "academic-1"
+          ]
+        }
+      ],
+      "note": "These sections do not say which language or which delivery model your specific master's program or courses will use. They only say what graduate courses may do, so check with your program."
+    },
+    "usage": {
+      "input_tokens": 24867,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 592
+    }
+  },
+  "q001 quantity_control": {
+    "sections": [
+      "academic-1",
+      "support-8",
+      "support-7",
+      "academic-6",
+      "soa-policies",
+      "support-3",
+      "academic-8",
+      "academic-11"
+    ],
+    "answer": {
+      "statements": [
+        {
+          "text": "For AY 2024-2025, undergraduate courses follow either Model 2 (blended block learning) or Model 3 (classic blended learning). They do not follow Model 1, the fully online model, which is an option only for graduate courses.",
+          "sections": [
+            "academic-1"
+          ]
+        },
+        {
+          "text": "Under Models 2 and 3, 50% to 75% of the course must be face-to-face.",
+          "sections": [
+            "academic-1"
+          ]
+        },
+        {
+          "text": "The Model 2 or 3 rule does not apply to clinical rotations, internships, on-the-job training, intensive laboratories, community-based immersion, and similar programs.",
+          "sections": [
+            "academic-1"
+          ]
+        },
+        {
+          "text": "The hyflex mode may be adopted if its infrastructure is in place.",
+          "sections": [
+            "academic-1"
+          ]
+        },
+        {
+          "text": "Exemptions from the delivery mode may be sought with the Chancellor, based on need and circumstances.",
+          "sections": [
+            "academic-1"
+          ]
+        }
+      ],
+      "note": "These sections cover only AY 2024-2025, and the handbook does not say which semester you mean by 'this sem.' They do not say which delivery mode the excepted programs (clinical rotations, internships, etc.) use instead. They also do not say whether an individual student can choose fully online classes, or how to apply for an exemption from the Chancellor."
+    },
+    "usage": {
+      "input_tokens": 9968,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 631
+    }
+  },
+  "q079 reference_aware": {
+    "sections": [
+      "academic-3",
+      "academic-24",
+      "academic-15",
+      "academic-16",
+      "academic-25",
+      "academic-23",
+      "academic-12"
+    ],
+    "answer": {
+      "statements": [
+        {
+          "text": "To drop a course, you need the consent of your instructor and the College Secretary, and you must fill out the prescribed form.",
+          "sections": [
+            "academic-15"
+          ]
+        },
+        {
+          "text": "You must drop before 3/4 of the hours prescribed for the term have passed, and not later.",
+          "sections": [
+            "academic-15"
+          ]
+        },
+        {
+          "text": "If you drop after the middle of the term, your instructor will record the date and whether you were Passing or Failing at that point. This is for administrative guidance only.",
+          "sections": [
+            "academic-15"
+          ]
+        },
+        {
+          "text": "If you drop a course without the Dean's approval, your registration privileges may be curtailed or entirely withdrawn.",
+          "sections": [
+            "academic-15"
+          ]
+        },
+        {
+          "text": "Unauthorized dropping can also lead to a grade of \"5\". If you withdraw without authorization after the mid-semester while your class standing is poor, that \"5\" counts against you under the scholastic delinquency rules.",
+          "sections": [
+            "academic-25"
+          ]
+        }
+      ],
+      "note": "These sections do not cover the Dean's List. They give no requirements for it, such as a minimum number of units or a grade average, so they cannot tell you whether 12 units would still qualify you this semester. Please check with your College Secretary or the Office of the Dean."
+    },
+    "usage": {
+      "input_tokens": 3479,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 547
+    }
+  },
+  "q079 quantity_control": {
+    "sections": [
+      "academic-3",
+      "academic-24",
+      "academic-15",
+      "academic-16",
+      "academic-25",
+      "academic-17",
+      "academic-22",
+      "academic-6"
+    ],
+    "answer": {
+      "statements": [
+        {
+          "text": "To drop a course, you need the consent of your instructor and the College Secretary, and you must fill out the prescribed form.",
+          "sections": [
+            "academic-15"
+          ]
+        },
+        {
+          "text": "You must drop the course before 3/4 of the hours prescribed for the term have elapsed. After that, you can no longer drop it.",
+          "sections": [
+            "academic-15"
+          ]
+        },
+        {
+          "text": "If you drop after the middle of the term, your instructor will record the date and whether you were Passing or Failing at that point. This is for administrative guidance only.",
+          "sections": [
+            "academic-15"
+          ]
+        },
+        {
+          "text": "Dropping a course without the Dean's approval can lead to your registration privileges being curtailed or entirely withdrawn.",
+          "sections": [
+            "academic-15"
+          ]
+        },
+        {
+          "text": "Grades of '5' from unauthorized dropping can be counted against you under the scholarship rules if the withdrawal happens after mid-semester and your class standing is poor.",
+          "sections": [
+            "academic-25"
+          ]
+        }
+      ],
+      "note": "These sections do not say what the Dean's List requirements are, including whether there is a minimum unit load. So they cannot tell you whether 12 units will still qualify you. The Academic Load section only sets maximum loads, not a minimum. Please check the Dean's List rules or ask your College Secretary."
+    },
+    "usage": {
+      "input_tokens": 4511,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 641
+    }
+  }
+}
