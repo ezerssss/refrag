@@ -15,8 +15,7 @@ rag/outputs/*.npy
 
 # Saved answers of the section pass, one file per section. A stopped run reads them to go on.
 # The sections that said yes are in section_pass.csv, which is tracked.
-rag/outputs/questions/section_answers/
-rag/outputs/questions/section_answers_round2/
+evaluation/dataset/questions/section_answers/
 
 # Other people's files, never committed
 paper/references/

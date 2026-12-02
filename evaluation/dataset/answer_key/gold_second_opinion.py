@@ -5,21 +5,17 @@ import sys
 import anthropic
 import pandas as pd
 
-from gold_sweep import (
-    DOCUMENTS,
-    EVALUATOR_MODEL,
-    EVALUATOR_SCHEMA,
-    ask,
-    evaluator_message,
-    load_api_key,
-    read_prompt,
-    section_block,
-)
+sys.path.append("src")
 
-DEFINITION = "reference_definition_nov28.md"
-RECORDS = "outputs/gold/gold_review.csv"
+from ask_model import ask, load_api_key, read_prompt, section_block
+from gold_sweep import DOCUMENTS, EVALUATOR_MODEL, EVALUATOR_SCHEMA, evaluator_message
+
+CHUNKS = "../rag/outputs/chunks.json"
+PROMPTS = "dataset/answer_key"
+DEFINITION = f"{PROMPTS}/reference_definition_nov28.md"
+RECORDS = "dataset/answer_key/gold_review.csv"
 EZRA = "data/gold_references.csv"
-OUTPUT = "outputs/gold/second_opinion.csv"
+OUTPUT = "dataset/answer_key/second_opinion.csv"
 
 
 def read_csv(path):
@@ -98,7 +94,7 @@ def print_agreement(rows):
 
 
 def main():
-    with open("outputs/chunks.json") as f:
+    with open(CHUNKS) as f:
         chunks = json.load(f)
 
     by_id = {c["id"]: c for c in chunks}
@@ -115,7 +111,7 @@ def main():
         {"type": "text", "text": read_prompt(DEFINITION)},
         {
             "type": "text",
-            "text": read_prompt("evaluator_instructions.md"),
+            "text": read_prompt(f"{PROMPTS}/evaluator_instructions.md"),
             "cache_control": {"type": "ephemeral"},
         },
     ]

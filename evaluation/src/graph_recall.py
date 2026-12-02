@@ -1,10 +1,49 @@
 import csv
 import json
+import sys
+
+sys.path.append("../rag/src")
 
 from build_graph import load_graph
 
+CHUNKS = "../rag/outputs/chunks.json"
+EDGES = "../rag/outputs/references/edges.csv"
+CHECKED = "data/edges_checked.csv"
 ANSWER_KEY = "data/gold_references.csv"
-OUTPUT = "outputs/references/missed_links.csv"
+OUTPUT = "outputs/missed_links.csv"
+
+
+def read_csv(path):
+    with open(path, newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def print_precision(edges):
+    with open(CHECKED, newline="") as f:
+        checked = {
+            (row["source"], row["target"], row["matched"]): row["correct"].lower()
+            for row in csv.DictReader(f)
+        }
+
+    verdicts = [
+        (e, checked.get((e["source"], e["target"], e["matched"]), "")) for e in edges
+    ]
+
+    for kind in ["explicit", "implicit", "all"]:
+        rows = [v for e, v in verdicts if kind in ("all", e["type"])]
+        done = [v for v in rows if v in ("yes", "no")]
+        correct = done.count("yes")
+
+        share = f"{correct / len(done):.1%}" if done else "-"
+
+        print(
+            f"Precision, {kind}: {correct} of {len(done)} checked edges correct"
+            f" ({share}), {len(rows) - len(done)} not checked"
+        )
+
+    for e, v in verdicts:
+        if v not in ("yes", "no"):
+            print(f"  not checked: {e['source']} -> {e['target']} ({e['matched']})")
 
 
 def load_links(chunk_ids):
@@ -32,11 +71,14 @@ def missed_link(source, target, kind, rows):
 
 
 def main():
-    with open("outputs/chunks.json") as f:
+    with open(CHUNKS) as f:
         chunk_ids = {c["id"] for c in json.load(f)}
 
+    print_precision(read_csv(EDGES))
+    print()
+
     links = load_links(chunk_ids)
-    outgoing, _ = load_graph()
+    outgoing, _ = load_graph(EDGES)
 
     missed = []
 

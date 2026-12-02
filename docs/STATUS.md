@@ -933,3 +933,72 @@
 - The notebook has three new cells after the table of part statistics: one sentence, the run of the script, and the picture. Its line on the demo answers said three questions and now says four, each answered from the reference-aware search and from the plain top 8.
 - Checked: two runs give the same PDF. The notebook ran from top to bottom with no error, and every file in `outputs/` and `data/` other than the new figure has the same checksum before and after. Black passes, no comments.
 - Differs from the proposal: nothing. Section 3 lists "the distribution of section lengths in tokens".
+
+## T9. Split the repo into the system and the evaluation (2026-12-03)
+- `rag/` now holds only the system: the chunkers, the reference finding and the graph, the search, and the reference-aware search. `evaluation/` holds the experiment. Paths below are from the repo root. Scripts of `rag/` run from inside `rag/`, scripts of `evaluation/` from inside `evaluation/`.
+
+### Old path and new path
+| Old path | New path |
+|---|---|
+| `rag/data/upv-student-handbook-for-ay-2024-2025.pdf`, `rag/data/chunk_corrections.csv` | same |
+| `rag/src/chunkers/`, `rag/src/references/`, `build_chunks.py`, `build_graph.py`, `search.py`, `retrieve.py` | same (`build_graph.py` and `retrieve.py` changed, below) |
+| `rag/outputs/chunks.json`, `part_stats.csv`, `long_sections.csv`, `footnotes.csv` | same |
+| `rag/outputs/references/edges.csv`, `implicit_candidates.csv`, `unlinked_references.csv`, `section_degrees.csv` | same |
+| `rag/outputs/references/missed_links.csv` | `evaluation/outputs/missed_links.csv` |
+| `rag/data/questions.csv`, `gold_references.csv`, `edges_checked.csv` | `evaluation/data/` |
+| `rag/src/evaluate.py`, `compare_settings.py`, `graph_recall.py`, `plot_results.py`, `plot_section_lengths.py` | `evaluation/src/` |
+| (new) | `evaluation/src/ask_model.py` |
+| `rag/outputs/results/` (six files) | `evaluation/outputs/results/` |
+| `rag/outputs/figures/` (six files) | `evaluation/outputs/figures/` |
+| `rag/notebooks/results.ipynb` | `evaluation/notebooks/results.ipynb` |
+| `rag/src/answer.py`, `rag/prompts/demo_answer_instructions.md`, `rag/outputs/demo_answers.json`, `rag/outputs/demo_answers.md` | `evaluation/demo/` |
+| `rag/src/gold_sweep.py`, `rag/src/gold_second_opinion.py` | `evaluation/dataset/answer_key/` |
+| `rag/prompts/reference_definition.md`, `reference_definition_nov28.md`, `reader_instructions.md`, `evaluator_instructions.md` | `evaluation/dataset/answer_key/` |
+| `rag/outputs/gold/gold_review.csv`, `gold_review.html`, `gold_sections_to_read.csv`, `second_opinion.csv` | `evaluation/dataset/answer_key/` |
+| `rag/data/gold_sections_read.csv` | `evaluation/dataset/answer_key/` |
+| `rag/src/draft_questions.py`, `rag/src/find_needed_sections.py` | `evaluation/dataset/questions/` |
+| `rag/prompts/question_instructions.md`, `section_pass_instructions.md`, `answer_instructions.md` | `evaluation/dataset/questions/` |
+| `rag/outputs/questions/candidates.csv`, `questions.csv`, `dropped.csv`, `section_pass.csv`, `answer_parts.csv`, `answers.json`, `roster.csv` | `evaluation/dataset/questions/` |
+| `rag/data/round3_check.csv` | `evaluation/dataset/questions/check.csv` |
+| `rag/outputs/questions/section_answers/` (not tracked) | `evaluation/dataset/questions/section_answers/` (not tracked) |
+| `rag/outputs/second_opinion/chunks.csv`, `differences.csv`, `hard_pages.csv` | `evaluation/dataset/chunk_check/` |
+| `rag/data/round1_check.csv`, `round2_check.csv`, `trial_questions.csv` | deleted |
+| `rag/outputs/questions/round1_candidates.csv`, `round1_dropped.csv` | deleted |
+| `rag/outputs/questions/round2_answer_parts.csv`, `round2_answers.json`, `round2_candidates.csv`, `round2_dropped.csv`, `round2_questions.csv`, `round2_section_pass.csv` | deleted |
+| `rag/outputs/baseline.csv`, `rag/outputs/retrieval.csv`, `rag/src/baseline.py` | deleted |
+| `rag/notebooks/.gitkeep`, `rag/outputs/.gitkeep` | deleted |
+| `rag/README.md` | rewritten; `evaluation/README.md` is new |
+
+- The folders `rag/prompts/`, `rag/notebooks/`, `rag/outputs/gold/`, `rag/outputs/second_opinion/`, `rag/outputs/results/` and `rag/outputs/figures/` are gone. Every moved file was moved with `git mv`, so its history follows it.
+
+### Code changes
+1. `rag/src/retrieve.py` keeps only `K`, `M`, `neighbours_of` and `reference_aware`. The trial run is gone: the import of the 12 trial questions, `retrieve`, `print_checks`, `main` and `outputs/retrieval.csv`. `baseline` and `quantity_control` moved to `evaluation/src/evaluate.py`, with their bodies as they were. `compare_settings.py` gets them through `evaluate()` as before, and `demo/answer.py` imports `quantity_control` from `evaluate`.
+2. `build_graph.py` no longer prints the precision. `print_precision` moved, as it was, to `evaluation/src/graph_recall.py`, which reads the edges from `../rag/outputs/references/edges.csv` and prints precision first, then recall.
+3. The scripts that import from the system add it to the import path with two lines at the top, `import sys` and `sys.path.append("../rag/src")`. Every path to the system's files is a constant (`CHUNKS = "../rag/outputs/chunks.json"`, `EDGES = "../rag/outputs/references/edges.csv"`), and `load_graph` is called with `EDGES`, because its default path only works from inside `rag/`.
+4. `evaluation/src/ask_model.py` holds `ask`, `load_api_key`, `read_prompt`, `section_block`, `squash` and `title`, with the two constants `ask` needs (`EFFORT`, `MAX_TOKENS`). They were taken out of `gold_sweep.py`. The five scripts import them from there. The scripts in `dataset/` and `demo/` add `src` to the import path the same way, since they run from inside `evaluation/` but sit in another folder. `gold_second_opinion.py` still imports what belongs to the answer key sweep itself (`DOCUMENTS`, `EVALUATOR_MODEL`, `EVALUATOR_SCHEMA`, `evaluator_message`) from `gold_sweep.py`, which sits next to it. `load_api_key` reads `../rag/.env`. `read_prompt` now takes the path of the prompt from `evaluation/`, since the prompts sit in three folders, and each script names its prompt files with a constant.
+5. `draft_questions.py`: `kept_from_round2`, `reused_from_round1`, `ROUND1_CHECK`, `ROUND1`, `ROUND2_CHECK`, `ROUND2`, `ROUND2_LEFT_OUT` and `ROUND1_REUSED` are gone, and so are the two lines that called them when no `questions.csv` existed. The script now drafts the reference and the everyday questions and goes on from the `questions.csv` that exists. The questions whose `origin` in `roster.csv` says `round 1` or `round 2` were drafted by an earlier version of the script that is only in the git history.
+6. The notebook works from inside `evaluation/`. Its first cell moves up from `notebooks/` as before. The two steps of the system run with `!cd ../rag && {python} src/...`, and the tables of the system are read from `../rag/outputs/`. Same steps in the same order. Its text says where each step lives, and section 3 is now "Precision and recall of the graph", since `graph_recall.py` prints both.
+7. `.gitignore`: `rag/outputs/questions/section_answers/` became `evaluation/dataset/questions/section_answers/`, and the line for `section_answers_round2/` is gone. The index lines (`rag/outputs/*.faiss` and the others) stay, because the index belongs to the system.
+
+### How each line of "Done when" was checked
+- Before anything moved, `rag/outputs/` and `rag/data/` were copied to the scratch folder with a checksum of all 58 files (the saved section answers left out).
+- From `rag/`: `python src/build_chunks.py` and `python src/build_graph.py` gave `chunks.json`, `part_stats.csv`, `long_sections.csv`, `footnotes.csv` and the four files of `references/` with the same checksums as at the start. 29 links, 25 explicit and 4 implicit.
+- From `evaluation/`: `python src/graph_recall.py` printed precision 18 of 25 explicit (72.0%), 4 of 4 implicit, 22 of 29 in all (75.9%), none not checked, then 18 of 18 explicit and 4 of 12 implicit links in the graph, 14 references to a whole document, and 8 missed links. `outputs/missed_links.csv` has the same checksum. `evaluate.py` and `compare_settings.py` on `data/questions.csv` gave all six result files with the same checksums. `plot_results.py` and `plot_section_lengths.py` gave the three PDFs, and the three PNGs too, with the same checksums.
+- `demo_answers.md` was written again from `demo/demo_answers.json` with no call, by calling `write_markdown` of `demo/answer.py` from a one-line Python command. Same checksum.
+- The notebook ran from top to bottom on a fresh kernel with no error (`jupyter nbconvert --to notebook --execute --inplace`, about 2 minutes). All 63 files in `rag/outputs/`, `rag/data/` and `evaluation/` other than the notebook had the same checksums before and after. The notebook has no error or stderr output and no path of the machine. Its diff against the old notebook is only the lines listed above.
+- At the end, every one of the 58 files of the first checksum is at its new path with the same bytes (44), or is one of the 14 files the plan says to delete.
+- The scripts that call the model: all five, `ask_model.py` and the five scripts of `evaluation/src/` import with no error. A fake client (a script in the scratch folder that records every call and never reaches the API, with a dummy `.env`) ran each one on a scratch copy, once before the move and once after: `gold_sweep.py` on conduct-2 and conduct-25 (3 calls), `find_needed_sections.py` on q001 and q022 (332 calls), `gold_second_opinion.py` on rows 1 and 2 (2 calls), `draft_questions.py` (no call, since every topic has been tried), and `demo/answer.py` for q022 with the reference-aware search and q068 with the top 8 (1 call each). The calls (model, system prompt, message, answer form) are the same before and after, and so is every file the runs wrote. No real call was made, and `rag/.env` was not opened.
+- `git status`: no stray file of the task. Two things are left that are not mine to settle: `rag/outputs/questions/section_answers_round2/` (below) and `paper/report/figures/`, which appeared during the task and is the main session's.
+- A search of the files that will be tracked finds `round1`, `round2`, `trial_questions` and `baseline.csv` nowhere outside `docs/`. "round 1" and "round 2", with a space, are in the `origin` column of `roster.csv`, and also in the same column of `dataset/questions/candidates.csv` and `questions.csv`. Four notes in the `why_changed` column of `roster.csv` end with "same as Ezra checked in round 2" (q022, q026, q028, q029). They are data, so they stay.
+- Black passes on `rag/src/` and all of `evaluation/`, the notebook too. No comments or docstrings. The one triple quote is the HTML template in `gold_sweep.py`.
+
+### Differs from the plan
+- `rag/outputs/questions/section_answers_round2/` (the saved answers of round 2, not tracked, 165 files, 2.1 MB) is still on disk. It is not on the delete list, so I did not delete it. Since `.gitignore` no longer names it, `git status` shows it as untracked. It is waiting for Ezra.
+- `ask_model.py` also holds `squash` and `title`, besides the helpers the plan names, because `find_needed_sections.py` imports `squash` and `answer.py` imports `title` from `gold_sweep.py`.
+- `read_prompt` takes a path, not a file name inside `prompts/`, since there is no `prompts/` folder any more.
+- `demo/answer.py` adds both `../rag/src` and `src` to the import path in one line, since it imports from the system and from the evaluation.
+- The Python of `rag/.venv` prints a warning about `sys.prefix` when it is called as `../rag/.venv/bin/python`. It does not when the environment is activated first, so `evaluation/README.md` says to activate it.
+- `.env.example` still says "Needed only from T5." I did not change it, since the plan does not list it.
+
+### Differs from the proposal
+- Nothing. The proposal does not describe the layout of the repo.

@@ -5,16 +5,21 @@ import sys
 
 import anthropic
 
+sys.path += ["../rag/src", "src"]
+
+from ask_model import ask, load_api_key, read_prompt, section_block, title
 from build_graph import load_graph
-from evaluate import load_questions
-from gold_sweep import ask, load_api_key, read_prompt, section_block, title
-from retrieve import K, quantity_control, reference_aware
+from evaluate import load_questions, quantity_control
+from retrieve import K, reference_aware
 from search import build_index, rank_sections
 
 MODEL = "claude-opus-5-5"
+CHUNKS = "../rag/outputs/chunks.json"
+EDGES = "../rag/outputs/references/edges.csv"
+PROMPT = "demo/demo_answer_instructions.md"
 QUESTIONS = "data/questions.csv"
-SAVED = "outputs/demo_answers.json"
-OUTPUT = "outputs/demo_answers.md"
+SAVED = "demo/demo_answers.json"
+OUTPUT = "demo/demo_answers.md"
 WAYS = {
     "reference_aware": "Reference-aware (top 5 + linked)",
     "quantity_control": "Quantity control (top 8)",
@@ -56,7 +61,7 @@ def returned_sections(chunks, question, way):
     if way == "quantity_control":
         return quantity_control(ranking)
 
-    outgoing, incoming = load_graph()
+    outgoing, incoming = load_graph(EDGES)
     return reference_aware(ranking, outgoing, incoming)
 
 
@@ -136,7 +141,7 @@ def write_markdown(saved, questions, by_id):
 def main():
     question_id, way = sys.argv[1], sys.argv[2]
 
-    with open("outputs/chunks.json") as f:
+    with open(CHUNKS) as f:
         chunks = json.load(f)
 
     by_id = {c["id"]: c for c in chunks}
@@ -150,7 +155,7 @@ def main():
     answer = ask(
         client,
         MODEL,
-        read_prompt("demo_answer_instructions.md"),
+        read_prompt(PROMPT),
         message(question["question"], sections, by_id),
         answer_schema(sections),
         usage,

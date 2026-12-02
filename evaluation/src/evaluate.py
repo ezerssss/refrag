@@ -6,10 +6,14 @@ from statistics import mean
 
 from scipy.stats import wilcoxon
 
+sys.path.append("../rag/src")
+
 from build_graph import load_graph
-from retrieve import K, M, baseline, quantity_control, reference_aware
+from retrieve import K, M, reference_aware
 from search import build_index, rank_sections
 
+CHUNKS = "../rag/outputs/chunks.json"
+EDGES = "../rag/outputs/references/edges.csv"
 ANSWER_KEY = "data/gold_references.csv"
 OUTPUT = "outputs/results"
 WAYS = ["baseline", "reference_aware", "quantity_control"]
@@ -35,6 +39,14 @@ COMPARISONS = [
     ("baseline", "reference_aware"),
     ("reference_aware", "quantity_control"),
 ]
+
+
+def baseline(ranking, k=K):
+    return ranking[:k]
+
+
+def quantity_control(ranking, k=K, m=M):
+    return ranking[: k + m]
 
 
 def write_csv(path, rows, fields=None):
@@ -108,12 +120,12 @@ def groups_of(row):
 
 
 def prepare(path):
-    with open("outputs/chunks.json") as f:
+    with open(CHUNKS) as f:
         chunks = json.load(f)
 
     questions = load_questions(path)
     links = load_answer_key_links({c["id"] for c in chunks})
-    outgoing, incoming = load_graph()
+    outgoing, incoming = load_graph(EDGES)
     in_graph = graph_pairs(outgoing)
 
     for q in questions:

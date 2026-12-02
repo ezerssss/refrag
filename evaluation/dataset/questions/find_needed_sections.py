@@ -6,16 +6,21 @@ from concurrent.futures import ThreadPoolExecutor
 
 import anthropic
 
-from gold_sweep import ask, load_api_key, read_prompt, section_block, squash
+sys.path.append("src")
+
+from ask_model import ask, load_api_key, read_prompt, section_block, squash
 
 PASS_MODEL = "claude-sonnet-5-5"
 PASS_EFFORT = "low"
 ANSWER_MODEL = "claude-opus-5-5"
 WORKERS = 24
-QUESTIONS = "outputs/questions/questions.csv"
-OUTPUT = "outputs/questions"
-SAVED = "outputs/questions/section_answers"
-SAVED_ANSWERS = "outputs/questions/answers.json"
+CHUNKS = "../rag/outputs/chunks.json"
+PASS_PROMPT = "dataset/questions/section_pass_instructions.md"
+ANSWER_PROMPT = "dataset/questions/answer_instructions.md"
+QUESTIONS = "dataset/questions/questions.csv"
+OUTPUT = "dataset/questions"
+SAVED = "dataset/questions/section_answers"
+SAVED_ANSWERS = "dataset/questions/answers.json"
 
 PASS_SCHEMA = {
     "type": "object",
@@ -113,7 +118,7 @@ def pass_one_section(client, chunk, questions):
     usage = new_usage(PASS_MODEL)
 
     system = [
-        {"type": "text", "text": read_prompt("section_pass_instructions.md")},
+        {"type": "text", "text": read_prompt(PASS_PROMPT)},
         {
             "type": "text",
             "text": section_block(chunk),
@@ -188,7 +193,7 @@ def write_answer(client, question, rows, by_id):
     if not rows:
         return None, usage
 
-    system = [{"type": "text", "text": read_prompt("answer_instructions.md")}]
+    system = [{"type": "text", "text": read_prompt(ANSWER_PROMPT)}]
     schema = answer_schema([row["section"] for row in rows])
     answer = ask(
         client,
@@ -281,7 +286,7 @@ def part_rows(question, answer):
 
 
 def main():
-    with open("outputs/chunks.json") as f:
+    with open(CHUNKS) as f:
         chunks = json.load(f)
 
     by_id = {c["id"]: c for c in chunks}

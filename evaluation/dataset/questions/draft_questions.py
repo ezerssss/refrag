@@ -6,36 +6,15 @@ import sys
 
 import anthropic
 
-from gold_sweep import ask, load_api_key, read_prompt, section_block
+sys.path.append("src")
+
+from ask_model import ask, load_api_key, read_prompt, section_block
 
 MODEL = "claude-opus-5-5"
+CHUNKS = "../rag/outputs/chunks.json"
+PROMPT = "dataset/questions/question_instructions.md"
 ANSWER_KEY = "data/gold_references.csv"
-ROUND1_CHECK = "data/round1_check.csv"
-ROUND1 = "outputs/questions/round1_candidates.csv"
-ROUND2_CHECK = "data/round2_check.csv"
-ROUND2 = "outputs/questions/round2_questions.csv"
-OUTPUT = "outputs/questions"
-
-ROUND2_LEFT_OUT = ["q59"]
-ROUND1_REUSED = [
-    "explicit-01",
-    "explicit-05",
-    "explicit-07",
-    "explicit-08",
-    "explicit-11",
-    "explicit-12",
-    "explicit-13",
-    "explicit-14",
-    "explicit-16",
-    "implicit-01",
-    "implicit-02",
-    "implicit-03",
-    "implicit-04",
-    "implicit-05",
-    "implicit-08",
-    "implicit-09",
-    "implicit-11",
-]
+OUTPUT = "dataset/questions"
 EVERYDAY_PARTS = ["Academic Information", "Support Services and Facilities"]
 REFERENCE_TASK = "Write a question that needs both of these sections to answer."
 EVERYDAY_TASK = (
@@ -90,26 +69,6 @@ def read_earlier(path):
     return read_csv(path)
 
 
-def kept_from_round2():
-    drafted = {row["id"]: row["question"] for row in read_csv(ROUND2)}
-    kept = []
-
-    for row in read_csv(ROUND2_CHECK):
-        if row["verdict"] == "drop" or row["id"] in ROUND2_LEFT_OUT:
-            continue
-
-        kept.append(
-            {
-                "kind": "kept",
-                "origin": f"round 2 {row['id']}",
-                "topic": "",
-                "question": drafted[row["id"]],
-            }
-        )
-
-    return kept
-
-
 def links_of(answer_key, ids):
     links = []
 
@@ -121,27 +80,6 @@ def links_of(answer_key, ids):
             links.append(link)
 
     return links
-
-
-def reused_from_round1(answer_key):
-    link_of_row = {row["row"]: f"{row['source']} {row['target']}" for row in answer_key}
-    drafted = {row["id"]: row for row in read_csv(ROUND1)}
-    checked = {row["id"]: row for row in read_csv(ROUND1_CHECK)}
-    reused = []
-
-    for round1_id in ROUND1_REUSED:
-        first_row = drafted[round1_id]["answer_key_rows"].split()[0]
-        reused.append(
-            {
-                "kind": "reference",
-                "origin": f"round 1 {round1_id}",
-                "topic": link_of_row[first_row],
-                "question": checked[round1_id]["question"]
-                or drafted[round1_id]["question"],
-            }
-        )
-
-    return reused
 
 
 def written_list(questions):
@@ -216,7 +154,7 @@ def draft(topics, questions, ask_model, by_id, document_names):
 
 
 def main():
-    with open("outputs/chunks.json") as f:
+    with open(CHUNKS) as f:
         chunks = json.load(f)
 
     by_id = {c["id"]: c for c in chunks}
@@ -230,9 +168,6 @@ def main():
         for row in read_earlier(f"{OUTPUT}/questions.csv")
     ]
     lost_before = read_earlier(f"{OUTPUT}/dropped.csv")
-
-    if not questions:
-        questions = kept_from_round2() + reused_from_round1(answer_key)
 
     tried = {q["topic"] for q in questions} | {row["topic"] for row in lost_before}
     references = [link for link in links_of(answer_key, by_id) if link not in tried]
@@ -248,7 +183,7 @@ def main():
     topics += [("everyday", section_id) for section_id in everyday]
 
     system = [
-        {"type": "text", "text": read_prompt("question_instructions.md")},
+        {"type": "text", "text": read_prompt(PROMPT)},
         {
             "type": "text",
             "text": "\n\n".join(section_block(c) for c in chunks),

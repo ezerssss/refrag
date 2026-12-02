@@ -7,7 +7,6 @@ from references import explicit, handbook, implicit
 
 OUTPUT = "outputs/references"
 EDGES = f"{OUTPUT}/edges.csv"
-CHECKED = "data/edges_checked.csv"
 
 
 def write_csv(path, rows):
@@ -67,34 +66,6 @@ def load_graph(path=EDGES):
     return outgoing, incoming
 
 
-def print_precision(edges):
-    with open(CHECKED, newline="") as f:
-        checked = {
-            (row["source"], row["target"], row["matched"]): row["correct"].lower()
-            for row in csv.DictReader(f)
-        }
-
-    verdicts = [
-        (e, checked.get((e["source"], e["target"], e["matched"]), "")) for e in edges
-    ]
-
-    for kind in ["explicit", "implicit", "all"]:
-        rows = [v for e, v in verdicts if kind in ("all", e["type"])]
-        done = [v for v in rows if v in ("yes", "no")]
-        correct = done.count("yes")
-
-        share = f"{correct / len(done):.1%}" if done else "-"
-
-        print(
-            f"Precision, {kind}: {correct} of {len(done)} checked edges correct"
-            f" ({share}), {len(rows) - len(done)} not checked"
-        )
-
-    for e, v in verdicts:
-        if v not in ("yes", "no"):
-            print(f"  not checked: {e['source']} -> {e['target']} ({e['matched']})")
-
-
 def main():
     with open("outputs/chunks.json") as f:
         chunks = json.load(f)
@@ -149,11 +120,6 @@ def main():
 
     for row in sorted(degrees, key=lambda r: -r["incoming"])[:5]:
         print(f"  {row['id']} {row['heading']}: {row['incoming']} incoming")
-
-    if os.path.exists(CHECKED):
-        print_precision(edges)
-    else:
-        print(f"No {CHECKED} yet, so no precision.")
 
 
 if __name__ == "__main__":

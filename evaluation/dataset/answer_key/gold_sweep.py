@@ -10,15 +10,19 @@ from collections import Counter
 
 import anthropic
 
+sys.path.append("src")
+
+from ask_model import ask, load_api_key, read_prompt, section_block, squash, title
+
 READER_MODEL = "claude-sonnet-5-5"
 EVALUATOR_MODEL = "claude-opus-5-5"
-EFFORT = "high"
-MAX_TOKENS = 16000
 SEED = 197
 SECTIONS_TO_READ = 30
 QUOTE_LIMIT = 300
 CONTEXT = 200
-OUTPUT = "outputs/gold"
+CHUNKS = "../rag/outputs/chunks.json"
+PROMPTS = "dataset/answer_key"
+OUTPUT = "dataset/answer_key"
 
 DOCUMENTS = ["conduct", "ash", "fraternity", "hazing"]
 LABELS = ["explicit", "implicit", "term"]
@@ -67,72 +71,13 @@ def reader_schema(targets):
     }
 
 
-def load_api_key():
-    with open(".env") as f:
-        for line in f:
-            name, _, value = line.strip().partition("=")
-
-            if name == "ANTHROPIC_API_KEY":
-                return value
-
-
-def read_prompt(name):
-    with open(f"prompts/{name}") as f:
-        return f.read()
-
-
-def squash(text):
-    return re.sub(r"\s+", " ", text).strip()
-
-
-def title(chunk):
-    return " / ".join(part for part in [chunk["chapter"], chunk["heading"]] if part)
-
-
-def section_block(chunk):
-    lines = [f"## {chunk['id']}", f"Document: {chunk['document']}"]
-
-    if chunk["chapter"]:
-        lines.append(f"Chapter: {chunk['chapter']}")
-
-    lines += [
-        f"Heading: {chunk['heading']}",
-        f"Page: {chunk['page']}",
-        f"Text: {chunk['text']}",
-    ]
-
-    return "\n".join(lines)
-
-
-def ask(client, model, system, message, schema, usage, effort=EFFORT):
-    response = client.messages.create(
-        model=model,
-        max_tokens=MAX_TOKENS,
-        system=system,
-        messages=[{"role": "user", "content": message}],
-        output_config={
-            "effort": effort,
-            "format": {"type": "json_schema", "schema": schema},
-        },
-    )
-
-    for field in usage[model]:
-        usage[model][field] += getattr(response.usage, field) or 0
-
-    if response.stop_reason != "end_turn":
-        print(f"  no answer from {model}: {response.stop_reason}")
-        return None
-
-    return json.loads(next(b.text for b in response.content if b.type == "text"))
-
-
 def read_all(client, chunks, to_read, usage):
     targets = [c["id"] for c in chunks] + DOCUMENTS + ["unknown"]
     schema = reader_schema(targets)
 
     system = [
-        {"type": "text", "text": read_prompt("reference_definition.md")},
-        {"type": "text", "text": read_prompt("reader_instructions.md")},
+        {"type": "text", "text": read_prompt(f"{PROMPTS}/reference_definition.md")},
+        {"type": "text", "text": read_prompt(f"{PROMPTS}/reader_instructions.md")},
         {
             "type": "text",
             "text": "\n\n".join(section_block(c) for c in chunks),
@@ -240,10 +185,10 @@ def verdict(record, answer):
 
 def evaluate_all(client, records, by_id, documents, usage):
     system = [
-        {"type": "text", "text": read_prompt("reference_definition.md")},
+        {"type": "text", "text": read_prompt(f"{PROMPTS}/reference_definition.md")},
         {
             "type": "text",
-            "text": read_prompt("evaluator_instructions.md"),
+            "text": read_prompt(f"{PROMPTS}/evaluator_instructions.md"),
             "cache_control": {"type": "ephemeral"},
         },
     ]
@@ -441,7 +386,7 @@ def write_csv(path, rows):
 
 
 def main():
-    with open("outputs/chunks.json") as f:
+    with open(CHUNKS) as f:
         chunks = json.load(f)
 
     by_id = {c["id"]: c for c in chunks}

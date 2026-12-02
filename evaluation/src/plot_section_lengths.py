@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
 
-CHUNKS = "outputs/chunks.json"
+CHUNKS = "../rag/outputs/chunks.json"
 OUTPUT = "outputs/figures"
 PARTS = [
     ("Academic Information", "Academic\nInformation"),

@@ -1,0 +1,36 @@
+# refrag: the evaluation
+
+The experiment that tests the system in `../rag/`. It compares three ways of searching on 50 test questions: the top 5 sections (baseline), the top 5 plus up to 3 linked sections (reference-aware), and the top 8 (quantity control). It reports Recall, Full-Hit Rate and the Wilcoxon signed-rank test.
+
+## Setup
+Set up `../rag/` first. The evaluation uses the same Python environment. Activate it, and run everything from inside `evaluation/`:
+
+```
+source ../rag/.venv/bin/activate
+```
+
+The scripts that call a model read the API key from `../rag/.env`.
+
+## What is here
+- `data/`: `questions.csv` (the 50 test questions, each with its needed sections and group), `gold_references.csv` (the answer key of references, checked by hand) and `edges_checked.csv` (the hand check of every link in the graph).
+- `src/`: the evaluation scripts. `ask_model.py` holds the helpers that every script calling the Claude API shares.
+- `outputs/`: `results/`, `figures/` and `missed_links.csv`.
+- `notebooks/results.ipynb`: runs the steps below in order and shows what they write.
+- `demo/`: `answer.py` answers a test question from the sections a search returned. The answers are a demo and are not graded.
+- `dataset/`: how the data was made, with the scripts, prompts and files of each step.
+  - `answer_key/`: the sweep that drafted the answer key, its review files, and a second opinion on the labels.
+  - `questions/`: the scripts that drafted the test questions and found their needed sections, and the hand check of the candidates (`check.csv`).
+  - `chunk_check/`: the second opinion on the chunks, made by reading the PDF pages.
+
+## Run
+After the two build steps of `../rag/`, from inside `evaluation/`:
+
+1. `python src/graph_recall.py` prints the precision and the recall of the graph, and writes `outputs/missed_links.csv`.
+2. `python src/evaluate.py data/questions.csv` writes every file in `outputs/results/` except `settings.csv`.
+3. `python src/compare_settings.py data/questions.csv` writes `outputs/results/settings.csv`, the side table of other values of k and m.
+4. `python src/plot_results.py` and `python src/plot_section_lengths.py` write `outputs/figures/`.
+
+These call the Claude API:
+
+- `python demo/answer.py <question id> <reference_aware or quantity_control>` writes one demo answer.
+- The data steps, already run once: `python dataset/answer_key/gold_sweep.py`, `python dataset/answer_key/gold_second_opinion.py`, `python dataset/questions/draft_questions.py` and `python dataset/questions/find_needed_sections.py`.
