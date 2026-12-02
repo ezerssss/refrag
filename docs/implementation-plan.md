@@ -673,6 +673,18 @@ Not part of the current plan. No coding session should start this on its own.
 - Done when: all 152 pages show on a phone and on a laptop, every chunk has a box, the phrases without a rectangle are listed in STATUS.md, a tap on a marked phrase shows its target and jumps to it, an answer changed there is still there after a reload, and the copied store has 111 records, 29 links and 30 chunks. Say in STATUS.md what was checked and what was not.
 - Prompt: `Do the optional tool task in docs/implementation-plan.md ("The real handbook pages with the chunks and references drawn on them") only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
 
+### Critical review of the paper (Ezra, Dec 2; after the paper changes are in, before the zip)
+- Why: Ezra wants one sweep over the finished paper for claims that say too much, the way his professor might read it, and then to reword, weaken or drop what does not hold.
+- Who: a fresh session that did not write the paper, so its reading is not tied to the main session's. It changes nothing. It reads `paper/report/main.tex`, the result files in `rag/outputs/results/`, `docs/STATUS.md`, and the cited sources in `paper/references/` where they are on disk.
+- What it gives back, as a list:
+  - Every claim in the paper, with what backs it: a result file and the number in it, or the source and the place in it. A claim with nothing behind it is marked.
+  - Every number in the paper checked against the result files.
+  - Claims that say more than the result shows (for example "improves" where the test did not reach significance), and wording that is stronger in the abstract or conclusion than in the results.
+  - Things that are in the wrong place (a result in the method, a limit missing from the limits).
+  - The ten questions a professor is most likely to ask, each with the honest answer from the project. Ezra also uses these for the three minutes of questions.
+- Then the main session goes through the list with Ezra and edits the paper only where he agrees.
+- Prompt: `Do the task "Critical review of the paper" in docs/implementation-plan.md only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
+
 ### Tidy-up after the lock (Ezra, Nov 29)
 - After T7 has locked the numbers and before the zip is made, the main session lists every script in `src/` as either part of the method (the results depend on it) or a one-off (the answer key run, the second opinion, the trial questions, the question drafting), and Ezra decides what stays in the zip. Nothing is removed before then.
 
