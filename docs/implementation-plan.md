@@ -273,6 +273,23 @@ Not part of the current plan. No coding session should start this on its own.
     - More questions were made with the same method to get enough multi-hop ones: the topics are sections that take part in a checked term reference of the answer key, in a fixed random order (seed 197). The model is still told nothing about links or how many sections an answer needs.
     - After Ezra's check, a random draw with a fixed seed picks 20 of the kept single-hop questions, and 20 of the kept multi-hop ones if more than 20 are kept. Nothing is picked by hand. The main session does the draw when it writes `data/questions.csv`.
     - State on Dec 2: 79 candidates, 54 single-hop and 25 multi-hop. Ezra's check had not started (the store collection `answers2` was empty). 6 of the 25 multi-hop candidates have two needed sections joined by an explicit or implicit link of the answer key. Whether those links are in the graph was not looked at, and is not looked at before the check is done.
+52. A third round of questions, with two kinds made on purpose (Ezra, Dec 2). It changes two points of decision 50: questions may be drafted from the references again, and the model may be told to aim at an answer that takes more than one section.
+    - Why: in the second round only 9 of 25 multi-hop candidates passed Ezra's check, and the main session found 6 of those solid. Most were multi-hop only because the answer said more than was asked. The topics were sections that take part in a reference, so the questions crowded into fraternity and harassment cases.
+    - Kind 1, reference questions: one question for each link of the answer key (18 explicit, 12 implicit to one section), whose answer takes both ends of the link. Drafted from the answer key and never from the program's graph, so the links the program missed get a question too. Laksono and Rijati did the same in effect: 14 of their 20 multi-hop questions have a linked pair.
+    - Kind 2, everyday questions: the topic is a section of Academic Information or Support Services, the parts students ask about most. The model is asked for a question where the student's situation touches another rule too, as in Ezra's example of a leave of absence for health reasons and graduating with honors. No upper limit on sections.
+    - Kept: the 26 single-hop questions Ezra kept in the second round. From the second round's multi-hop: q16, q20, q32, q40, q53 and q70 stay as questions; q76 and q77 stay with fewer needed sections to be settled by the new pass; q59 is dropped.
+    - What does not change: every question goes through the pass over all 165 sections, the answer is written in parts, decision 49 decides what is needed, there is no limit on the number of sections, and Ezra checks every candidate. The group follows from the needed sections.
+    - The answer step is made stricter: a part belongs in the answer only if the question is not answered without it.
+    - Ezra does not write questions himself. The paper says which questions came from which kind.
+    - The results table is the one of Laksono and Rijati: single-hop, multi-hop with a link, multi-hop with no link, and the linked ones split by whether the link is in the graph.
+    - Postponed until after the first real numbers (Ezra, Dec 2): more link phrases, and term mentions as a second graph. On Nov 28, 18 more phrases gave no new correct link.
+53. The three prompts of the question pipeline are made simple, and the one-ask rule is dropped (Ezra, Dec 2). It changes decisions 50 and 52 on these two points.
+    - No prompt says anything about the study, the search program or what the output is used for. Each prompt asks for one thing.
+    - The drafting prompt: write a question a student would ask and that the handbook answers, in one section or in several, in the tone and style of real students. The style rules Ezra OK'd on Nov 29 stay, in fewer words.
+    - The section pass: does this section help answer this student's question, yes or no, with the words copied.
+    - The answer step: answer what was asked and nothing more, split the answer into parts, list every section that says each part. This is the one place that cannot be made shorter than that, because decision 49 needs every section of every part.
+    - A question may hold two asks ("how do i file a leave and can i still be cum laude"). Such a question is multi-hop almost by its form; Ezra accepts that. The script no longer lists or drops questions with "and".
+    - The wording Ezra saw is in the T5c brief. The session writes the files from it and may only change the answer form at the end of each.
 ## Tasks
 
 ### T0. Repo and data (30 min, Nov 16)
@@ -541,6 +558,39 @@ Not part of the current plan. No coding session should start this on its own.
   - The check page shows every candidate, and the old answers are still in `answers`. Say what was checked on the live page and what was not.
   - Black passes and there are no comments.
 - Prompt: `Do task T5b only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
+
+### T5c. Test questions, third round (about 3 h for the session, about 20 dollars, then Ezra's check)
+- Why: decision 52. Read it first, then decisions 26, 49, 50 and 51, and the T5 and T5b entries in docs/STATUS.md.
+- The rule that must not break: no search is run on a test question, and the session does not open `outputs/references/`, `outputs/retrieval.csv`, `outputs/baseline.csv` or `outputs/results/`.
+- Keep what exists: rename nothing of round 1. Copy the second round's `candidates.csv`, `answer_parts.csv` and `section_pass.csv` to `round2_...` names first. The store collections `answers` and `answers2` of the check page are not changed. Copy `answers2` into `data/round2_check.csv`, as was done for round 1.
+- Step 1, the questions (`src/draft_questions.py`, `prompts/`). Three sources, and `questions.csv` gets a `kind` column:
+  - Kept: the second-round questions Ezra marked keep or fix, except q59. Their text does not change.
+  - Reference questions: one for each distinct link of `data/gold_references.csv` that is checked, explicit or implicit, with a section as target. The model gets the two sections and the quote, with the whole handbook as background, and writes one question a student would ask whose answer takes both sections. A round 1 question for that link that Ezra kept (`data/round1_check.csv`) and that asks one thing is used as it is; say in STATUS.md which were reused. The model may say that no natural question fits a link.
+  - Everyday questions: one for each section of Academic Information and Support Services (41 sections) as the student's situation, whole handbook as background. The model writes a question this student would ask where the answer also depends on another rule of the handbook, the way a leave of absence touches graduating with honors. It is not given the other section. It may say none fits.
+  - Rules for every new question: not the same as any question already in the list; no section number and no document name. There is no one-ask rule (decision 53).
+  - The prompts are rewritten to the wording below (decision 53). Nothing about the study goes into any of them. Add only the answer form at the end of each.
+    - `prompts/question_instructions.md`, followed by every section of the handbook:
+      "Below is the student handbook of the University of the Philippines Visayas, section by section. Write one question that a student would ask and that the handbook answers. The answer may be in one section or in several. The message says what to write about, and lists the questions that are already written. Do not write one of those again. How students type: in the first person, about their own case. Everyday words, not the words of the handbook. Short and loose: lowercase, "im", "whats", "sem" are fine. No section numbers and no names of documents. In English. Examples of the style, from real students, about other things: "how do i run main.py", "whats in part g?", "Session end date?". If no student would ask about this, say so."
+    - The message for a reference question: "Write a question that needs both of these sections to answer." and the two sections. The quote of the reference is not given.
+    - The message for an everyday question: "Write a question a student in this situation would ask that needs this section and at least one other section to answer." and the section.
+    - `prompts/section_pass_instructions.md`, followed by the one section:
+      "Below is one section of the student handbook of the University of the Philippines Visayas. The message is a question a student typed. Does this section help answer the question? Yes if it states something the answer would use. Copy those words exactly. No if it is only about the same topic. If unsure, yes."
+    - `prompts/answer_instructions.md`:
+      "The message has a question a student typed and some sections of the handbook that may help answer it. 1. Answer the question in one to three sentences, using only these sections. Answer what was asked and leave out anything the student did not ask. 2. Split the answer into parts. A part is one thing the answer says. 3. For each part, list every section that says it. If two sections say the same thing, list both. If the sections do not answer the question, say so."
+  - The section pass prompt changed, so the saved section answers of round 2 are not reused: every question, kept or new, goes through the pass again. Move the old folder to `section_answers_round2/` first.
+- Step 2, the needed sections (`src/find_needed_sections.py`): as in T5b, with the new prompts. Every question gets a new pass and a new answer. For the kept single-hop questions, say in STATUS.md which ones come out with different needed sections than the ones Ezra checked.
+- Stop once, after a trial of 6 new questions (3 reference, 3 everyday): show Ezra the questions, their answer parts and needed sections, the cost so far and the estimate. Wait for his OK. Budget for the round: 20 dollars; say so first if the estimate is higher.
+- Output: `candidates.csv` (id, kind, origin, question, answer, needed, group, problem), `answer_parts.csv`, `section_pass.csv`.
+- The check page: the same "Question Check" artifact, new store collection `answers3`, with the new candidates, and the kept ones whose needed sections came out different from what Ezra checked. One list with filters for kind and group. Each card as in the simpler layout of T5b.
+- The session does not write `data/questions.csv`.
+- Done when:
+  - Every reference question's two sections are a checked link of the answer key. Say for how many links the pass found both ends needed, and for how many it did not.
+  - The section pass made one call for every new question and section.
+  - No new question names a section number or a document.
+  - STATUS.md gives the counts by kind and group, the largest number of needed sections, the tokens and the cost.
+  - The check page shows every new candidate, and `answers` and `answers2` are unchanged.
+  - Black passes and there are no comments.
+- Prompt: `Do task T5c only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
 
 ### T6. Evaluation script (about 3 h; can be built while Ezra checks the questions of T5b)
 - Why: decisions 46, 47, 48 and 50. Read them first.
