@@ -1,13 +1,26 @@
-flowchart LR
-    subgraph C ["Rules on Student Conduct and Discipline"]
-        direction TB
-        C25["Section 25<br/>“... the misconduct defined in Section 2 (a) ...”"]
-        C2["Section 2"]
+block-beta
+    columns 9
+
+    block:conduct:4
+        columns 1
+        ct["Rules on Student Conduct and Discipline"]
+        c2["Section 2"]
+        space
+        c25["Section 25: “... defined in Section 2 (a)”"]
     end
 
-    subgraph A ["Anti-Sexual Harassment Code"]
-        A2["Section 2"]
+    space
+
+    block:ash:4
+        columns 1
+        at["Anti-Sexual Harassment Code"]
+        a2["Section 2"]
+        space
+        a25["Section 25"]
     end
 
-    C25 -- "linked" --> C2
-    C25 -. "not linked" .-> A2
+    c25 -- "linked" --> c2
+    c25 -. "not linked" .-> a2
+
+    classDef title fill:#ffffff,stroke:#ffffff,font-weight:bold
+    class ct,at title
