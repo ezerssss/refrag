@@ -104,14 +104,14 @@ def section_block(chunk):
     return "\n".join(lines)
 
 
-def ask(client, model, system, message, schema, usage):
+def ask(client, model, system, message, schema, usage, effort=EFFORT):
     response = client.messages.create(
         model=model,
         max_tokens=MAX_TOKENS,
         system=system,
         messages=[{"role": "user", "content": message}],
         output_config={
-            "effort": EFFORT,
+            "effort": effort,
             "format": {"type": "json_schema", "schema": schema},
         },
     )

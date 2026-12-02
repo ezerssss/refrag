@@ -613,6 +613,95 @@
   4. Decide the needed sections by going over every section one at a time instead of giving the model the whole handbook in one call. I agree, and it is also the only clean way to apply "stated in that section and in no other". Proposed steps: (a) draft the question from one seed section; (b) for every section of the handbook, in small calls, ask what that section says that answers the question; (c) write the answer from what was found, split into parts, each part with the sections that state it; (d) a section is needed when it is the only one that states some part; a part stated in two or more sections goes to Ezra to fix or drop. Single-hop or multi-hop is then a result, not a target. Cost not measured yet: about 80 questions times 165 sections, so roughly $15 to $40 depending on the model and how many questions go in one call. A trial would measure it.
 - These change the plan (the groups, how questions are drafted, possibly two more search runs) and the proposal (Sections 1.1 and 2.6). The main session plans them with Ezra before any rerun.
 
+## T5b. Test questions, second round (2026-11-29, Ezra's check of the candidates still to come)
+- Done: the round 1 files are renamed, Ezra's round 1 answers are copied out of the store, the two scripts and three prompt files, a run with a fake API client, the trial on 5 questions, Ezra's OK on all three points of the stop (the full run, the added sentence in the answer prompt, low effort for the section pass), the full run, and the round 2 check page. The full run and the page are at the end of this entry.
+- What this session saw of the graph: I read this file first, as the prompt says, so I know the links the program found. That played no part here. The seed sections come from the answer key only, and no search was run. I did not open `outputs/references/`, `outputs/retrieval.csv` or `outputs/baseline.csv`.
+
+### What was built
+- Round 1 kept: `outputs/questions/candidates.csv` and `dropped.csv` are now `round1_candidates.csv` and `round1_dropped.csv`. The store collection `answers` is not changed. Its 74 documents are copied into `data/round1_check.csv` (id, verdict, note, question, answer, needed, updated), so the drafting script can read Ezra's edits. 28 single-hop questions are kept: 26 keep and 2 fix (single-05 and single-20, with Ezra's wording).
+- `prompts/question_instructions.md`: the rules of decision 26 and the style rules Ezra OK'd in round 1 stay word for word. The part on needed sections and the three tasks are replaced by one task: one section as the topic, one ask (no "X and Y"), not the same as any question in the list, and "no natural question fits" is allowed. The model is told nothing about links, other sections, or how many sections an answer needs.
+- `src/draft_questions.py`, rewritten. Seeds: every section that is the source or target of a checked explicit link, or of a checked implicit link to one section: 39 sections. One call each to `claude-opus-5-5` at high effort, in handbook order, with the whole handbook as background (cached, as in round 1). Each call is given every question written so far: the 28 from round 1 and the new ones before it. The script drops a question if the model says none fits, if it names a section number or a document, or if it has the same words as one already written. It writes `outputs/questions/questions.csv` (id, origin, question) and `dropped.csv` (seed, problem), and prints every new question that has "and", "or", "also", "plus", ";" or two question marks, to be read for two asks.
+- `src/find_needed_sections.py`, new. Two steps.
+  1. Section pass: for every question and every one of the 165 sections, one call to `claude-sonnet-5-5`. The system prompt is `prompts/section_pass_instructions.md` and then that one section, with a cache mark after the section. The user message is the question and nothing else. It answers `states` (yes or no) and `quotes`. The script checks that each quote is in the section, after squashing spaces. A call with no answer counts as yes. The script goes section by section, so each section is written to the cache once and read for every other question. It runs 8 sections at a time. Each section's answers are saved in `outputs/questions/section_answers/<id>.json` as they come, so a stopped run goes on where it stopped, and a question already asked is not asked again.
+  2. Answer: one call per question to `claude-opus-5-5` at high effort, with `prompts/answer_instructions.md`, the question, and only the sections that said yes, each with its quotes. It writes the answer in one to three sentences, splits it into parts, and lists for each part every section that states it. The script then applies decision 49: a section is needed when it is the only one listed for some part. A part with two or more sections is marked. One needed section is single-hop, two or more is multi-hop, none is `none`.
+  - Outputs: `candidates.csv` (id, origin, question, answer, needed, group, problem), `answer_parts.csv` (question, part, text, sections, shared) and `section_pass.csv` (one row per question and section that said yes: question, section, quotes, quotes_found, answered).
+- `src/gold_sweep.py`: `ask` takes an optional `effort`, default high as before, so the section pass can run at low. No other caller changed.
+
+### Checked before any paid call
+- A fake API client on a scratch copy: the drafting run made 39 calls, kept the 28 round 1 questions with Ezra's two edits, dropped a "no natural question" answer and a question with "section 4", and listed every new question with "and". The section pass on 3 questions made 495 calls (3 x 165), caught made-up quotes, and marked a part with two sections. A second run with one more question made only 165 new pass calls and 4 answer calls, so saved answers are reused. The pass call has the instructions and one section as its system prompt and only the question as its message.
+- Black passes on the three files, and there are no comments.
+
+### The trial (5 questions)
+- New questions, from the seeds conduct-25, ash-7 and academic-27 (one call each):
+  - q29, seed academic-27: "im on my 6th year in a 4 year course, can i still enroll next sem"
+  - q30, seed conduct-25: "i got caught cheating on an exam, can i still graduate with latin honors"
+  - q31, seed ash-7: "a classmate keeps asking about my sex life, does that count as harassment"
+- From round 1: q05 (single-05, Ezra's wording) "im on probation this sem, what do i need to do to fix it" and q27 (single-35) "can other people look at the records of my disciplinary case".
+- Section pass: 825 of 825 calls answered, no quote missing from its section. Sections that said yes: q05 5, q27 10, q29 4, q30 3, q31 7. To see whether low effort misses sections, I searched every section for a keyword of each question (probation, confidential or records, residence, honors, sex life or verbal) and read the ones that said no. None of them states a part of the answer. Example: academic-30 (Graduation with Honors) said no for the cheating question, and it has nothing on discipline.
+- First answer run: q05 multi-hop (academic-23, academic-24), q27 multi-hop (conduct-24, ash-27), q29 single-hop (academic-27), q30 single-hop (conduct-25), q31 multi-hop (ash-5, ash-7, one part shared with ash-2). Two answers said more than was asked. q05 added what happens if the student fails again, which made academic-24 needed. q27 added the rule for harassment cases only, which made ash-27 needed.
+- So I added one sentence to `answer_instructions.md`, step 1: "Answer the student's own case: leave out what happens in other cases, and what comes next if the student did not ask about it." Rerun of the 5 answers only: q05 single-hop (academic-23), q27 single-hop (conduct-24), q29 and q30 the same, q31 still multi-hop (ash-7, ash-5, with "the Code covers students" stated in ash-2 and ash-5, marked). Ezra decides whether the sentence stays.
+- Tokens and cost (Opus 5.5 $4 in, $5 cache write, $0.20 cache read, $20 out; Sonnet 5.5 $2, $2.50, $0.10, $10, per million):
+  - Drafting, 3 calls: 5,331 input, 94,350 cache write, 188,700 cache read, 754 output. About $0.55, nearly all the one cache write of the handbook.
+  - Section pass, 825 calls: 21,780 input, 195,350 cache write, 781,400 cache read, 15,670 output (about 19 per call). About $0.77.
+  - Answers, 5 calls, twice: 42,001 input and 2,799 output, then 42,176 and 2,408. About $0.22 each time.
+  - Trial total about $1.75. It took about 3 minutes for the section pass.
+- Estimate for the full run, from the trial's rates: up to 67 questions (28 plus 39, fewer if some seeds give none). Drafting about $1.80. Section pass about 10,700 new calls, about $4.10. Answers about $3 to $4. In all about $9 to $10, with the trial about $11 to $12, under the 40 dollar budget. Time about an hour: about 15 minutes of drafting one call after another, about 40 minutes of section pass, and a few minutes of answers.
+
+### Differs from the plan (so far)
+- `data/round1_check.csv` is a new file: a copy of the store collection `answers`, so a script can read Ezra's round 1 edits. The store itself is not changed.
+- `outputs/questions/questions.csv` (the questions of step 1) and `outputs/questions/section_answers/` (the saved section answers) are files the plan does not name.
+- `candidates.csv` has one more column, `problem`: no section said yes, not answerable, or how many parts are stated in more than one section.
+- The section pass runs at low effort. The plan does not say. The answer step and the drafting run at high, as in round 1.
+- The sentence added to the answer prompt after the trial (above). Ezra OK'd it.
+
+### The full run (Nov 29, after Ezra's OK)
+- Drafting: 39 calls, one per seed. 36 new questions, 3 seeds gave none: ash-1 (only a statement of policy), ash-6 (who else can be liable, already asked by a round 1 question about helping cover up harassment) and ash-7 (the classes of offenses, already asked by a round 1 question about a forced kiss). So 64 questions: q01 to q28 from round 1, q29 to q64 new.
+- Two asks: the script listed 6 new questions with "and" or "or" (q30, q38, q45, q57, q63, q64). I read them and all 36 new questions. In each listed one the "and" sets up the student's case ("i reported a guy for harassment and now his friends keep threatening me, can they be punished"), and the question asks one thing. No new question joins two asks. q38 ("can i just explain my side in person or do i have to write it") asks one thing, which form the answer takes.
+- Section pass: 10,560 calls, which is 64 questions times 165 sections. Every call got an answer. 501 rows said yes, a median of 6 sections per question. The fewest is 1 (11 questions), the most 37 (q43, a commotion at a university event). The broad discipline questions draw many yeses from the conduct and fraternity rules. Two quotes are not word for word in their section (q36 in conduct-25, q62 in hazing-nota-bene). The section still went to the answer step, and the page says so next to the quote.
+- Answers: 64 calls, every question answerable from its yes sections.
+- Groups:
+
+  | | Single-hop | Multi-hop | All |
+  |---|---|---|---|
+  | Kept from round 1 | 24 | 4 | 28 |
+  | New, from a seed section | 23 | 13 | 36 |
+  | All | 47 | 17 | 64 |
+
+  - Needed sections per question: 1 for 47 questions, 2 for 14, 3 for 3. The largest need 3: q32 (academic-24, academic-5, academic-25), q43 (conduct-2, conduct-26, special-power) and q64 (hazing-8, hazing-12, hazing-nota-bene).
+  - Four round 1 questions that were single-hop in round 1 came out multi-hop here: q15 (who is the school's lawyer in a frat case), q16 (days to appeal), q20 (how serious a forced kiss is) and q28 (helping cover up harassment). Round 1 gave each one section because it was drafted from one section. The pass over every section found a second part elsewhere.
+  - No question has `none` as its group.
+- Parts stated in more than one section: 15 of 189 parts, in 8 questions (q30, q38, q47, q48, q51, q54, q58, q59). They are marked yellow on the page, for Ezra to fix or drop (decision 49).
+- Things Ezra may want to look at in his check:
+  - Some new questions are close to the baseline questions, which were searched: q36 (a big knife for a fish lab class) and q42 (cheating and cum laude). Their wording is new and was never searched.
+  - q58 (how far ahead to notify before an initiation) has 3 shared parts: the notice rule is in soa-policies, hazing-3 and hazing-nota-bene. Round 1 dropped hazing-10 to hazing-3 for the same reason.
+  - The multi-hop group is 17 of 64. Most of the seed questions came out single-hop too.
+- Tokens and cost (prices as in the trial):
+  - Drafting: 72,724 input, 94,350 cache write, 3,585,300 cache read, 7,283 output. About $1.63.
+  - Section pass (Sonnet 5.5): 283,140 input, 195,350 cache write, 11,916,350 cache read, 209,331 output. About $4.34. The cache was written once per section, as in the trial.
+  - Answers (Opus 5.5): 503,169 input, 31,650 output. About $2.65.
+  - Full run about $8.62. With the trial, about $10.37 for the task.
+  - Time: about 25 minutes for the section pass and the answers together.
+
+### The check page
+- "Question Check", https://claude.ai/artifact/B2tWA5ABMrmT1MseBPoY4o, the same page as round 1, now with the 64 round 2 candidates. It saves to a new store collection, `answers2`, one document per question id, with `verdict` (keep, fix or drop), `note` and `updated`, and for a fix also `question`, `answer` and `needed` as Ezra edited them, the same fields as round 1.
+- Each candidate shows: the question and the answer, the problem line if it has one, the answer part by part with the sections that state each part (a part stated in more than one section is yellow), each needed section with its quoted words and its full text, and, folded, each section that said yes but is not needed, with its quotes and text. One list, with buttons for all, single-hop, multi-hop and no needed section, each with how many are kept and marked.
+- The page reads its data from a file published next to it, `round2.json`, built by a script in the session's scratch folder from `candidates.csv`, `answer_parts.csv`, `section_pass.csv` and `chunks.json`. The round 1 data file is still published next to it but is no longer shown.
+- Checked: after publishing, the store collection `answers` has the same 74 documents, byte for byte, as before this task, and `answers2` is empty. Every section the page shows has its text in the data file. A headless Firefox at 420 pixels wide showed the header, the filter buttons and the first card with its parts and needed section, from a copy on my machine without the store. After that I moved the quotes so each section's quotes show once, under the section, and not under every part.
+- Not checked: the live page in Claude, all 64 candidates showing there, and an answer surviving a reload. I cannot tap the live page. Please mark one candidate, reload, and see that it stays.
+- The main session writes `data/questions.csv` from `answers2` after Ezra's check, as the plan says. This session does not.
+
+### Done when
+- Every question has a row in `section_pass.csv` for each section that said yes (501 rows), and the section pass made 10,560 calls, 64 times 165: yes, counted from the saved answers by a script.
+- Every needed id is in `chunks.json`, and no question has a section number or a document name: yes, all 64, by a script with the check of `draft_questions.py`.
+- No new question joins two asks: yes, by reading all 36, with the script's list of questions with "and" or "or" read first (above).
+- The counts, the largest number of needed sections, the shared parts, and the tokens and cost: above.
+- The check page shows every candidate, and the old answers are still in `answers`: what was and was not checked is above.
+- Black passes on `draft_questions.py`, `find_needed_sections.py` and `gold_sweep.py`, and there are no comments. (Black also flags `src/evaluate.py`, which is not from this task.)
+
+### Differs from the proposal
+- Section 2.6 says a language model drafts the questions and the researcher checks them. Here the needed sections are also found by models: one model reads every section for every question, and a second writes the answer part by part. The rule that turns the parts into needed sections is in the script. This is decision 50, so it is likely already in `docs/PROPOSAL-CHANGES.md`. If not, suggested: change the paper, two or three sentences in 2.6.
+- The proposal plans groups by kind of reference. Here the groups are single-hop and multi-hop, set by the needed sections (decision 50). Same row as above.
+
 ## T6. Evaluation script (2026-11-29)
 - The rule of the task held: no test question was searched. I did not open `outputs/questions/` or the "Question Check" page, and `data/questions.csv` does not exist. Everything below ran on the 12 trial questions of `src/baseline.py` and on two made-up questions in a scratch file outside the repo. I did not touch the files of the T5b session.
 - Built, all in `rag/`:
@@ -658,3 +747,20 @@
   1. Section 2.7 says the conditions are compared with the Wilcoxon signed-rank test, but not what is done with ties. Questions where both ways get the same Recall are left out of the test (SciPy's default), and a group where all are tied is reported as "no difference". Many questions will be tied, so the number left is reported too. Suggested: change the paper, one sentence.
   2. Section 3 lists precision of the reference extraction, but not how many links of the answer key the graph has (18 of 18 explicit, 4 of 12 implicit). I did not find a row for it in `docs/PROPOSAL-CHANGES.md`. Suggested: change the paper, it is a number the error analysis needs.
   3. The rest is already logged: no fill and the token count (rows 43 and 45), the groups and the count per missed section (row 48), the side table (decision 47).
+
+### More multi-hop questions, and 20 in each group (Ezra, Nov 29, after the full run)
+- Ezra's decision: 17 multi-hop questions are too few, and 47 single-hop are too many, since the reference search cannot help a question that needs one section. The groups are made equal at 20 each, as in Laksono and Rijati. Both points were OK'd by Ezra:
+  1. More questions are made with the same method until there are about 6 more multi-hop questions than the 17, so that some can be dropped in the check. The new topics are the sections that take part in a checked term reference of the answer key and were not a topic yet: 43 sections, in a fixed random order (seed 197). The model is still told nothing about links or how many sections an answer needs.
+  2. After Ezra's check, a random draw with a fixed seed picks 20 of the kept single-hop questions, and 20 of the kept multi-hop ones if more than 20 are kept. Nothing is picked by hand.
+- This changes decision 50 (topics only from explicit and implicit links, no target per group). The main session writes it into the plan.
+- Code changes, so the extra rounds do not touch the 64 questions Ezra was already checking:
+  - `draft_questions.py` goes on from `outputs/questions/questions.csv` and `dropped.csv` when they exist: it skips every topic already tried, takes the link sections first and then the term sections in the fixed order, and adds the new questions after the old ones. A number after the script name drafts only that many topics. The round 1 questions are read only when `questions.csv` does not exist yet.
+  - `find_needed_sections.py` keeps the answer step's answers in `outputs/questions/answers.json`, keyed by the question, and asks only for questions with no saved answer. For the 64, the file was built once from `candidates.csv` and `answer_parts.csv`. Checked with a fake client on a copy: a rerun made no call and wrote `candidates.csv`, `answer_parts.csv` and `section_pass.csv` byte for byte the same.
+- Two batches: 10 topics, then 5. All 15 gave a question, q65 to q79. The script listed q69 and q74 for "and" or "or". I read them and all 15: none joins two asks. 8 of the 15 came out multi-hop: q65, q68, q69, q70, q73, q76, q77, q78. After each batch, the rows of the earlier questions in `candidates.csv`, `answer_parts.csv` and `section_pass.csv` were checked to be the same as before.
+- Now 79 questions: 54 single-hop and 25 multi-hop. Needed sections per question: 1 for 54, 2 for 19, 3 for 5, 4 for 1 (q77, a canteen worker who catcalls, with ash-5, ash-7, ash-16 and ash-29). 21 of 238 parts are stated in more than one section, in 13 questions. 7 of them are multi-hop: q38, q47, q54, q59, q69, q77, q78. The section pass made 13,035 calls, 79 times 165. 644 rows said yes.
+- Tokens and cost of the two batches:
+  - Drafting: 22,214 and 12,443 input, 94,350 cache write each time, 849,150 and 377,400 cache read, 2,376 and 1,465 output. About $0.78 and $0.63.
+  - Section pass: 47,355 and 25,080 input, 195,350 and 57,696 cache write, 1,758,150 and 919,054 cache read, 32,259 and 19,181 output. About $1.08 and $0.48.
+  - Answers: 85,375 and 45,630 input, 5,686 and 3,489 output. About $0.46 and $0.25.
+  - The two batches about $3.68. The task in all about $14.05.
+- The check page: the 79 questions are on it. The cards were made simpler at Ezra's request (Nov 29): a card shows the question, the answer, a yellow box only for parts stated in more than one section, the needed sections folded with their quotes and text, and the buttons. The list of all parts and the other sections the reader flagged is in one fold at the bottom. The page opens on the multi-hop questions. `answers2` was still empty after the last publish, so no answer was lost.

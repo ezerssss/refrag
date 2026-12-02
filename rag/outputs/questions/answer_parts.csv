@@ -1,0 +1,239 @@
+question,part,text,sections,shared
+q01,1,Undergraduate courses follow Model 2 or Model 3,academic-1,no
+q01,2,Model 1 is the fully online mode,academic-1,no
+q01,3,Exemptions to the delivery mode may be pursued with the Chancellor based on need and circumstances,academic-1,no
+q02,1,Shifting allowed after earning 15 units,academic-5,no
+q02,2,Subject to admission requirements of the new program,academic-5,no
+q03,1,Validate all advanced-credit courses within three semesters from admission,academic-6,no
+q03,2,At a rate of at least 18 units a semester,academic-6,no
+q03,3,Failure means cancellation of registration privileges,academic-6,no
+q04,1,Teachers expect capacity for independent work,academic-32,no
+q04,2,"Teachers expect liberal, speculative thinking, which students sometimes find hard",academic-32,no
+q04,3,First-year students should develop an open mind and flexible personality to perform better,academic-32,no
+q05,1,"Probation is removed by passing with grades of ""3"" or better in more than 50% of the units with final grades in the following semester",academic-23,no
+q06,1,A student applying for readmission from AWOL must pay a readmission fee,academic-7,no
+q07,1,A course with an INC may not be re-enrolled within the prescription period,academic-19,no
+q07,2,The prescription period is one academic year from the date the grade was received,academic-19,no
+q07,3,Complete the INC by passing an examination or meeting all course requirements,academic-19,no
+q08,1,English is generally the medium of instruction,academic-4,no
+q08,2,Filipino to become undergraduate medium within a transition period,academic-4,no
+q08,3,"Graduate courses in English, some possibly in Filipino",academic-4,no
+q09,1,Midyear term is 5 weeks long,academic-2,no
+q09,2,Midyear begins in June and ends in July,academic-2,no
+q10,1,Thesis students get 45 hours of free computer use per semester at TLRC,support-8,no
+q11,1,There is a Lactation Station,support-9,no
+q11,2,It is on the ground floor of the GDP Building,support-9,no
+q11,3,The GDP Building is on the UPV Iloilo City Campus,support-9,no
+q12,1,Dean may act summarily on misconduct done in a faculty member's presence in the classroom,conduct-26,no
+q12,2,"Student is summoned, informed of the charge, and allowed to present their side",conduct-26,no
+q12,3,Maximum penalty is suspension for 15 class days,conduct-26,no
+q12,4,"Decision is in writing, states the grounds, and is final and executory upon issuance of the order",conduct-26,no
+q13,1,Signed by the head and other concerned officers of the organization,hazing-4,no
+q13,2,Noted by the faculty adviser,hazing-4,no
+q13,3,Also noted by the dean or college secretary if the organization is college-based,hazing-4,no
+q14,1,Suspension of one semester or less may be converted to community service,ash-22,no
+q14,2,Community service is served for a like period as the suspension,ash-22,no
+q14,3,Community service includes clinical counseling and rehabilitative measures,ash-22,no
+q15,1,Legal Office lawyers represent the University before the SDT,fraternity-IV-1,no
+q15,2,"If none is available, the Vice-Chancellor for Academic Affairs deputizes a university lawyer as counsel",fraternity-IV-2,no
+q16,1,Appeal may be filed within ten (10) days after receipt,conduct-19,no
+q16,2,Sundays and official holidays are not counted,conduct-19,no
+q16,3,Appeal is filed with the President or the Chancellor,conduct-19,no
+q16,4,Applies where final decision is not conferred on a Dean or the Tribunal,conduct-19,no
+q16,5,"For lighter penalties decided by a Dean or Tribunal, a motion for reconsideration may be filed within five (5) days from receipt",conduct-18,no
+q17,1,Must be shown by clear and convincing evidence,fraternity-V-5,no
+q17,2,A previous and immediate unlawful attack or aggressive act against you,fraternity-V-5,no
+q17,3,The attack put you in danger and forced you to commit the acts charged,fraternity-V-5,no
+q17,4,You used reasonable means to resist the unprovoked attack,fraternity-V-5,no
+q17,5,No sufficient provocation on your part,fraternity-V-5,no
+q18,1,The preliminary meeting is mandatory,ash-21,no
+q18,2,Complainant's failure to appear is a ground to dismiss the complaint,ash-21,no
+q18,3,Postponement or cancellation of hearings is prohibited,ash-21,no
+q19,1,A neophyte who allows himself/herself to be subjected to hazing causing physical injury shall be expelled,fraternity-I-1,no
+q19,2,Exception: not expelled if the student agrees to become a witness for the University,fraternity-I-1,no
+q20,1,"Forced kissing is a grave offense, the most serious of the three classes",ash-7,no
+q20,2,"For a student, a first grave offense means suspension for one academic year up to expulsion",ash-22,no
+q21,1,Formal charge before the SDT only after a preliminary inquiry by an SDT member,fraternity-III-1,no
+q21,2,Preliminary inquiry finished within 5 working days of the complaint's filing,fraternity-III-1,no
+q22,1,"Orientation required once every three years, not yearly",ash-30,no
+q23,1,The answer to the charges must be in writing,conduct-9,no
+q23,2,Due within three (3) days from receipt of the charges,conduct-9,no
+q24,1,No clearance is issued to a student with a pending disciplinary case,pending-cases,no
+q24,2,Exception: the Unit Dean/Director or SDT Chairman certifies the case is dismissed or the student has been appropriately penalized if found guilty,pending-cases,no
+q25,1,UP lawyer-employees may not defend cases before the SDT,fraternity-IV-3,no
+q25,2,Exception: respondent is within the third degree of consanguinity or affinity,fraternity-IV-3,no
+q26,1,Complainant may be assisted by counsel of choice,ash-14,no
+q26,2,"Counsel must not be connected with the University, which rules out a UP law professor",ash-14,no
+q27,1,Student disciplinary records are confidential,conduct-24,no
+q27,2,No one may inspect or copy them unless they have a legal right that cannot be protected without access,conduct-24,no
+q27,3,Officials or employees who violate the confidentiality face disciplinary action,conduct-24,no
+q28,1,The Anti-Sexual Harassment Code applies to students,ash-2,no
+q28,2,Anyone who conceals or hides an act of sexual harassment is liable for sexual harassment,ash-6,no
+q29,1,Normal midyear load is six units,academic-3,no
+q29,2,Dean may allow 9 units in justifiable cases,academic-3,no
+q30,1,Registering at another school requires your Dean's permission,academic-5 academic-12,yes
+q30,2,No credit unless the University Registrar expressly authorizes the course on the Dean's recommendation,academic-12,no
+q30,3,The authorization must be in writing and specifically describe the subjects,academic-12,no
+q30,4,Courses taken outside UP are subject to validation,academic-12,no
+q31,1,Grades below 3 in 50% to 75% of units means probation,academic-23,no
+q31,2,Probation applies for the succeeding semester,academic-23,no
+q31,3,Load limited to the extent determined by the Dean,academic-23,no
+q32,1,Dropped students not ordinarily admitted to another UP unit,academic-24,no
+q32,2,Exception if OSA Director finds aptitude and interest qualify you for another field,academic-24,no
+q32,3,Dismissed students become non-majors under the OUR for up to one year while seeking admission to another college,academic-5,no
+q32,4,Readmission requires favorable recommendation of University Guidance Counselor,academic-25,no
+q32,5,Readmission action no lighter than probation,academic-25,no
+q33,1,Grades below 3 in 100% of units means permanent bar from readmission to any college of UP,academic-25,no
+q33,2,"Exception when the faculty certifies the 5s were due to unauthorized dropping, not poor scholarship",academic-25,no
+q33,3,Readmission of permanently disqualified students is handled by the VCAA,academic-7,no
+q34,1,Must finish within 1 1/2 times the normal program length or you cannot register further in that college,academic-27,no
+q34,2,"For a 4-year Bachelor's program, the maximum is 6 years",academic-27,no
+q34,3,Counting starts from first enrollment in the University,academic-27,no
+q34,4,LOA is not counted toward the limit,academic-27,no
+q35,1,SHARE Loan open to all bonafide students,support-4,no
+q35,2,"Loan amount P1,500 to P5,000",support-4,no
+q35,3,Approval based on needs assessed by SFAU,support-4,no
+q35,4,Need a co-debtor who is regular permanent University personnel,support-4,no
+q35,5,"One semester to repay with 1% service fee per semester, partial or full payment",support-4,no
+q36,1,Knives with blades longer than 2½ inches are prohibited on University premises,conduct-2,no
+q36,2,Exception applies when the knife is possessed in connection with studies,conduct-2,no
+q36,3,A permit from the dean or director of the college or school is required,conduct-2,no
+q37,1,Deans or Directors may promulgate conduct and discipline rules specific to their unit,conduct-3,no
+q37,2,Only after consultation with the Faculty Student Relations Committee,conduct-3,no
+q37,3,Subject to written approval of the President or Chancellor,conduct-3,no
+q37,4,Subject to rules on circularization and date of effectivity,conduct-3,no
+q38,1,Must answer the charges in writing,conduct-9,no
+q38,2,Answer due within three days of receiving the charges,conduct-9,no
+q38,3,A formal hearing is then held,conduct-9 conduct-10,yes
+q38,4,At the hearing you may defend yourself personally,conduct-22,no
+q38,5,You may also defend through counsel or a representative,conduct-22 rights,yes
+q39,1,Notice of hearing date at least two days before the hearing,conduct-12,no
+q40,1,Final and executory 15 days after receipt of the Dean's decision,conduct-18,no
+q40,2,"If a motion for reconsideration is filed within 5 days, final 15 days after receipt of action on the motion",conduct-18,no
+q40,3,"If final within 30 days before a final exam, takes effect the next semester",conduct-23,no
+q40,4,Exception: takes effect immediately if the student is graduating,conduct-23,no
+q41,1,Suspension of one year or more is automatically reviewed and decided by the Executive Committee,conduct-20,no
+q41,2,"The Executive Committee may affirm, reverse, decrease or increase the penalty under review",conduct-20,no
+q42,1,Students found guilty of cheating are barred from graduating with honors,conduct-25,no
+q42,2,This applies even if their weighted average meets the honors requirement,conduct-25,no
+q43,1,"Creating disorder, tumult or serious disturbance is misconduct",conduct-2,no
+q43,2,Vice Chancellor for Student Affairs may proceed summarily for disturbance or misconduct at a University-sponsored function,conduct-26,no
+q43,3,"Student is summoned, informed of the charge, and allowed to present their side",conduct-26,no
+q43,4,Written summary decision is final and executory upon issuance,conduct-26,no
+q43,5,Summary penalty is at most 15 class days' suspension,conduct-26,no
+q43,6,"For a tumultuous affray, the UPV student affairs official may suspend for up to 30 days, effective immediately",special-power,no
+q44,1,Amendments circularized within 10 days after approval,conduct-28,no
+q44,2,Amendments take effect 15 days after circularization,conduct-28,no
+q44,3,"Unless a specific date is set, which cannot be within 5 days after approval",conduct-28,no
+q45,1,Retaliation in any form against persons involved in a sexual harassment report is a ground for disciplinary action,ash-2,no
+q45,2,The complainant can apply to the Chancellor for a Protection Order to prevent retaliatory acts,ash-19,no
+q46,1,"Sexual harassment is unwanted, unwelcome behavior of a sexual nature",ash-5,no
+q46,2,"It can be committed verbally or visually, with or without information and communication technology",ash-5,no
+q46,3,It covers student-student relations,ash-5,no
+q46,4,Communicating smutty remarks that cause discomfort or offense is a light offense,ash-7,no
+q46,5,Persistent unwanted attention with sexual overtones is a light offense,ash-7,no
+q47,1,University provides both informal and formal procedures,ash-11,no
+q47,2,Informal procedure may include ADR and corrective measures,ash-11,no
+q47,3,Support services such as counseling and temporary shelter are available in the informal procedure,ash-11 ash-13,yes
+q47,4,Informal procedure may include an administrative protection order and providing information,ash-11,no
+q47,5,ADR means mediation or conciliation,ash-4 ash-12,yes
+q47,6,"ADR only if first complaint, light offense, and peer-to-peer",ash-12,no
+q47,7,ADR always done with OASH assistance,ash-12,no
+q48,1,Any person may report on behalf of the aggrieved party,ash-16 ash-4,yes
+q48,2,The report goes to the OASH,ash-16 ash-15 ash-25,yes
+q48,3,Can be reported orally or in writing; a written report must be signed and notarized,ash-16,no
+q48,4,Oral reports are put in writing by OASH on an intake form and signed by the person reporting,ash-16,no
+q49,1,A student may be President (or equivalent) of only one organization per semester,org-guidelines,no
+q50,1,Off-campus activities and the request letter to the Chancellor must be filed at least 10 working days before,soa-policies,no
+q50,2,Off-campus activities require submission of complete requirements,soa-policies,no
+q51,1,Request letter,soa-requirements,no
+q51,2,Signed Conforme of the Faculty Adviser,soa-requirements soa-policies,yes
+q51,3,Details of the activity such as flow and speakers,soa-requirements,no
+q51,4,Zoom/social media page links,soa-requirements soa-policies,yes
+q51,5,"Publicity materials, if any",soa-requirements soa-policies,yes
+q51,6,"Letter of Partnership, if applicable",soa-requirements,no
+q52,1,A student with no more than 30 units earned counts as a college freshman.,fraternity-I-1,no
+q52,2,Freshmen are absolutely banned from joining any fraternity or sorority.,org-guidelines,no
+q53,1,The prohibited act is physically attacking any person in connection with a fraternity-related matter.,fraternity-I-1,no
+q53,2,"If a member who is not a student commits a prohibited act, all fraternity officers are suspended.",fraternity-I-2,no
+q53,3,The suspension is for at least one (1) year.,fraternity-I-2,no
+q54,1,Student Disciplinary Tribunal has jurisdiction over fraternity cases,fraternity-II-3,no
+q54,2,Tribunal includes a student juror and a parent juror,fraternity-IV-4 fraternity-II-1,yes
+q54,3,Jurors drawn by Dean of Students or VCSA from a list,fraternity-IV-4,no
+q54,4,"Student juror cannot be a relative, recent classmate, or co-member of your organization",fraternity-IV-4,no
+q55,1,A classmate of the respondent in the current or immediately preceding semester may not serve as a Student Disciplinary Tribunal member in a fraternity case,fraternity-IV-4,no
+q56,1,Submit within 15 days from the start of every academic year,fraternity-VI-5,no
+q56,2,Submit to the Office of the Vice-Chancellor for Student Affairs or its equivalent,fraternity-VI-5,no
+q56,3,Report any change within one week,fraternity-VI-5,no
+q57,1,Dean may preventively suspend a student caught in the act of frat misconduct in the Dean's presence,fraternity-VII-3,no
+q57,2,Suspension cannot exceed 30 calendar days,fraternity-VII-3,no
+q57,3,Dean exercises this power when the act happens in the premises of the student's own college,fraternity-VII-3,no
+q58,1,Notice is due at least seven days before the initiation,soa-policies hazing-3 hazing-nota-bene,yes
+q58,2,The seven days are counted as working days under current SOA policy,soa-policies,no
+q58,3,The notice must be in writing,hazing-3 hazing-nota-bene,yes
+q58,4,Submit it to the Office of Student Activities (OSA),soa-policies hazing-3,yes
+q59,1,Initiation must be held in a designated area within the UP Visayas campus,hazing-4 hazing-7,yes
+q59,2,The Vice Chancellor for Student Affairs designates the place,hazing-7,no
+q59,3,"Initiation in a place other than the designated one: suspension of 6 months for a first offense, 1 year for later offenses",hazing-10,no
+q60,1,OSA Coordinator and VCSA act within 3 working days after receipt,hazing-5,no
+q60,2,"If sufficient, the organization is informed",hazing-5,no
+q60,3,"If defective, the organization is told the defects to correct",hazing-5,no
+q61,1,Adviser and co-adviser must be present during initiation,hazing-8,no
+q61,2,Vice Chancellor for Student Affairs assigns them as school representatives,hazing-8,no
+q61,3,Their duty is to prevent physical harm to recruits,hazing-8,no
+q62,1,Students present who did nothing to prevent the hazing are liable as principals,hazing-9,no
+q62,2,Presence during hazing is prima facie evidence of participation unless you acted to prevent it,hazing-9,no
+q63,1,Officers who conduct initiation without the required notice: six-month suspension for a first offense,hazing-10,no
+q63,2,One-year suspension for a second or later offense,hazing-10,no
+q64,1,Adviser as school representative has duty to prevent physical harm during initiation,hazing-8,no
+q64,2,Adviser who fails to prevent hazing is liable for gross neglect of duty,hazing-12,no
+q64,3,Under RA 11053 adviser is presumed to consent when an unlawful act is committed during initiation,hazing-nota-bene,no
+q65,1,SDT suspension of not more than one year is final and executory even pending appeal,fraternity-V-2,no
+q65,2,Suspension takes effect immediately upon finality of the decision,fraternity-I-3,no
+q66,1,Provisional admission lasts up to one year,academic-6,no
+q66,2,"Can be extended beyond one year case-to-case, especially for reasons beyond the student's control",academic-6,no
+q66,3,Must provide proof you are processing credentials from previous school,academic-6,no
+q67,1,Chairman who is a member of the Integrated Bar of the Philippines,conduct-4 fraternity-II-1,yes
+q67,2,Two members appointed for one year from faculty and staff,conduct-4 fraternity-II-1,yes
+q67,3,Respondent may request two students to sit with the tribunal,conduct-4,no
+q67,4,Dean of Students designates the student members when requested,conduct-4,no
+q68,1,The tribunal or Dean first checks whether the complaint is sufficient to warrant formal investigation,conduct-8,no
+q68,2,"If it is sufficient, formal charges are served and your parents or guardians get a copy",conduct-8,no
+q68,3,Any disciplinary action taken against you is reported to your parents or guardians,conduct-25,no
+q69,1,Former students who attended another school must qualify as transfer students (treated as transferees),academic-7 academic-5,yes
+q69,2,"Transferee admission is subject to the rules of the CU, college, and department offering the preferred program",academic-5,no
+q69,3,Rejoining students first request readmission from the Dean of the college where last enrolled,academic-7,no
+q70,1,Tribunal expulsion decision is not final at the Tribunal,conduct-18,no
+q70,2,Appeal to the President or the Chancellor,conduct-19,no
+q70,3,"File within 10 days, excluding Sundays and official holidays",conduct-19,no
+q71,1,Balay-Balay Child Minding Center exists,support-9,no
+q71,2,For children aged 3 to 5,support-9,no
+q71,3,Located at Iloilo City and Miagao campuses,support-9,no
+q71,4,Described as serving working parents,support-9,no
+q71,5,Contact: bbcmc.upvisayas@up.edu.ph,support-9,no
+q72,1,No new subject may be taken after one week of regular class meetings,academic-11 academic-14,yes
+q72,2,Exception: the Dean may permit registration based on the student's scholastic record,academic-11,no
+q73,1,Hearing can proceed if at least a majority of SDT members are present (quorum),fraternity-II-2,no
+q73,2,Appointed student and parent jurors count toward the quorum,fraternity-IV-4,no
+q74,1,"Additional measures may be imposed on top of the corrective measure, regardless of the number of offenses",ash-23,no
+q74,2,Counseling may be required,ash-23,no
+q74,3,"Attendance in trainings, seminars, or lectures (e.g., gender sensitivity training) may be required",ash-23,no
+q74,4,Imposed within the period of service of the corrective measure,ash-23,no
+q75,1,Written petition to leave goes to the University Registrar,academic-28,no
+q75,2,The petition must be signed by the parent or guardian,academic-28,no
+q76,1,Board of Regents may review on appeal Chancellor's decisions imposing suspension of more than one academic year,conduct-21,no
+q76,2,Executive Committee automatically reviews suspensions of one year or more,conduct-20,no
+q76,3,Executive Committee decision is final 15 days after receipt unless appealed to and given due course by the Board of Regents,conduct-20,no
+q76,4,"Right to appeal to higher authorities where allowed, and thereafter to the courts",rights,no
+q77,1,"Unwanted offensive remarks of a sexual nature, made verbally, are sexual harassment",ash-5,no
+q77,2,Sexual harassment covers acts committed inside UP premises,ash-5,no
+q77,3,Sexist remarks and persistent unwanted attention with sexual overtones are listed offenses,ash-7,no
+q77,4,A UP member's report against a non-member is handled by the OASH in the same way,ash-16,no
+q77,5,The case proceeds under the terms of his engagement or contract with the University,ash-16 ash-22,yes
+q77,6,Contracts with concessionaires include an anti-sexual harassment protocol,ash-29,no
+q78,1,The hearing is not a trial-type hearing,ash-4,no
+q78,2,The hearing is summary in nature,ash-21 ash-11,yes
+q78,3,Not bound by technical rules of evidence,ash-21,no
+q78,4,Parties and witnesses submit affidavits subject to clarificatory questions by the committee,ash-21,no
+q78,5,"You may be assisted by a counsel not connected with the University, whose role is limited to advice",ash-14,no
+q79,1,Requests to postpone or cancel hearings before the ASH Hearing Committee are prohibited,ash-21,no

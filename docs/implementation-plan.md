@@ -9,6 +9,7 @@ Scope is fixed by the approved proposal. Do not add anything from the CUT list i
 - Fri Nov 27, 10:00 am: paper presentation (Laksono & Rijati)
 - Tue Dec 1: progress report 2 (informal, same as the first)
 - Fri Dec 4, 10:00 am: final presentation. The write-up is due the same day (confirmed by Ezra on Nov 16).
+- Changed on Dec 2 (Ezra): the deadline moved to Tue Dec 8. Ezra still wants to be done by Dec 4. Nothing is dropped because of the date.
 
 ## What we found on Nov 16 (rough counts from a text search of the handbook)
 - About 50 in-text "Section N" mentions. Almost 20 point to outside laws (RA 8293, RA 9500, RA 11053, the Data Privacy Act). About 13 are the same link: conduct Section 25 -> Section 2.
@@ -267,6 +268,11 @@ Not part of the current plan. No coding session should start this on its own.
     - The needed sections come from a pass over every section of the handbook, one section per call, so no section is skipped and the context stays small (Ezra's idea). Then the answer is written in parts, and decision 49 decides which sections are needed.
     - Confirmed by Ezra on Nov 29, with a budget of 40 dollars for the round: (a) the 28 single-hop questions Ezra kept in the first round stay as questions and go through the same pass, and the 33 multi-hop ones of the first round are not used; (b) the seed sections of the new round are the sections that take part in a reference of the answer key, one question per section, so that questions land where references are; (c) the pass uses `claude-sonnet-5-5` for the section-by-section step and `claude-opus-5-5` for the answer step.
     - The side table of decision 47 also gets two rows: following only outgoing links and only incoming links, as in the ablation of Laksono and Rijati. Depth 2 stays cut.
+51. Twenty and twenty, by a draw (Ezra, Nov 29, in the T5b session; written here by the main session on Dec 2). It adds to decision 50.
+    - The test set is 20 single-hop and 20 multi-hop questions. Single-hop questions cannot show an effect of the reference search, so more of them add nothing.
+    - More questions were made with the same method to get enough multi-hop ones: the topics are sections that take part in a checked term reference of the answer key, in a fixed random order (seed 197). The model is still told nothing about links or how many sections an answer needs.
+    - After Ezra's check, a random draw with a fixed seed picks 20 of the kept single-hop questions, and 20 of the kept multi-hop ones if more than 20 are kept. Nothing is picked by hand. The main session does the draw when it writes `data/questions.csv`.
+    - State on Dec 2: 79 candidates, 54 single-hop and 25 multi-hop. Ezra's check had not started (the store collection `answers2` was empty). 6 of the 25 multi-hop candidates have two needed sections joined by an explicit or implicit link of the answer key. Whether those links are in the graph was not looked at, and is not looked at before the check is done.
 ## Tasks
 
 ### T0. Repo and data (30 min, Nov 16)

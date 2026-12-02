@@ -1,0 +1,80 @@
+id,origin,question
+q01,round 1 single-01,"im an undergrad, can my classes be fully online this sem"
+q02,round 1 single-02,how many units do i need before i can shift to another course
+q03,round 1 single-03,"i transferred from another school, how long do i have to validate my old subjects"
+q04,round 1 single-04,"im a freshie, what do profs here expect from us"
+q05,round 1 single-05,"im on probation this sem, what do i need to do to fix it"
+q06,round 1 single-06,"i didnt enroll last sem and never filed an loa, do i have to pay anything to come back"
+q07,round 1 single-07,can i just re-enroll the subject i got an inc in
+q08,round 1 single-08,are classes here taught in english or filipino
+q09,round 1 single-09,how long is midyear and when does it start
+q10,round 1 single-10,"im working on my thesis, how many free computer hours do i get per sem"
+q11,round 1 single-11,"im breastfeeding, is there a place on campus where i can pump?"
+q12,round 1 single-13,"my prof saw me make a scene in class and now the dean summoned me, whats the worst that can happen"
+q13,round 1 single-15,who needs to sign the letter we send for our org initiation
+q14,round 1 single-16,can i do community service instead of my 1 sem suspension for a harassment case
+q15,round 1 single-18,"im in a frat case, who's the lawyer on the school's side"
+q16,round 1 single-20,how many days do i have to appeal my discipline case
+q17,round 1 single-21,"im charged over a frat fight but they attacked me first, what do i need to show for self defense"
+q18,round 1 single-23,"i filed a sexual harassment complaint, what if i miss the first hearing meeting"
+q19,round 1 single-25,"i got injured during my frat initiation, can i get expelled too?"
+q20,round 1 single-26,"a guy in my org forcibly kissed me, how serious is that offense"
+q21,round 1 single-27,"someone filed a complaint against me over a frat incident, how soon do they decide if im charged"
+q22,round 1 single-28,do i have to redo the sexual harassment orientation every year
+q23,round 1 single-30,"i got served charges for cheating, how many days do i have to respond"
+q24,round 1 single-31,can i get my clearance to transfer out while my discipline case is still pending
+q25,round 1 single-33,can my uncle who works as a lawyer for UP defend me in my frat case
+q26,round 1 single-34,can a up law prof be my lawyer for the harassment complaint i filed
+q27,round 1 single-35,can other people look at the records of my disciplinary case
+q28,round 1 single-36,if i helped cover up my friend harassing someone can i get in trouble too
+q29,seed academic-3,how many units can i take during midyear
+q30,seed academic-12,can i take a subject at another school this summer and have it credited here
+q31,seed academic-23,"i failed 9 of my 18 units this sem, am i on probation now"
+q32,seed academic-24,"i got kicked out of my college for failing grades, can i still transfer to another college in up"
+q33,seed academic-25,"i failed every single subject this sem, does that mean im out of up for good"
+q34,seed academic-27,"im in a 4 year course, how many years max do i have to finish before they stop letting me enroll"
+q35,seed support-4,"i need emergency money for a hospital bill, can i borrow from the school"
+q36,seed conduct-2,"i need a big knife for my fish lab class, am i allowed to bring it on campus"
+q37,seed conduct-3,"my college has its own conduct rules different from up's, are they allowed to do that"
+q38,seed conduct-9,"i got charged with something, can i just explain my side in person or do i have to write it"
+q39,seed conduct-12,how many days before my disciplinary hearing should they tell me the date
+q40,seed conduct-18,"the dean gave me a 2 week suspension, when does it actually kick in"
+q41,seed conduct-20,"i got suspended for a year, can they make my penalty worse when they review it"
+q42,seed conduct-25,if i get caught cheating can i still graduate cum laude
+q43,seed conduct-26,"i caused a commotion at a university-wide event, can student affairs punish me right away"
+q44,seed conduct-28,"they just changed the student discipline rules, when do the new ones start applying"
+q45,seed ash-2,"i reported a guy for harassment and now his friends keep threatening me, can they be punished"
+q46,seed ash-5,"a classmate keeps sending me dirty messages on messenger, does that count as sexual harassment"
+q47,seed ash-11,"i was harassed but i dont want a formal case, is there another way to handle it"
+q48,seed ash-16,"my friend was harassed by a classmate, can i report it for her"
+q49,seed org-guidelines,"im already president of one org, can i be president of another one too"
+q50,seed soa-policies,"our org is planning an off campus trip, how early do we need to file for it"
+q51,seed soa-requirements,"our org is doing a webinar, what papers do we need to submit to get it approved"
+q52,seed fraternity-I-1,"im a 2nd year but only have 27 units, can i join a frat yet"
+q53,seed fraternity-I-2,"im a frat officer, if one of our alumni members beats someone up can i get suspended too"
+q54,seed fraternity-II-1,for my frat case will any students be on the panel judging me
+q55,seed fraternity-IV-4,"my blockmate got picked as a student juror for my frat case, is that allowed"
+q56,seed fraternity-VI-5,"im our org secretary, when do we have to submit our member list with pictures"
+q57,seed fraternity-VII-3,"the dean caught me in a frat brawl and suspended me on the spot, how long can that last"
+q58,seed hazing-3,how far ahead do we need to notify the school before our org initiation
+q59,seed hazing-4,can we hold our org initiation at a beach resort outside campus
+q60,seed hazing-5,"we sent our initiation notice to osa, how long before they reply"
+q61,seed hazing-8,does our org adviser have to be there during our initiation
+q62,seed hazing-9,"i was at our org initiation but didnt hit anyone, can i still get in trouble for the hazing"
+q63,seed hazing-10,"im an org officer and we held our initiation without notifying osa, how long could i get suspended"
+q64,seed hazing-12,"our adviser saw the hazing at our initiation and didnt stop it, can they get in trouble"
+q65,seed fraternity-V-2,"got a 6 month suspension in my frat case, do i still serve it while my appeal is pending"
+q66,seed academic-6,"my old school still hasnt released my credentials, how long can i stay enrolled without them"
+q67,seed conduct-4,"i have a discipline case going to the tribunal, who actually sits on it"
+q68,seed conduct-8,if someone files a complaint against me at school will my parents be told
+q69,seed academic-7,"i left up and studied at another school for a while, can i just come back"
+q70,seed conduct-19,"the tribunal expelled me, who do i go to if i want to appeal"
+q71,seed support-9,"im a student mom, is there a daycare on campus for my 4 year old"
+q72,seed academic-14,"classes started 2 weeks ago, can i still add a new subject"
+q73,seed fraternity-II-2,"only some of the tribunal members showed up for my frat hearing, can it still go on"
+q74,seed ash-23,on top of my harassment penalty can they also make me go to counseling or a seminar
+q75,seed academic-28,"im transferring out of up, do my parents need to sign anything"
+q76,seed conduct-21,"the chancellor upheld my 2 year suspension, is there anyone higher i can still appeal to"
+q77,seed ash-29,"a canteen worker on campus keeps catcalling me, do up harassment rules cover him"
+q78,seed ash-4,"i have a harassment hearing coming up, is it gonna be like a court trial"
+q79,seed ash-21,"my harassment hearing is on my exam day, can i ask to move it"
