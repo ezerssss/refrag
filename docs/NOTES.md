@@ -11,80 +11,66 @@ If a note here turns into a decision about the tasks, it moves to the plan.
 
 ## 0. Where things stand (update this every time something changes)
 
-Last updated: Nov 29, when Ezra asked the main session to get ready for a compact. Everything below is the state on that day. The log of Nov 25 and Nov 28 in section 2 has the detail behind each line.
+Last updated: Dec 3, when Ezra asked the main session to get ready for a compact. The log entries of Dec 2 and Dec 3 at the end of section 2 have the detail behind each line.
 
-What is done:
-- T0, T1, T2a, T2b, T2d, T2e, T2c (the answer key run), T3 and T3b (the reference graph), and T4 (the three ways of searching) are built and checked. Ezra's three hand checks are finished. The system runs on a question. What is left before results: the test questions (T5), the evaluation script (T6), run and lock (T7).
-- Code, all in `rag/src/`: six chunkers by layout in `chunkers/` with the shared `pdf_reader.py`, `build_chunks.py`, `search.py`, `baseline.py`, `references/explicit.py`, `references/implicit.py`, `build_graph.py`, `gold_sweep.py`, `retrieve.py`. No file has a task number in its name.
-- The handbook is 165 chunks in `rag/outputs/chunks.json` (32 Academic Information, 9 Support Services, 124 University Policies). 21 are over 512 tokens, and the index has 224 pieces. The chunk file is generated and never edited by hand. Scholastic Delinquency stays five chunks (decision 42).
-- The reference graph: 29 links in `rag/outputs/references/edges.csv`, 25 explicit and 4 implicit. 7 are wrong on purpose (the hazing note, decision 34) and stay in the graph. Ezra checked all 29: 22 yes and 7 no, in `rag/data/edges_checked.csv`. Precision is 22 of 29 (75.9%), explicit 18 of 25 (72.0%), implicit 4 of 4.
-- The answer key: 154 records from the two models. Ezra checked 113 of them (all 64 that either model called explicit or implicit, a sample of 47 term records, and rows 11 and 129 after the second opinion questioned them) and read 30 chunks in full with nothing missed. His labels: 21 explicit, 28 implicit, 56 term, 8 not a reference. He changed the models' label on 14 records.
-- Recall of the program against the checked answer key: explicit 18 links, all 18 found. Implicit 26 links: 14 point to a whole document and cannot be links, 12 point to one section, and the program found 4 of the 12. The 8 missed ones are listed in row 37 of the proposal log. The recall step is not in the code yet. These numbers come from the main session's scratch script.
-- The files with Ezra's answers: `rag/data/edges_checked.csv`, `rag/data/gold_references.csv` (all 154 records: row, source, target, label, checked, models_label, models_target, quote, note; label and target are Ezra's where checked is yes), `rag/data/gold_sections_read.csv` (the 30 chunks), and the two Ezra columns of `rag/outputs/gold/gold_review.csv` plus one line per record in `gold_review.html`.
-- The three ways of searching: `rag/src/retrieve.py`, K = 5 and M = 3, output `rag/outputs/retrieval.csv` for the 12 baseline questions. T3b changed none of the 12 rows. There are no test questions yet.
+In one line: every experiment is done and the numbers are locked. What is left is one results task (running), one small code task, the sitting on the proposal log, the paper, the slides and the zip. The deadline is Dec 8; the aim is still Dec 4, and nothing is dropped because of the date (Ezra, Dec 2).
 
-The check page (decision 39):
-- The artifact "Handbook Hand Check", https://claude.ai/artifact/7JUN9DK6abP6s24nqS1pNL, private to Ezra. Four tabs: Links, Answer key, To read, All chunks (every chunk with a search).
-- Ezra's answers live in the artifact's own store, read and written with the ArtifactData tool: collection `edges` (id is source, two underscores, target; field `correct`), `records` (id is the row number; fields `label` with explicit, implicit, term or none, `target_ok`, `right_target`, `note`), `chunks` (id is the chunk id; field `result`). The store is the source. The CSV files in the repo are copies.
-- The page files are in the session scratch folder, not in the repo, and may be gone after a restart: `handbook-hand-check.html`, `data.json`, `build_data.py` (builds the data file from the CSV files and `chunks.json`), `write_answers.py` (reads the saved store folders and writes the five files above), `review_answers.py`. If they are gone, read the page and `data.json` back from the artifact link. To write the files again: list the three collections with `out_dir`, then for each record take the label, and the target from `right_target` when `target_ok` is no.
-- A publish from this session must build on the live version. The T3b task session republished the page once on its own.
+What is built (all in `rag/`, scripts run from inside it with `.venv/bin/python`):
+- Corpus: 165 chunks in `outputs/chunks.json` (32 Academic Information, 9 Support Services, 124 University Policies from 11 documents). Generated by the chunkers in `src/chunkers/`, never edited by hand. Chunk review with Ezra on Dec 2: nothing changes. The defence: a chunk is the handbook's own unit of a rule, a numbered section where the document has them and a table of contents heading where it does not. Scholastic Delinquency stays five chunks, Support Services stays 9.
+- Reference graph: 29 links (25 explicit, 4 implicit), all checked by Ezra: 22 right, 7 wrong (the hazing note, kept on purpose). Precision 22 of 29 (75.9%), explicit 18 of 25, implicit 4 of 4.
+- Answer key of references: 154 records, Ezra checked 113 (21 explicit, 28 implicit, 56 term, 8 not a reference). Against it the graph has 18 of 18 explicit links and 4 of 12 implicit links to one section; 14 implicit point to a whole document; 94 term links are not in the graph by design. `src/graph_recall.py` computes this.
+- Three ways of searching in `src/retrieve.py`, k = 5 and m = 3: plain top 5 (`baseline`), the reference search (`reference_aware`: the top 5 plus up to 3 linked sections, no fill, so 5 to 8 sections), plain top 8 (`quantity_control`).
+- Test set: `data/questions.csv`, 50 questions, 25 single-hop and 25 multi-hop (decision 54). It came out of three rounds (the first two set aside), Ezra's keep or drop, a strict read that changed 16 questions (Ezra accepted all), his rewording of 4 and one question he wrote (q106). The full list of 61 that passed is `outputs/questions/roster.csv`; 11 single-hop were left out by the seed 197 draw. Of the 25 multi-hop: 10 have a link of the answer key between two needed sections (4 explicit, 6 implicit), 7 of those links are in the graph, 15 have no link. About 14 of the 25 hold two or three asks about one situation; Ezra's defence is that a student asks them in one message.
 
-Git on Nov 29: everything up to `b5f8e9f` ("Plan and notes after the hand checks") is committed and pushed. After that only `docs/NOTES.md` changed (this rewrite). Check `git status` and `git log` first after a compact.
+The final results (run Dec 3, locked in commit `a97ea3e`, files in `outputs/results/`). Recall / questions with every needed section found:
 
-The two task sessions of Nov 29 are back and checked by the main session:
-- T2f, the second opinion on the labels (commits `dd3c309` and `21d8245`, made in the task session, not pushed on Nov 29). `rag/outputs/gold/second_opinion.csv`: the evaluator with the new definition file agrees with Ezra's label on 111 of 111 records he checked (100 of 100 without the 11 records that are examples in the prompt). The main session counted this again from the file. It is not an independent check: the definition was written while looking at these answers, and it is the same model as the first time (the STATUS entry has the caution for the paper). Cost about 1.94 dollars. It questioned two records outside Ezra's check, and Ezra answered: row 11 (academic-20 to academic-3) is not a reference, row 129 (hazing-4 to hazing-6) stays term. The main session wrote both into `rag/data/gold_references.csv`, `gold_review.csv` and `gold_review.html` on Nov 29 (uncommitted until Ezra says so). So Ezra has checked 113 of 154 records: 21 explicit, 28 implicit, 56 term, 8 not a reference. The random sample of term records stays 47 (47 of 47 confirmed as term). Rows 11 and 129 are NOT in any artifact store, only in the CSV files, so a rewrite of the files from the store must keep them. Target disagreements the pass raised and Ezra has not been asked about: row 3 (model says academic-5, Ezra academic-6) and row 125 (model says the whole fraternity rules, Ezra fraternity-I-1).
-- The tool task: the artifact "Handbook Pages", https://claude.ai/artifact/PDqedj88x9Nje7kgKWCPXy, private. Real pages 16 to 167 with a box per chunk, the answer key quotes shaded by label, the 29 link phrases underlined. Its store has 111 records, 29 links and 30 chunks, all at version 1 when the main session read it on Nov 29, so no answer had been changed there yet. From now on this page is where Ezra changes answers and the main session reads from its store. The old check page is no longer kept up to date. Not checked by the task session: the live page on a phone, and that a changed answer survives a reload.
+| Group | Questions | Plain top 5 | Reference search | Plain top 8 |
+|---|---|---|---|---|
+| All | 50 | 0.823 / 36 | 0.873 / 41 | 0.940 / 45 |
+| Single-hop | 25 | 0.840 / 21 | 0.840 / 21 | 0.960 / 24 |
+| Multi-hop | 25 | 0.807 / 15 | 0.907 / 20 | 0.920 / 21 |
+| Multi-hop, link in the answer key | 10 | 0.767 / 5 | 0.967 / 9 | 0.950 / 9 |
+| Multi-hop, link also in the graph | 7 | 0.714 / 3 | 1.000 / 7 | 0.929 / 6 |
+| Multi-hop, link not in the graph | 3 | 0.889 / 2 | 0.889 / 2 | 1.000 / 3 |
+| Multi-hop, no link | 15 | 0.833 / 10 | 0.867 / 11 | 0.900 / 12 |
 
-The answer key in links, after row 11 (counted Nov 29 from `gold_references.csv`): explicit 18 links, all in the graph. Implicit 26 links: 14 to a whole document, 12 to one section, 4 of the 12 in the graph. Term 94 links (55 from records Ezra checked, 39 on the models' label only), none in the graph by design. So the handbook has 30 links to a section when terms are left out (the graph has 22 of them) and 124 when terms are counted.
+- Sections and tokens per question: plain top 5 5 and 4,480; reference search 6.28 and 4,970; plain top 8 8 and 7,216.
+- Reference search against plain top 5: better on 5 questions (q022, q026, q039, q054, q059), worse on none, exact p = 0.0625. Against plain top 8: better on q022 and q059, worse on q007, q031, q074 (single-hop), q068, q091, q099; p = 0.148 on all, 0.25 single-hop, 1.0 multi-hop. Nothing is under 0.05; with every difference on one side the test needs 6 questions.
+- Needed sections plain top 5 missed: 14 (4 behind an explicit link, 2 implicit, 8 no link). The reference search got back 5 (4 explicit, 1 implicit), plain top 8 got back 9.
+- Side table (`settings.csv`): k 5 m 1 gives the reference search 0.863 / 0.80 with 5.7 sections against plain top 6 at 0.843 / 0.76; outgoing links only 0.863, incoming only 0.843; at k 10 everything is 0.94 or more.
+- The main session found and fixed one bug before the lock: `evaluate.py` gave SciPy the tied questions too, which made it use an approximation (0.0253 in place of 0.0625). One line; no score changed.
+- The story for the paper: following references works where the handbook has references (7 of 7) and costs about a third fewer tokens than plain top 8, but the handbook has too few of them (22 real links over 165 sections; Laksono and Rijati had 49 over 63 articles) for it to beat simply returning more sections. Ezra's professor said a result that is not better is fine as long as the paper explains it. Ezra's first reaction on Dec 3 was that the system looks bad; the main session's answer is the line above.
+- Ezra's own critique slide of Laksono and Rijati and what this project did about each point is in the log of Dec 3. Two points are fixed (graph validated, rule for the added sections), scope partly, two not (one checker, not significant). What he praised there (the larger plain search still lost) does not hold here.
 
-The 12 trial questions (not the test set, all about one link, conduct-2 and conduct-25): both sections found by plain top 5 on 5 of 12, by the reference search on 11 of 12, by plain top 8 on 9 of 12 (counted Nov 29 from `rag/outputs/retrieval.csv`). The two where only the reference search finds both: "is it okay to bring a knife to school?" and the beer in the dorm question.
+Git on Dec 3: everything of the main session is committed and pushed through `59d557b`. Uncommitted when this was written: this file and `docs/PROPOSAL-CHANGES.md` (rows 56 and 57), and the files of the running results task (`rag/src/plot_results.py`, `rag/outputs/figures/`), which belong to that session. Check `git status` and `git log` first after a compact.
+
+Running now: the results task (T7 in the plan; started by Ezra on Dec 3). It reruns the evaluation (files must come out the same), makes two figures, three demo answers and `notebooks/results.ipynb`. It stops for Ezra before adding Jupyter to the requirements and before the paid call. When it reports back, check it against its "Done when" list, and that no file in `outputs/results/` changed.
 
 What comes next, in order:
-1. Done Nov 29: the two task sessions are checked.
-2. Nov 29: the three points are settled (decisions 45 and 46) and the T5 brief is in the plan. Ezra, later on Nov 29: every link gets a question (about 30 multi-hop and as many single-hop, more than 40 is fine), and other values of k and m are fine as a side table (decision 47, cut lifted in CLAUDE.md). Then: no fill at all, the filled version is not reported (decision 48, replaces 32; Ezra turned down reporting both rows). The 6 no-link questions and the nine settings were shown twice and not objected to. Agreed by Ezra: what a needed section is (decision 49), fix or drop for a fact stated in two places, background and same-topic sections are not needed. T5 now starts with a look-up of how real students word such questions (about 45 minutes, sources listed with how much was read; it must not change decision 26). The proposal log has 47 rows. The four files with all of this were still uncommitted when Ezra was last asked. T6 needs its full brief (groups, link in graph, tokens). T5 ran and is replaced by T5b (decision 50, log of Nov 29 afternoon): `Do task T5b only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.` The old line was: Then T5: `Do task T5 only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.` Do not start T5 before that.
-3. The recall step of the graph is now part of T6 (`src/graph_recall.py`). The full T6 brief is in the plan since Nov 29 and can run while Ezra checks the second round: `Do task T6 only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.` The main session writes `data/questions.csv` with the columns id, question, answer, needed, group. A tidy-up of the scripts comes after the lock (Ezra, Nov 29; its own section in the plan).
-4. T6 (evaluation script), T7 (run and lock, results notebook), then T8 (one handbook file for the reference patterns, only after the numbers are locked, may move to after Dec 4).
-5. The sitting on the whole proposal log (40 rows), and the paper.
+1. Check the results task when it is back.
+2. The sitting on the 57 rows of `docs/PROPOSAL-CHANGES.md` with Ezra. Wording is agreed for rows 13 and 19 only. Show before and after in his paper voice; edit `paper/report/main.tex` only after he agrees.
+3. The paper: results, discussion, conclusion, limits and future work; reworded RQ1, RQ2 and abstract (no fill, so no "same number of sections"); the answer key and how the questions were made (model named: Claude Opus 5.5 drafted, Sonnet 5.5 read the sections); the critique comparison; the wrong links (row 29).
+4. The small code task "T8": one handbook file for the reference patterns. Prompt: `Do task T8 only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
+5. The critical review of the finished paper by a fresh session: `Do the task "Critical review of the paper" in docs/implementation-plan.md only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.` Then revise with Ezra.
+6. Slides (7 minutes plus 3 of questions), with one slide on the critique comparison.
+7. Tidy-up of the scripts and the repo (Ezra decides what stays), then the zip: report PDF, notebook, LaTeX source, slides. Copy `llncs.cls` and `splncs04.bst` into `paper/report/`.
 
-The day plan the main session gave Ezra on Nov 29 (a proposal, he has not agreed): Nov 29 settle the three points and draft the test questions; Nov 30 Ezra checks the questions, evaluation script and recall step; Dec 1 run and lock, progress report, the sitting on the 40 rows; Dec 2 results, discussion, conclusion; Dec 3 slides, the zip, buffer. The main session recommended parking the annotated handbook until after Dec 4 and finishing the second opinion only if it takes Ezra under 15 minutes. Slides are not started and are not a task in the plan.
-
-The schedule on Nov 29: the build is ahead of the plan's dates only in the sense that T3 and T4 are done. The test questions have not started and the final report and presentation are on Dec 4. The questions need Ezra's check one by one, so T5 is the thing to start now.
+Decisions of Dec 2 and Dec 3 (all in the plan under "Decided"): 52 (third round, two kinds of questions), 53 (simple prompts, the one-ask rule dropped), 54 (25 and 25, the draw, Ezra's defence of two-ask questions), 55 (no sources on how students word questions and no length comparison; the paper describes the questions as Laksono and Rijati do). Earlier ones of this stretch: 45 to 51. Postponed by Ezra until after the first numbers and not raised again: term mentions as a second graph, more link phrases, the forms fallback.
 
 Open with Ezra:
-- The three points for the test questions. The main session's recommendation, NOT decided: (a) a question is put in the explicit or the implicit group by Ezra's label of the link in the answer key, not by whether the program found the link, so the implicit group also has links the program missed; (b) the implicit group is drawn from the 12 implicit links that point to one section (4 in the graph, 8 not), so about 10 to 12 questions, the explicit group from the 18 explicit links, and single-hop fills up to about 40; (c) k stays 5 and m stays 3.
-- The introduction example (row 18 of the proposal log, memory note `pending-intro-example-change`): ready to raise, Ezra not asked yet.
-- The conference: Ezra's adviser wants the project presented at one. Ezra is not sure. No name or date.
-- Repo visibility before Dec 4, and the sources for Cochran's formula and the rule of three (section 1).
-- Dec 1 is an informal progress report. Ezra can tell Ma'am Ambita there that the paper describes the model-assisted answer key (decision 43).
-- Whether the paper presentation of Nov 27 went through was never said in the chat.
+- Where the critique comparison goes (main session's recommendation: a short paragraph in the discussion and one slide). Not answered.
+- The introduction example (row 18, memory note `pending-intro-example-change`): cheating against the beer in the dorm. Not asked yet.
+- Repo visibility for the footnote links (section 1), sources for Cochran's formula and the rule of three, the conference idea, what happened at the Dec 1 progress report.
+- Black is not installed in `rag/.venv`; a small formatting pass on `evaluate.py` is owed (the results task can run it).
+- Whether the Privacy Notice size (7,424 tokens in one chunk) is named as a limit. Ezra was unsure.
 
-Decided on Nov 23 and 24 (all in the plan under "Decided"):
-- 18 and 19: how the answer key sweep is built. 20: documents with no numbered sections are one chunk each. 21: differences from the proposal are raised and logged. 22: no matching on chapter titles. 23: only the chunk text is embedded. 24: the words document, chapter, section and chunk.
-- 25: sections over 512 tokens are split into pieces for the search only, 50 tokens of overlap, a section is scored by its best piece, results are whole sections. Ask Ezra before changing any part of it.
-- 26: what a natural question is. 27: how the two parts with no section numbers are chunked. 28: the chunking scripts are the source of truth, one small script per layout, one-off fixes through a corrections file and never to make a result better. 29: the rules of a chunk. 30: the second opinion on the chunks. 31: what the reference finding covers (a whole-document reference is counted and never a link). 32: empty slots of the reference search are filled with the next most similar sections. 33: the fixes after the second opinion. 34: threshold 90, the hazing note links stay.
-- 35: links stay per section when a long section matched on one piece. 36: the paper shows how a reader can use the method on their own corpus, with two cautions. 37: one handbook file for the reference patterns, after the results (task T8).
-
-Decided on Nov 28:
-- 38: the search stays embeddings only, and the paper says how that differs from Laksono and Rijati, whose baseline is a hybrid of BM25 and embeddings.
-- 39: the hand checks are done on the check page, and the main session writes the repo files from its store.
-- 40: explicit means the number of the target is given. Everything else that sends the reader to another section is implicit. "The preceding rule" moved from explicit to implicit.
-- 41: patterns may be added when they reach a real link. 18 more pointing phrases reached none. One pattern was added in T3b: a section number that names another document of the handbook.
-- 42: Scholastic Delinquency stays five chunks, and its opening sentence ("subject to the following minimum standards") is not a reference. The stub chunk is named as a limit in the paper.
-- 43: the paper describes how the answer key was made, with its limits. Ezra decided it himself.
-- 44: the test for the three labels, by the words of the sentence only. Explicit gives the number. Implicit gives no number but points to a text (rule, provision, section, Code, "as provided", "the preceding"). Term only uses a concept another section is about. In the wide sense of the German law paper a term is implicit too, and the paper says so, but terms are counted apart and not put in the graph.
-- Also from Nov 28, not numbered: rows of the answer key Ezra settled by hand (rows 98 and 147 are term, row 111 points to the fraternity rules as a whole, rows 58 and 125 point to the section that defines the thing, row 127 is not a reference). Whole-document references are reported, with a caution for future work that linking them may add noise (an expectation, not a result).
-- Still standing: footnotes stay out (decision 12), no comments in code, the local answer model is parked, the forms fallback is not looked at before the first full results (plan, open decision 7).
+The check pages (artifacts, private to Ezra): "Handbook Pages" https://claude.ai/artifact/PDqedj88x9Nje7kgKWCPXy (its store is the source of the answer key answers; rows 11 and 129 are only in the CSV files), "Question Check" https://claude.ai/artifact/B2tWA5ABMrmT1MseBPoY4o (store collections `answers`, `answers2`, `answers3`, `wording`; copies in `data/round1_check.csv` to `round3_check.csv`), "Handbook Hand Check" (old, not kept up to date), and Ezra's Laksono deck https://claude.ai/artifact/Y2Pf7fiRrCAD4nfyQCgHvh.
 
 The paper:
-- The LaTeX source is in `paper/report/` (`main.tex`, `references.bib`) and compiles. For the final zip, copy `llncs.cls` and `splncs04.bst` into the folder.
-- Two changes are in `main.tex`, both agreed by Ezra on Nov 23: a paragraph on splitting long sections at the end of Section 2.3, and a sentence on how questions are written in Section 2.6. Nothing was written into the paper since.
-- Ezra's rule: be critical of every claim in the paper. A claim stays only if a real source says it (read the source again, do not trust memory of it) or a result of this project shows it. Memory note `check-paper-claims`.
-- Before writing any paper text, read the memory note on Ezra's writing style. The paper voice is medium to long chained sentences, not the short sentences of these replies. Always show before and after, and edit only after Ezra agrees.
-- `docs/PROPOSAL-CHANGES.md` has 40 rows. Wording is agreed for rows 13 and 19 only. Row 16 was shown twice and is not agreed. Rows 25, 26, 33, 34, 35, 36, 38, 39 and 40 have draft wording or a plan for it and wait for the sitting. New wording goes into the log for the one sitting. Ezra does not want to be asked row by row.
-- The story of the results so far, for the discussion: the program finds every numbered reference (18 of 18) at a precision of 72%, and a third of the implicit ones that point to one section (4 of 12). More than half of the implicit references point to a whole document. Term mentions are the largest group. The handbook has few links per chunk (22 real links over 165 chunks, against 49 over 63 articles in Laksono and Rijati). Ezra's professor said a result that is not better is fine, as long as the paper explains it.
+- LaTeX source in `paper/report/` (`main.tex`, `references.bib`), compiles. Only two changes since the proposal are in it (Nov 23: splitting long sections in 2.3, how questions are written in 2.6). Nothing of the results is written yet.
+- Ezra's rule: a claim stays only if a source that was read says it, or a result of this project shows it (memory note `check-paper-claims`). The Laksono facts in section 7 were read up to their Table II; their Section H was read again on Dec 2.
+- Before writing paper text, read the memory note on Ezra's writing style. The paper voice is medium to long chained sentences. Always show before and after.
 - Material for the paper is in section 8.
-
-- Dates: the deadline moved from Dec 4 to Dec 8 (Ezra, Dec 2). The aim is still to finish by Dec 4, and nothing is dropped because of the date.
 
 How the main session works when a task comes back:
 1. Read the task's entry in `docs/STATUS.md`, the output files, and the script.
@@ -94,10 +80,10 @@ How the main session works when a task comes back:
 5. Give the next step with the exact prompt for the next task session.
 
 How to talk to Ezra (also in the memory notes):
-- Plain words. No plan labels like "(b)", "the extractor" or "open decision 8" without saying what they are.
+- Plain words. No plan labels like "T7", "(b)" or "decision 8" without saying what they are. He asked "what is t7 btw?" on Dec 3.
 - Reply in this order: answer Ezra's points, what was written or changed, the next step, and last a short numbered list of what is needed from Ezra, each with a recommendation.
-- Ask before every commit and every push, with the file list and the message.
-- When Ezra asks for something, say first whether it can be done, then what it costs. Do not hand back a cheaper version as if the real one were not possible (memory note `say-possible-then-cost`).
+- Ask before every commit with the file list and the message. In the main session his OK on a commit also covers the push.
+- When Ezra asks for something, say first whether it can be done, then what it costs.
 - When Ezra says to get ready for a compact: follow the memory note `compact-readiness-routine`.
 
 ## 1. Waiting on Ezra
