@@ -1,22 +1,22 @@
 group,way,questions,recall,full_hit_rate,sections,tokens,from_links
-all,baseline,12,0.667,0.417,5,6200.083,0
-all,reference_aware,12,0.917,0.917,8,7397.25,3
-all,quantity_control,12,0.833,0.75,8,7606.333,0
-single-hop,baseline,0,,,,,
-single-hop,reference_aware,0,,,,,
-single-hop,quantity_control,0,,,,,
-multi-hop,baseline,12,0.667,0.417,5,6200.083,0
-multi-hop,reference_aware,12,0.917,0.917,8,7397.25,3
-multi-hop,quantity_control,12,0.833,0.75,8,7606.333,0
-multi-hop with a link,baseline,12,0.667,0.417,5,6200.083,0
-multi-hop with a link,reference_aware,12,0.917,0.917,8,7397.25,3
-multi-hop with a link,quantity_control,12,0.833,0.75,8,7606.333,0
-multi-hop with no link,baseline,0,,,,,
-multi-hop with no link,reference_aware,0,,,,,
-multi-hop with no link,quantity_control,0,,,,,
-link in the graph,baseline,12,0.667,0.417,5,6200.083,0
-link in the graph,reference_aware,12,0.917,0.917,8,7397.25,3
-link in the graph,quantity_control,12,0.833,0.75,8,7606.333,0
-link not in the graph,baseline,0,,,,,
-link not in the graph,reference_aware,0,,,,,
-link not in the graph,quantity_control,0,,,,,
+all,baseline,50,0.823,0.72,5,4480.08,0
+all,reference_aware,50,0.873,0.82,6.28,4969.58,1.28
+all,quantity_control,50,0.94,0.9,8,7216.12,0
+single-hop,baseline,25,0.84,0.84,5,4151.04,0
+single-hop,reference_aware,25,0.84,0.84,6.28,4741.36,1.28
+single-hop,quantity_control,25,0.96,0.96,8,6718.36,0
+multi-hop,baseline,25,0.807,0.6,5,4809.12,0
+multi-hop,reference_aware,25,0.907,0.8,6.28,5197.8,1.28
+multi-hop,quantity_control,25,0.92,0.84,8,7713.88,0
+multi-hop with a link,baseline,10,0.767,0.5,5,3754.8,0
+multi-hop with a link,reference_aware,10,0.967,0.9,6.8,4286.6,1.8
+multi-hop with a link,quantity_control,10,0.95,0.9,8,6283.5,0
+multi-hop with no link,baseline,15,0.833,0.667,5,5512,0
+multi-hop with no link,reference_aware,15,0.867,0.733,5.933,5805.267,0.933
+multi-hop with no link,quantity_control,15,0.9,0.8,8,8667.467,0
+link in the graph,baseline,7,0.714,0.429,5,4151.429,0
+link in the graph,reference_aware,7,1.0,1,7.143,4763.714,2.143
+link in the graph,quantity_control,7,0.929,0.857,8,7129.714,0
+link not in the graph,baseline,3,0.889,0.667,5,2829.333,0
+link not in the graph,reference_aware,3,0.889,0.667,6,3173.333,1
+link not in the graph,quantity_control,3,1.0,1,8,4309,0

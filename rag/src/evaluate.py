@@ -207,7 +207,7 @@ def signed_rank_test(differences):
     if not nonzero:
         return {**test, "result": "no difference"}
 
-    statistic, p_value = wilcoxon(differences)
+    statistic, p_value = wilcoxon(nonzero, method="exact")
 
     return {**test, "statistic": statistic, "p_value": round(p_value, 4)}
 
