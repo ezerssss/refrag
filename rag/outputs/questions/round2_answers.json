@@ -1,0 +1,2006 @@
+{
+ "im an undergrad, can my classes be fully online this sem": {
+  "answerable": true,
+  "answer": "Generally no. Undergraduate courses follow Model 2 or Model 3, which both mix online study with face-to-face sessions; the fully online mode (Model 1) is not one of the undergraduate options. You may ask the Chancellor for an exemption from the delivery mode, based on need and circumstances.",
+  "parts": [
+   {
+    "text": "Undergraduate courses follow Model 2 or Model 3",
+    "sections": [
+     "academic-1"
+    ]
+   },
+   {
+    "text": "Model 1 is the fully online mode",
+    "sections": [
+     "academic-1"
+    ]
+   },
+   {
+    "text": "Exemptions to the delivery mode may be pursued with the Chancellor based on need and circumstances",
+    "sections": [
+     "academic-1"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "how many units do i need before i can shift to another course": {
+  "answerable": true,
+  "answer": "At UPV, you can shift to another degree program after earning 15 units, as long as you meet the admission requirements of the new program.",
+  "parts": [
+   {
+    "text": "Shifting allowed after earning 15 units",
+    "sections": [
+     "academic-5"
+    ]
+   },
+   {
+    "text": "Subject to admission requirements of the new program",
+    "sections": [
+     "academic-5"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "i transferred from another school, how long do i have to validate my old subjects": {
+  "answerable": true,
+  "answer": "As a transfer student, you must validate all the courses you are offering for advanced credit within no more than three (3) semesters from the date of your admission, at a rate of at least 18 units per semester. If you don't, your registration privileges will be cancelled.",
+  "parts": [
+   {
+    "text": "Validate all advanced-credit courses within three semesters from admission",
+    "sections": [
+     "academic-6"
+    ]
+   },
+   {
+    "text": "At a rate of at least 18 units a semester",
+    "sections": [
+     "academic-6"
+    ]
+   },
+   {
+    "text": "Failure means cancellation of registration privileges",
+    "sections": [
+     "academic-6"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "im a freshie, what do profs here expect from us": {
+  "answerable": true,
+  "answer": "Teachers at UP expect students to be capable of independent work and of liberal, speculative thinking, which students sometimes find hard to achieve. As a first-year student, it's important to develop an open mind and a flexible personality so you can perform better.",
+  "parts": [
+   {
+    "text": "Teachers expect capacity for independent work",
+    "sections": [
+     "academic-32"
+    ]
+   },
+   {
+    "text": "Teachers expect liberal, speculative thinking, which students sometimes find hard",
+    "sections": [
+     "academic-32"
+    ]
+   },
+   {
+    "text": "First-year students should develop an open mind and flexible personality to perform better",
+    "sections": [
+     "academic-32"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "im on probation this sem, what do i need to do to fix it": {
+  "answerable": true,
+  "answer": "To have your probation removed, you need to pass this semester with grades of \"3\" or better in more than 50% of the units in which you receive final grades.",
+  "parts": [
+   {
+    "text": "Probation is removed by passing with grades of \"3\" or better in more than 50% of the units with final grades in the following semester",
+    "sections": [
+     "academic-23"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "i didnt enroll last sem and never filed an loa, do i have to pay anything to come back": {
+  "answerable": true,
+  "answer": "Yes. Not enrolling for a semester without a leave of absence counts as AWOL, and a student applying for readmission from AWOL must pay a readmission fee.",
+  "parts": [
+   {
+    "text": "A student applying for readmission from AWOL must pay a readmission fee",
+    "sections": [
+     "academic-7"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "can i just re-enroll the subject i got an inc in": {
+  "answerable": true,
+  "answer": "No, a course with an INC may not be re-enrolled within the prescription period, which is one academic year from the date you received the grade. Instead, you must complete the INC within that period by passing an examination or meeting all the course requirements.",
+  "parts": [
+   {
+    "text": "A course with an INC may not be re-enrolled within the prescription period",
+    "sections": [
+     "academic-19"
+    ]
+   },
+   {
+    "text": "The prescription period is one academic year from the date the grade was received",
+    "sections": [
+     "academic-19"
+    ]
+   },
+   {
+    "text": "Complete the INC by passing an examination or meeting all course requirements",
+    "sections": [
+     "academic-19"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "are classes here taught in english or filipino": {
+  "answerable": true,
+  "answer": "Classes at UP Visayas are generally taught in English. The UP Language Policy says Filipino shall become the medium of instruction for undergraduate courses within a transition period, while graduate courses will be in English, though some may be taught in Filipino.",
+  "parts": [
+   {
+    "text": "English is generally the medium of instruction",
+    "sections": [
+     "academic-4"
+    ]
+   },
+   {
+    "text": "Filipino to become undergraduate medium within a transition period",
+    "sections": [
+     "academic-4"
+    ]
+   },
+   {
+    "text": "Graduate courses in English, some possibly in Filipino",
+    "sections": [
+     "academic-4"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "how long is midyear and when does it start": {
+  "answerable": true,
+  "answer": "The midyear term is 5 weeks long. It begins in June and ends in July.",
+  "parts": [
+   {
+    "text": "Midyear term is 5 weeks long",
+    "sections": [
+     "academic-2"
+    ]
+   },
+   {
+    "text": "Midyear begins in June and ends in July",
+    "sections": [
+     "academic-2"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "im working on my thesis, how many free computer hours do i get per sem": {
+  "answerable": true,
+  "answer": "Since you are working on your thesis, you get 45 hours of free computer use per semester at the Teaching and Learning Resource Center (TLRC).",
+  "parts": [
+   {
+    "text": "Thesis students get 45 hours of free computer use per semester at TLRC",
+    "sections": [
+     "support-8"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "im breastfeeding, is there a place on campus where i can pump?": {
+  "answerable": true,
+  "answer": "Yes. There is a Lactation Station on the ground floor of the UPV Gender and Development Program Building on the UPV Iloilo City Campus.",
+  "parts": [
+   {
+    "text": "There is a Lactation Station",
+    "sections": [
+     "support-9"
+    ]
+   },
+   {
+    "text": "It is on the ground floor of the GDP Building",
+    "sections": [
+     "support-9"
+    ]
+   },
+   {
+    "text": "The GDP Building is on the UPV Iloilo City Campus",
+    "sections": [
+     "support-9"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "my prof saw me make a scene in class and now the dean summoned me, whats the worst that can happen": {
+  "answerable": true,
+  "answer": "Because the incident happened in class in front of your professor, the Dean can handle it summarily: you are summoned, told the charge, and given the chance to tell your side. The worst penalty the Dean can impose this way is suspension for up to 15 class days. The decision is put in writing, states its grounds, and takes effect as soon as the order is issued.",
+  "parts": [
+   {
+    "text": "Dean may act summarily on misconduct done in a faculty member's presence in the classroom",
+    "sections": [
+     "conduct-26"
+    ]
+   },
+   {
+    "text": "Student is summoned, informed of the charge, and allowed to present their side",
+    "sections": [
+     "conduct-26"
+    ]
+   },
+   {
+    "text": "Maximum penalty is suspension for 15 class days",
+    "sections": [
+     "conduct-26"
+    ]
+   },
+   {
+    "text": "Decision is in writing, states the grounds, and is final and executory upon issuance of the order",
+    "sections": [
+     "conduct-26"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "who needs to sign the letter we send for our org initiation": {
+  "answerable": true,
+  "answer": "The written notice for your initiation must be signed by the head and the other concerned officers of your organization and noted by your faculty adviser. If your organization is college-based, it must also be noted by the dean or college secretary.",
+  "parts": [
+   {
+    "text": "Signed by the head and other concerned officers of the organization",
+    "sections": [
+     "hazing-4"
+    ]
+   },
+   {
+    "text": "Noted by the faculty adviser",
+    "sections": [
+     "hazing-4"
+    ]
+   },
+   {
+    "text": "Also noted by the dean or college secretary if the organization is college-based",
+    "sections": [
+     "hazing-4"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "can i do community service instead of my 1 sem suspension for a harassment case": {
+  "answerable": true,
+  "answer": "Yes, possibly. Under the Anti-Sexual Harassment Code, a student's suspension of one semester or less may be converted and served as community service for the same length of time. That community service includes a reasonable period of clinical counseling and rehabilitative measures.",
+  "parts": [
+   {
+    "text": "Suspension of one semester or less may be converted to community service",
+    "sections": [
+     "ash-22"
+    ]
+   },
+   {
+    "text": "Community service is served for a like period as the suspension",
+    "sections": [
+     "ash-22"
+    ]
+   },
+   {
+    "text": "Community service includes clinical counseling and rehabilitative measures",
+    "sections": [
+     "ash-22"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "im in a frat case, who's the lawyer on the school's side": {
+  "answerable": true,
+  "answer": "In a fraternity case before the Student Disciplinary Tribunal, the University is represented by lawyers from the UP Visayas Legal Office. If no Legal Office lawyer is available, the Vice-Chancellor for Academic Affairs deputizes another lawyer in the university to act as the University's counsel.",
+  "parts": [
+   {
+    "text": "Legal Office lawyers represent the University before the SDT",
+    "sections": [
+     "fraternity-IV-1"
+    ]
+   },
+   {
+    "text": "If none is available, the Vice-Chancellor for Academic Affairs deputizes a university lawyer as counsel",
+    "sections": [
+     "fraternity-IV-2"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "how many days do i have to appeal my discipline case": {
+  "answerable": true,
+  "answer": "In cases where the final decision does not rest with a Dean or the Tribunal, you may appeal to the President or the Chancellor within ten (10) days after receipt, not counting Sundays and official holidays. If a Dean or the Tribunal imposed a lighter penalty (anything other than expulsion, permanent disqualification from enrollment, or suspension of more than 30 calendar days), you may instead file a motion for reconsideration within five (5) days from receipt of the decision.",
+  "parts": [
+   {
+    "text": "Appeal may be filed within ten (10) days after receipt",
+    "sections": [
+     "conduct-19"
+    ]
+   },
+   {
+    "text": "Sundays and official holidays are not counted",
+    "sections": [
+     "conduct-19"
+    ]
+   },
+   {
+    "text": "Appeal is filed with the President or the Chancellor",
+    "sections": [
+     "conduct-19"
+    ]
+   },
+   {
+    "text": "Applies where final decision is not conferred on a Dean or the Tribunal",
+    "sections": [
+     "conduct-19"
+    ]
+   },
+   {
+    "text": "For lighter penalties decided by a Dean or Tribunal, a motion for reconsideration may be filed within five (5) days from receipt",
+    "sections": [
+     "conduct-18"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "im charged over a frat fight but they attacked me first, what do i need to show for self defense": {
+  "answerable": true,
+  "answer": "To claim self-defense, you must show by clear and convincing evidence that there was a previous and immediate unlawful attack or aggressive act against you, and that it put you in danger and forced you to commit the acts you are charged with. You must also show that you used reasonable means to resist the unprovoked attack and that you gave no sufficient provocation.",
+  "parts": [
+   {
+    "text": "Must be shown by clear and convincing evidence",
+    "sections": [
+     "fraternity-V-5"
+    ]
+   },
+   {
+    "text": "A previous and immediate unlawful attack or aggressive act against you",
+    "sections": [
+     "fraternity-V-5"
+    ]
+   },
+   {
+    "text": "The attack put you in danger and forced you to commit the acts charged",
+    "sections": [
+     "fraternity-V-5"
+    ]
+   },
+   {
+    "text": "You used reasonable means to resist the unprovoked attack",
+    "sections": [
+     "fraternity-V-5"
+    ]
+   },
+   {
+    "text": "No sufficient provocation on your part",
+    "sections": [
+     "fraternity-V-5"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "i filed a sexual harassment complaint, what if i miss the first hearing meeting": {
+  "answerable": true,
+  "answer": "Under the Anti-Sexual Harassment Code, the preliminary meeting before the ASH Hearing Committee is mandatory, and if you, as the private complainant, fail to appear, that is a ground to dismiss your complaint. Requests to postpone or cancel hearings are not allowed.",
+  "parts": [
+   {
+    "text": "The preliminary meeting is mandatory",
+    "sections": [
+     "ash-21"
+    ]
+   },
+   {
+    "text": "Complainant's failure to appear is a ground to dismiss the complaint",
+    "sections": [
+     "ash-21"
+    ]
+   },
+   {
+    "text": "Postponement or cancellation of hearings is prohibited",
+    "sections": [
+     "ash-21"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "i got injured during my frat initiation, can i get expelled too?": {
+  "answerable": true,
+  "answer": "Yes. Under the fraternity rules, a neophyte who allows himself or herself to be subjected to hazing that causes physical injury shall be expelled. The exception is if you agree to become a witness for the University.",
+  "parts": [
+   {
+    "text": "A neophyte who allows himself/herself to be subjected to hazing causing physical injury shall be expelled",
+    "sections": [
+     "fraternity-I-1"
+    ]
+   },
+   {
+    "text": "Exception: not expelled if the student agrees to become a witness for the University",
+    "sections": [
+     "fraternity-I-1"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "a guy in my org forcibly kissed me, how serious is that offense": {
+  "answerable": true,
+  "answer": "Under the UP Anti-Sexual Harassment Code, forced kissing is classified as a grave offense, the most serious of the three classes (light, less grave, grave). If the person who did it is a student, even a first grave offense carries suspension for one academic year up to expulsion.",
+  "parts": [
+   {
+    "text": "Forced kissing is a grave offense, the most serious of the three classes",
+    "sections": [
+     "ash-7"
+    ]
+   },
+   {
+    "text": "For a student, a first grave offense means suspension for one academic year up to expulsion",
+    "sections": [
+     "ash-22"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "someone filed a complaint against me over a frat incident, how soon do they decide if im charged": {
+  "answerable": true,
+  "answer": "Because the complaint involves a fraternity, a member of the Student Disciplinary Tribunal (SDT) must first hold a preliminary inquiry before you can be formally charged. That inquiry must be finished no later than five (5) working days from the date the complaint was filed.",
+  "parts": [
+   {
+    "text": "Formal charge before the SDT only after a preliminary inquiry by an SDT member",
+    "sections": [
+     "fraternity-III-1"
+    ]
+   },
+   {
+    "text": "Preliminary inquiry finished within 5 working days of the complaint's filing",
+    "sections": [
+     "fraternity-III-1"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "do i have to redo the sexual harassment orientation every year": {
+  "answerable": true,
+  "answer": "No, you don't have to redo it every year: all members of the UP community must undergo an anti-sexual harassment orientation once every three years.",
+  "parts": [
+   {
+    "text": "Orientation required once every three years, not yearly",
+    "sections": [
+     "ash-30"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "i got served charges for cheating, how many days do i have to respond": {
+  "answerable": true,
+  "answer": "You must answer the charges in writing within three (3) days from the day you received them.",
+  "parts": [
+   {
+    "text": "The answer to the charges must be in writing",
+    "sections": [
+     "conduct-9"
+    ]
+   },
+   {
+    "text": "Due within three (3) days from receipt of the charges",
+    "sections": [
+     "conduct-9"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "can i get my clearance to transfer out while my discipline case is still pending": {
+  "answerable": true,
+  "answer": "No. While your disciplinary case is pending, no clearance will be issued to you unless the Unit Dean/Director or the Chairman of the Student Disciplinary Tribunal certifies that the case has been dismissed, or that you have been appropriately penalized if found guilty.",
+  "parts": [
+   {
+    "text": "No clearance is issued to a student with a pending disciplinary case",
+    "sections": [
+     "pending-cases"
+    ]
+   },
+   {
+    "text": "Exception: the Unit Dean/Director or SDT Chairman certifies the case is dismissed or the student has been appropriately penalized if found guilty",
+    "sections": [
+     "pending-cases"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "can my uncle who works as a lawyer for UP defend me in my frat case": {
+  "answerable": true,
+  "answer": "Generally, no lawyer employed by the University may defend cases before the Student Disciplinary Tribunal (SDT) in a fraternity case. The exception is when the respondent is a relative within the third degree of consanguinity or affinity, so your uncle can defend you only if your relationship falls within that degree.",
+  "parts": [
+   {
+    "text": "UP lawyer-employees may not defend cases before the SDT",
+    "sections": [
+     "fraternity-IV-3"
+    ]
+   },
+   {
+    "text": "Exception: respondent is within the third degree of consanguinity or affinity",
+    "sections": [
+     "fraternity-IV-3"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "can a up law prof be my lawyer for the harassment complaint i filed": {
+  "answerable": true,
+  "answer": "No. Under the UP Anti-Sexual Harassment Code, you as the complainant may be assisted by a counsel of your choice, but that counsel must not be connected with the University, so a UP law professor cannot act as your lawyer.",
+  "parts": [
+   {
+    "text": "Complainant may be assisted by counsel of choice",
+    "sections": [
+     "ash-14"
+    ]
+   },
+   {
+    "text": "Counsel must not be connected with the University, which rules out a UP law professor",
+    "sections": [
+     "ash-14"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "can other people look at the records of my disciplinary case": {
+  "answerable": true,
+  "answer": "Generally, no: the records of student disciplinary cases are confidential, and no one may inspect or copy them unless they have a legal right that cannot be protected or vindicated without that access. Any University official or employee who violates this confidentiality is subject to disciplinary action.",
+  "parts": [
+   {
+    "text": "Student disciplinary records are confidential",
+    "sections": [
+     "conduct-24"
+    ]
+   },
+   {
+    "text": "No one may inspect or copy them unless they have a legal right that cannot be protected without access",
+    "sections": [
+     "conduct-24"
+    ]
+   },
+   {
+    "text": "Officials or employees who violate the confidentiality face disciplinary action",
+    "sections": [
+     "conduct-24"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "if i helped cover up my friend harassing someone can i get in trouble too": {
+  "answerable": true,
+  "answer": "Yes, if your friend's harassment was sexual harassment. Under the UP Anti-Sexual Harassment Code, which applies to students, any member of the UP community who conceals or hides an act of sexual harassment is themselves liable for sexual harassment.",
+  "parts": [
+   {
+    "text": "The Anti-Sexual Harassment Code applies to students",
+    "sections": [
+     "ash-2"
+    ]
+   },
+   {
+    "text": "Anyone who conceals or hides an act of sexual harassment is liable for sexual harassment",
+    "sections": [
+     "ash-6"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "how many units can i take during midyear": {
+  "answerable": true,
+  "answer": "The normal load in the midyear term is six units. In justifiable cases, the Dean may allow you to take 9 units.",
+  "parts": [
+   {
+    "text": "Normal midyear load is six units",
+    "sections": [
+     "academic-3"
+    ]
+   },
+   {
+    "text": "Dean may allow 9 units in justifiable cases",
+    "sections": [
+     "academic-3"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "can i take a subject at another school this summer and have it credited here": {
+  "answerable": true,
+  "answer": "Yes, but only with prior approval. You need your Dean's permission to register at another school, and UP gives no credit for a course taken elsewhere unless the University Registrar, on your Dean's recommendation, expressly authorizes it in writing, naming the specific subjects. Even then, the course is subject to validation.",
+  "parts": [
+   {
+    "text": "Registering at another school requires your Dean's permission",
+    "sections": [
+     "academic-5",
+     "academic-12"
+    ]
+   },
+   {
+    "text": "No credit unless the University Registrar expressly authorizes the course on the Dean's recommendation",
+    "sections": [
+     "academic-12"
+    ]
+   },
+   {
+    "text": "The authorization must be in writing and specifically describe the subjects",
+    "sections": [
+     "academic-12"
+    ]
+   },
+   {
+    "text": "Courses taken outside UP are subject to validation",
+    "sections": [
+     "academic-12"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "i failed 9 of my 18 units this sem, am i on probation now": {
+  "answerable": true,
+  "answer": "Yes. Failing 9 of 18 units means you got grades below \"3\" in 50% of your units, which falls in the 50% to 75% range, so you will be placed on probation for the next semester. Your load will also be limited to an extent the Dean decides.",
+  "parts": [
+   {
+    "text": "Grades below 3 in 50% to 75% of units means probation",
+    "sections": [
+     "academic-23"
+    ]
+   },
+   {
+    "text": "Probation applies for the succeeding semester",
+    "sections": [
+     "academic-23"
+    ]
+   },
+   {
+    "text": "Load limited to the extent determined by the Dean",
+    "sections": [
+     "academic-23"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "i got kicked out of my college for failing grades, can i still transfer to another college in up": {
+  "answerable": true,
+  "answer": "Possibly, but it is not automatic: a student dropped from one college is not ordinarily admitted to another UP unit unless the Director of the Office of Student Affairs judges that your aptitude and interest qualify you for another field. In the meantime, you become a non-major under the Office of the University Registrar for up to one year, and you are expected to seek admission to another college during that time. Readmission also needs a favorable recommendation from the University Guidance Counselor, and if you are readmitted you will be placed on probation at the least.",
+  "parts": [
+   {
+    "text": "Dropped students not ordinarily admitted to another UP unit",
+    "sections": [
+     "academic-24"
+    ]
+   },
+   {
+    "text": "Exception if OSA Director finds aptitude and interest qualify you for another field",
+    "sections": [
+     "academic-24"
+    ]
+   },
+   {
+    "text": "Dismissed students become non-majors under the OUR for up to one year while seeking admission to another college",
+    "sections": [
+     "academic-5"
+    ]
+   },
+   {
+    "text": "Readmission requires favorable recommendation of University Guidance Counselor",
+    "sections": [
+     "academic-25"
+    ]
+   },
+   {
+    "text": "Readmission action no lighter than probation",
+    "sections": [
+     "academic-25"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "i failed every single subject this sem, does that mean im out of up for good": {
+  "answerable": true,
+  "answer": "Yes, generally: if your final grades this semester are below \"3\" in all (100%) of your academic units, you are permanently disqualified and barred from readmission to any college or school of UP. The one exception is when the faculty, on your instructors' recommendation, certifies that the grades of \"5\" came from unauthorized dropping of subjects rather than poor scholarship. Any readmission request from a permanently disqualified student is decided by the Vice Chancellor for Academic Affairs (VCAA).",
+  "parts": [
+   {
+    "text": "Grades below 3 in 100% of units means permanent bar from readmission to any college of UP",
+    "sections": [
+     "academic-25"
+    ]
+   },
+   {
+    "text": "Exception when the faculty certifies the 5s were due to unauthorized dropping, not poor scholarship",
+    "sections": [
+     "academic-25"
+    ]
+   },
+   {
+    "text": "Readmission of permanently disqualified students is handled by the VCAA",
+    "sections": [
+     "academic-7"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "im in a 4 year course, how many years max do i have to finish before they stop letting me enroll": {
+  "answerable": true,
+  "answer": "Under the Maximum Residence Rule, you must finish within 1 1/2 times the normal length of your program, which is 6 years for a 4-year Bachelor's degree. Otherwise, you will not be allowed to register further in that college. The count starts from your first enrollment in the University, and any leave of absence (LOA) is not counted.",
+  "parts": [
+   {
+    "text": "Must finish within 1 1/2 times the normal program length or you cannot register further in that college",
+    "sections": [
+     "academic-27"
+    ]
+   },
+   {
+    "text": "For a 4-year Bachelor's program, the maximum is 6 years",
+    "sections": [
+     "academic-27"
+    ]
+   },
+   {
+    "text": "Counting starts from first enrollment in the University",
+    "sections": [
+     "academic-27"
+    ]
+   },
+   {
+    "text": "LOA is not counted toward the limit",
+    "sections": [
+     "academic-27"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "i need emergency money for a hospital bill, can i borrow from the school": {
+  "answerable": true,
+  "answer": "Yes, you can apply for the Student Health and Related Emergency (SHARE) Loan, which is open to all bonafide students for P1,500 to P5,000, with approval based on your needs as assessed by the Scholarship and Financial Assistance Unit (SFAU). You need a co-debtor who is regular permanent University personnel. You have one semester to repay, with a 1% service fee per semester, in partial or full payments.",
+  "parts": [
+   {
+    "text": "SHARE Loan open to all bonafide students",
+    "sections": [
+     "support-4"
+    ]
+   },
+   {
+    "text": "Loan amount P1,500 to P5,000",
+    "sections": [
+     "support-4"
+    ]
+   },
+   {
+    "text": "Approval based on needs assessed by SFAU",
+    "sections": [
+     "support-4"
+    ]
+   },
+   {
+    "text": "Need a co-debtor who is regular permanent University personnel",
+    "sections": [
+     "support-4"
+    ]
+   },
+   {
+    "text": "One semester to repay with 1% service fee per semester, partial or full payment",
+    "sections": [
+     "support-4"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "i need a big knife for my fish lab class, am i allowed to bring it on campus": {
+  "answerable": true,
+  "answer": "Carrying a knife with a blade longer than 2\u00bd inches on University premises is normally a disciplinary offense. The rule does not apply if you have the knife in connection with your studies, like your fish lab, and you have a permit from the dean or director of your college or school. So you may bring it, but only once you have that permit.",
+  "parts": [
+   {
+    "text": "Knives with blades longer than 2\u00bd inches are prohibited on University premises",
+    "sections": [
+     "conduct-2"
+    ]
+   },
+   {
+    "text": "Exception applies when the knife is possessed in connection with studies",
+    "sections": [
+     "conduct-2"
+    ]
+   },
+   {
+    "text": "A permit from the dean or director of the college or school is required",
+    "sections": [
+     "conduct-2"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "my college has its own conduct rules different from up's, are they allowed to do that": {
+  "answerable": true,
+  "answer": "Yes. A Dean or Director may issue conduct and discipline rules that apply specifically to their college or unit, but only after consulting the Faculty Student Relations Committee. These rules need the written approval of the President or Chancellor and must follow the rules on circularization and date of effectivity.",
+  "parts": [
+   {
+    "text": "Deans or Directors may promulgate conduct and discipline rules specific to their unit",
+    "sections": [
+     "conduct-3"
+    ]
+   },
+   {
+    "text": "Only after consultation with the Faculty Student Relations Committee",
+    "sections": [
+     "conduct-3"
+    ]
+   },
+   {
+    "text": "Subject to written approval of the President or Chancellor",
+    "sections": [
+     "conduct-3"
+    ]
+   },
+   {
+    "text": "Subject to rules on circularization and date of effectivity",
+    "sections": [
+     "conduct-3"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "i got charged with something, can i just explain my side in person or do i have to write it": {
+  "answerable": true,
+  "answer": "You have to answer the charges in writing within three (3) days of receiving them; a written answer is required. After that, a formal hearing is held, and there you may defend yourself personally or through a counsel or representative of your choice.",
+  "parts": [
+   {
+    "text": "Must answer the charges in writing",
+    "sections": [
+     "conduct-9"
+    ]
+   },
+   {
+    "text": "Answer due within three days of receiving the charges",
+    "sections": [
+     "conduct-9"
+    ]
+   },
+   {
+    "text": "A formal hearing is then held",
+    "sections": [
+     "conduct-9",
+     "conduct-10"
+    ]
+   },
+   {
+    "text": "At the hearing you may defend yourself personally",
+    "sections": [
+     "conduct-22"
+    ]
+   },
+   {
+    "text": "You may also defend through counsel or a representative",
+    "sections": [
+     "conduct-22",
+     "rights"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "how many days before my disciplinary hearing should they tell me the date": {
+  "answerable": true,
+  "answer": "You must be notified of the date set for your hearing at least two (2) days before the hearing.",
+  "parts": [
+   {
+    "text": "Notice of hearing date at least two days before the hearing",
+    "sections": [
+     "conduct-12"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "the dean gave me a 2 week suspension, when does it actually kick in": {
+  "answerable": true,
+  "answer": "A Dean's two-week suspension becomes final and executory 15 days after you receive the decision. If you file a motion for reconsideration within 5 days of receiving it, the suspension instead becomes final 15 days after you receive the action on that motion. If the suspension becomes final within 30 days before a final examination, it takes effect in the next semester, unless you are graduating, in which case it takes effect immediately.",
+  "parts": [
+   {
+    "text": "Final and executory 15 days after receipt of the Dean's decision",
+    "sections": [
+     "conduct-18"
+    ]
+   },
+   {
+    "text": "If a motion for reconsideration is filed within 5 days, final 15 days after receipt of action on the motion",
+    "sections": [
+     "conduct-18"
+    ]
+   },
+   {
+    "text": "If final within 30 days before a final exam, takes effect the next semester",
+    "sections": [
+     "conduct-23"
+    ]
+   },
+   {
+    "text": "Exception: takes effect immediately if the student is graduating",
+    "sections": [
+     "conduct-23"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "i got suspended for a year, can they make my penalty worse when they review it": {
+  "answerable": true,
+  "answer": "Yes. Because your penalty is a suspension of one year, your case is automatically reviewed by the Executive Committee. The Executive Committee can affirm, reverse, decrease or increase the penalty.",
+  "parts": [
+   {
+    "text": "Suspension of one year or more is automatically reviewed and decided by the Executive Committee",
+    "sections": [
+     "conduct-20"
+    ]
+   },
+   {
+    "text": "The Executive Committee may affirm, reverse, decrease or increase the penalty under review",
+    "sections": [
+     "conduct-20"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "if i get caught cheating can i still graduate cum laude": {
+  "answerable": true,
+  "answer": "No, not if you are found guilty. Students found guilty of cheating or dishonesty are barred from graduating with honors, including cum laude, even if their weighted average meets the honors requirement.",
+  "parts": [
+   {
+    "text": "Students found guilty of cheating are barred from graduating with honors",
+    "sections": [
+     "conduct-25"
+    ]
+   },
+   {
+    "text": "This applies even if their weighted average meets the honors requirement",
+    "sections": [
+     "conduct-25"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "i caused a commotion at a university-wide event, can student affairs punish me right away": {
+  "answerable": true,
+  "answer": "Yes. Creating disorder, tumult or serious disturbance is misconduct, and the Vice Chancellor for Student Affairs may act on it summarily, including misconduct during an official University-sponsored function. You must be summoned, told the charge, and given a chance to present your side; the written decision then takes effect right away, with a penalty of no more than 15 class days' suspension, or up to 30 days' immediate suspension if the incident was a tumultuous affray.",
+  "parts": [
+   {
+    "text": "Creating disorder, tumult or serious disturbance is misconduct",
+    "sections": [
+     "conduct-2"
+    ]
+   },
+   {
+    "text": "Vice Chancellor for Student Affairs may proceed summarily for disturbance or misconduct at a University-sponsored function",
+    "sections": [
+     "conduct-26"
+    ]
+   },
+   {
+    "text": "Student is summoned, informed of the charge, and allowed to present their side",
+    "sections": [
+     "conduct-26"
+    ]
+   },
+   {
+    "text": "Written summary decision is final and executory upon issuance",
+    "sections": [
+     "conduct-26"
+    ]
+   },
+   {
+    "text": "Summary penalty is at most 15 class days' suspension",
+    "sections": [
+     "conduct-26"
+    ]
+   },
+   {
+    "text": "For a tumultuous affray, the UPV student affairs official may suspend for up to 30 days, effective immediately",
+    "sections": [
+     "special-power"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "they just changed the student discipline rules, when do the new ones start applying": {
+  "answerable": true,
+  "answer": "Amendments to the student discipline rules must be circularized within 10 days after approval, and they take effect 15 days after circularization. The exception is when a specific effectivity date is set, but that date can never fall within 5 days after approval.",
+  "parts": [
+   {
+    "text": "Amendments circularized within 10 days after approval",
+    "sections": [
+     "conduct-28"
+    ]
+   },
+   {
+    "text": "Amendments take effect 15 days after circularization",
+    "sections": [
+     "conduct-28"
+    ]
+   },
+   {
+    "text": "Unless a specific date is set, which cannot be within 5 days after approval",
+    "sections": [
+     "conduct-28"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "i reported a guy for harassment and now his friends keep threatening me, can they be punished": {
+  "answerable": true,
+  "answer": "Yes, if your report was about sexual harassment. Under the UP Anti-Sexual Harassment Code, retaliation in any form against anyone directly or indirectly involved in an incident report or case is a ground for disciplinary action. You can also apply to the Chancellor for a Protection Order, which is meant to prevent retaliatory acts against the complainant.",
+  "parts": [
+   {
+    "text": "Retaliation in any form against persons involved in a sexual harassment report is a ground for disciplinary action",
+    "sections": [
+     "ash-2"
+    ]
+   },
+   {
+    "text": "The complainant can apply to the Chancellor for a Protection Order to prevent retaliatory acts",
+    "sections": [
+     "ash-19"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "a classmate keeps sending me dirty messages on messenger, does that count as sexual harassment": {
+  "answerable": true,
+  "answer": "Yes, if the messages are unwanted. Sexual harassment under the UP Code includes unwelcome behavior of a sexual nature, whether done verbally or visually, with or without information and communication technology, and it covers student-student relations. Sending smutty remarks that cause you discomfort or offense, or giving persistent unwanted attention with sexual overtones, is classified as a light offense.",
+  "parts": [
+   {
+    "text": "Sexual harassment is unwanted, unwelcome behavior of a sexual nature",
+    "sections": [
+     "ash-5"
+    ]
+   },
+   {
+    "text": "It can be committed verbally or visually, with or without information and communication technology",
+    "sections": [
+     "ash-5"
+    ]
+   },
+   {
+    "text": "It covers student-student relations",
+    "sections": [
+     "ash-5"
+    ]
+   },
+   {
+    "text": "Communicating smutty remarks that cause discomfort or offense is a light offense",
+    "sections": [
+     "ash-7"
+    ]
+   },
+   {
+    "text": "Persistent unwanted attention with sexual overtones is a light offense",
+    "sections": [
+     "ash-7"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "i was harassed but i dont want a formal case, is there another way to handle it": {
+  "answerable": true,
+  "answer": "Yes. Besides the formal disciplinary case, the University offers an informal procedure for sexual harassment, which can include alternative dispute resolution (ADR), corrective measures, and support services such as counseling, information, an administrative protection order, and temporary shelter. ADR means mediation or conciliation, always done with the help of the Office of Anti-Sexual Harassment (OASH), and it is allowed only if this is the first complaint against the person, the offense is light, and the case is peer-to-peer.",
+  "parts": [
+   {
+    "text": "University provides both informal and formal procedures",
+    "sections": [
+     "ash-11"
+    ]
+   },
+   {
+    "text": "Informal procedure may include ADR and corrective measures",
+    "sections": [
+     "ash-11"
+    ]
+   },
+   {
+    "text": "Support services such as counseling and temporary shelter are available in the informal procedure",
+    "sections": [
+     "ash-11",
+     "ash-13"
+    ]
+   },
+   {
+    "text": "Informal procedure may include an administrative protection order and providing information",
+    "sections": [
+     "ash-11"
+    ]
+   },
+   {
+    "text": "ADR means mediation or conciliation",
+    "sections": [
+     "ash-4",
+     "ash-12"
+    ]
+   },
+   {
+    "text": "ADR only if first complaint, light offense, and peer-to-peer",
+    "sections": [
+     "ash-12"
+    ]
+   },
+   {
+    "text": "ADR always done with OASH assistance",
+    "sections": [
+     "ash-12"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "my friend was harassed by a classmate, can i report it for her": {
+  "answerable": true,
+  "answer": "Yes. Sexual harassment may be reported to the Office of Anti-Sexual Harassment (OASH) by the aggrieved party or by any person acting for her. You can report orally or in writing: a written report must be signed and notarized, and an oral report is written down by OASH on an intake form for you to sign.",
+  "parts": [
+   {
+    "text": "Any person may report on behalf of the aggrieved party",
+    "sections": [
+     "ash-16",
+     "ash-4"
+    ]
+   },
+   {
+    "text": "The report goes to the OASH",
+    "sections": [
+     "ash-16",
+     "ash-15",
+     "ash-25"
+    ]
+   },
+   {
+    "text": "Can be reported orally or in writing; a written report must be signed and notarized",
+    "sections": [
+     "ash-16"
+    ]
+   },
+   {
+    "text": "Oral reports are put in writing by OASH on an intake form and signed by the person reporting",
+    "sections": [
+     "ash-16"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "im already president of one org, can i be president of another one too": {
+  "answerable": true,
+  "answer": "No, at least not in the same semester. A student may hold the position of President (or its equivalent) in only one organization within any given semester.",
+  "parts": [
+   {
+    "text": "A student may be President (or equivalent) of only one organization per semester",
+    "sections": [
+     "org-guidelines"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "our org is planning an off campus trip, how early do we need to file for it": {
+  "answerable": true,
+  "answer": "For an off-campus activity, your org needs to file its application, along with a request letter to the Chancellor, at least ten (10) working days before the activity. The application must include the complete set of requirements.",
+  "parts": [
+   {
+    "text": "Off-campus activities and the request letter to the Chancellor must be filed at least 10 working days before",
+    "sections": [
+     "soa-policies"
+    ]
+   },
+   {
+    "text": "Off-campus activities require submission of complete requirements",
+    "sections": [
+     "soa-policies"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "our org is doing a webinar, what papers do we need to submit to get it approved": {
+  "answerable": true,
+  "answer": "For a webinar (an online activity), your org needs to submit a request letter, a signed Conforme of your Faculty Adviser, and details of the activity such as the activity flow and speakers. You also need to submit the Zoom or social media page links, any publicity materials, and a Letter of Partnership if you have a partner.",
+  "parts": [
+   {
+    "text": "Request letter",
+    "sections": [
+     "soa-requirements"
+    ]
+   },
+   {
+    "text": "Signed Conforme of the Faculty Adviser",
+    "sections": [
+     "soa-requirements",
+     "soa-policies"
+    ]
+   },
+   {
+    "text": "Details of the activity such as flow and speakers",
+    "sections": [
+     "soa-requirements"
+    ]
+   },
+   {
+    "text": "Zoom/social media page links",
+    "sections": [
+     "soa-requirements",
+     "soa-policies"
+    ]
+   },
+   {
+    "text": "Publicity materials, if any",
+    "sections": [
+     "soa-requirements",
+     "soa-policies"
+    ]
+   },
+   {
+    "text": "Letter of Partnership, if applicable",
+    "sections": [
+     "soa-requirements"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "im a 2nd year but only have 27 units, can i join a frat yet": {
+  "answerable": true,
+  "answer": "Not yet. Even as a 2nd year, you count as a college freshman because you have earned no more than 30 units of academic credit, and freshmen are absolutely banned from joining any fraternity or sorority.",
+  "parts": [
+   {
+    "text": "A student with no more than 30 units earned counts as a college freshman.",
+    "sections": [
+     "fraternity-I-1"
+    ]
+   },
+   {
+    "text": "Freshmen are absolutely banned from joining any fraternity or sorority.",
+    "sections": [
+     "org-guidelines"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "im a frat officer, if one of our alumni members beats someone up can i get suspended too": {
+  "answerable": true,
+  "answer": "Yes. If an alumni member (someone who is not a student of the University) physically attacks any person in connection with a fraternity-related matter, all officers of the fraternity, including you, shall be suspended for at least one (1) year.",
+  "parts": [
+   {
+    "text": "The prohibited act is physically attacking any person in connection with a fraternity-related matter.",
+    "sections": [
+     "fraternity-I-1"
+    ]
+   },
+   {
+    "text": "If a member who is not a student commits a prohibited act, all fraternity officers are suspended.",
+    "sections": [
+     "fraternity-I-2"
+    ]
+   },
+   {
+    "text": "The suspension is for at least one (1) year.",
+    "sections": [
+     "fraternity-I-2"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "for my frat case will any students be on the panel judging me": {
+  "answerable": true,
+  "answer": "Yes. Fraternity-related cases go to the Student Disciplinary Tribunal, which for each such case includes one student juror (along with one parent juror) drawn by the Dean of Students or the Vice-Chancellor for Student Affairs from a list of possible jurors. The student juror cannot be your relative, your classmate this semester or last semester, or a co-member of your fraternity or organization.",
+  "parts": [
+   {
+    "text": "Student Disciplinary Tribunal has jurisdiction over fraternity cases",
+    "sections": [
+     "fraternity-II-3"
+    ]
+   },
+   {
+    "text": "Tribunal includes a student juror and a parent juror",
+    "sections": [
+     "fraternity-IV-4",
+     "fraternity-II-1"
+    ]
+   },
+   {
+    "text": "Jurors drawn by Dean of Students or VCSA from a list",
+    "sections": [
+     "fraternity-IV-4"
+    ]
+   },
+   {
+    "text": "Student juror cannot be a relative, recent classmate, or co-member of your organization",
+    "sections": [
+     "fraternity-IV-4"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "my blockmate got picked as a student juror for my frat case, is that allowed": {
+  "answerable": true,
+  "answer": "No. In fraternity cases, a student who is the respondent's classmate in the current or immediately preceding semester is not allowed to serve as a student juror on the Student Disciplinary Tribunal. A blockmate you share classes with this semester or last semester would be disqualified.",
+  "parts": [
+   {
+    "text": "A classmate of the respondent in the current or immediately preceding semester may not serve as a Student Disciplinary Tribunal member in a fraternity case",
+    "sections": [
+     "fraternity-IV-4"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "im our org secretary, when do we have to submit our member list with pictures": {
+  "answerable": true,
+  "answer": "Your organization must submit the list of all officers and members, with their recent pictures, within fifteen (15) days from the start of every academic year to the Office of the Vice-Chancellor for Student Affairs (or its equivalent office). Any change to the list must be reported to that office within one (1) week.",
+  "parts": [
+   {
+    "text": "Submit within 15 days from the start of every academic year",
+    "sections": [
+     "fraternity-VI-5"
+    ]
+   },
+   {
+    "text": "Submit to the Office of the Vice-Chancellor for Student Affairs or its equivalent",
+    "sections": [
+     "fraternity-VI-5"
+    ]
+   },
+   {
+    "text": "Report any change within one week",
+    "sections": [
+     "fraternity-VI-5"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "the dean caught me in a frat brawl and suspended me on the spot, how long can that last": {
+  "answerable": true,
+  "answer": "A Dean who catches you in the act of fraternity-related misconduct, such as a brawl, can preventively suspend you on the spot. That suspension can last no more than thirty (30) calendar days. The Dean uses this power when the act happens in the premises of your own college.",
+  "parts": [
+   {
+    "text": "Dean may preventively suspend a student caught in the act of frat misconduct in the Dean's presence",
+    "sections": [
+     "fraternity-VII-3"
+    ]
+   },
+   {
+    "text": "Suspension cannot exceed 30 calendar days",
+    "sections": [
+     "fraternity-VII-3"
+    ]
+   },
+   {
+    "text": "Dean exercises this power when the act happens in the premises of the student's own college",
+    "sections": [
+     "fraternity-VII-3"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "how far ahead do we need to notify the school before our org initiation": {
+  "answerable": true,
+  "answer": "You must submit a written notice of your initiation to the Office of Student Activities (OSA) at least seven days before it takes place. The current SOA policies specify at least seven working days.",
+  "parts": [
+   {
+    "text": "Notice is due at least seven days before the initiation",
+    "sections": [
+     "soa-policies",
+     "hazing-3",
+     "hazing-nota-bene"
+    ]
+   },
+   {
+    "text": "The seven days are counted as working days under current SOA policy",
+    "sections": [
+     "soa-policies"
+    ]
+   },
+   {
+    "text": "The notice must be in writing",
+    "sections": [
+     "hazing-3",
+     "hazing-nota-bene"
+    ]
+   },
+   {
+    "text": "Submit it to the Office of Student Activities (OSA)",
+    "sections": [
+     "soa-policies",
+     "hazing-3"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "can we hold our org initiation at a beach resort outside campus": {
+  "answerable": true,
+  "answer": "No. Initiation activities must be held only in a place within the UP Visayas campus that the Vice Chancellor for Student Affairs designates, so a beach resort outside campus is not allowed. Officers who hold initiation rites somewhere other than the designated place face suspension of six months for a first offense and one year for later offenses.",
+  "parts": [
+   {
+    "text": "Initiation must be held in a designated area within the UP Visayas campus",
+    "sections": [
+     "hazing-4",
+     "hazing-7"
+    ]
+   },
+   {
+    "text": "The Vice Chancellor for Student Affairs designates the place",
+    "sections": [
+     "hazing-7"
+    ]
+   },
+   {
+    "text": "Initiation in a place other than the designated one: suspension of 6 months for a first offense, 1 year for later offenses",
+    "sections": [
+     "hazing-10"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "we sent our initiation notice to osa, how long before they reply": {
+  "answerable": true,
+  "answer": "The OSA Coordinator and the Vice Chancellor for Student Affairs must act on your initiation notice within three (3) working days after receiving it. If the notice is sufficient, the Coordinator will inform your organization; if it is defective, they will tell you what to correct.",
+  "parts": [
+   {
+    "text": "OSA Coordinator and VCSA act within 3 working days after receipt",
+    "sections": [
+     "hazing-5"
+    ]
+   },
+   {
+    "text": "If sufficient, the organization is informed",
+    "sections": [
+     "hazing-5"
+    ]
+   },
+   {
+    "text": "If defective, the organization is told the defects to correct",
+    "sections": [
+     "hazing-5"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "does our org adviser have to be there during our initiation": {
+  "answerable": true,
+  "answer": "Yes. The Vice Chancellor for Student Affairs assigns your organization's adviser and co-adviser as school representatives, and they must be present during the initiation activities. Their duty there is to prevent any physical harm to recruits, neophytes, or applicants.",
+  "parts": [
+   {
+    "text": "Adviser and co-adviser must be present during initiation",
+    "sections": [
+     "hazing-8"
+    ]
+   },
+   {
+    "text": "Vice Chancellor for Student Affairs assigns them as school representatives",
+    "sections": [
+     "hazing-8"
+    ]
+   },
+   {
+    "text": "Their duty is to prevent physical harm to recruits",
+    "sections": [
+     "hazing-8"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "i was at our org initiation but didnt hit anyone, can i still get in trouble for the hazing": {
+  "answerable": true,
+  "answer": "Yes. Under the rules implementing the Anti-Hazing Law, any student who was present at the hazing but did nothing to prevent it is liable as a principal, even without hitting anyone. Being present during the hazing is itself prima facie evidence that you took part, unless you did something to prevent it.",
+  "parts": [
+   {
+    "text": "Students present who did nothing to prevent the hazing are liable as principals",
+    "sections": [
+     "hazing-9"
+    ]
+   },
+   {
+    "text": "Presence during hazing is prima facie evidence of participation unless you acted to prevent it",
+    "sections": [
+     "hazing-9"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "im an org officer and we held our initiation without notifying osa, how long could i get suspended": {
+  "answerable": true,
+  "answer": "As an officer, holding initiation rites without submitting the required notice to OSA carries a suspension of six (6) months for a first offense. For a second or later offense, the suspension is one (1) year.",
+  "parts": [
+   {
+    "text": "Officers who conduct initiation without the required notice: six-month suspension for a first offense",
+    "sections": [
+     "hazing-10"
+    ]
+   },
+   {
+    "text": "One-year suspension for a second or later offense",
+    "sections": [
+     "hazing-10"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "our adviser saw the hazing at our initiation and didnt stop it, can they get in trouble": {
+  "answerable": true,
+  "answer": "Yes. An adviser who is assigned as school representative at the initiation has the duty to prevent any physical harm to recruits, neophytes, or applicants, and one who fails to take any action to prevent hazing is liable for gross neglect of duty. Under the new Anti-Hazing law (RA 11053), the adviser is also presumed to have consented when an unlawful act is committed during the initiation.",
+  "parts": [
+   {
+    "text": "Adviser as school representative has duty to prevent physical harm during initiation",
+    "sections": [
+     "hazing-8"
+    ]
+   },
+   {
+    "text": "Adviser who fails to prevent hazing is liable for gross neglect of duty",
+    "sections": [
+     "hazing-12"
+    ]
+   },
+   {
+    "text": "Under RA 11053 adviser is presumed to consent when an unlawful act is committed during initiation",
+    "sections": [
+     "hazing-nota-bene"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "got a 6 month suspension in my frat case, do i still serve it while my appeal is pending": {
+  "answerable": true,
+  "answer": "Yes. In a fraternity case, a Student Disciplinary Tribunal decision imposing a suspension of one year or less, such as your 6 months, is final and executory even while an appeal is pending. A suspension takes effect immediately once the decision is final, so you serve it during your appeal.",
+  "parts": [
+   {
+    "text": "SDT suspension of not more than one year is final and executory even pending appeal",
+    "sections": [
+     "fraternity-V-2"
+    ]
+   },
+   {
+    "text": "Suspension takes effect immediately upon finality of the decision",
+    "sections": [
+     "fraternity-I-3"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "my old school still hasnt released my credentials, how long can i stay enrolled without them": {
+  "answerable": true,
+  "answer": "With incomplete entrance credentials you are given provisional admission for only up to one year. Because the delay is beyond your control, this can be extended past one year on a case-to-case basis, but you must provide proof that you are processing your credentials from your previous school.",
+  "parts": [
+   {
+    "text": "Provisional admission lasts up to one year",
+    "sections": [
+     "academic-6"
+    ]
+   },
+   {
+    "text": "Can be extended beyond one year case-to-case, especially for reasons beyond the student's control",
+    "sections": [
+     "academic-6"
+    ]
+   },
+   {
+    "text": "Must provide proof you are processing credentials from previous school",
+    "sections": [
+     "academic-6"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "i have a discipline case going to the tribunal, who actually sits on it": {
+  "answerable": true,
+  "answer": "The Student Disciplinary Tribunal has a chairman who is a member of the Integrated Bar of the Philippines and two members appointed for one year from the University's faculty and staff. As the respondent, you may ask for two students to sit with the tribunal on your case, and the Dean of Students will designate them.",
+  "parts": [
+   {
+    "text": "Chairman who is a member of the Integrated Bar of the Philippines",
+    "sections": [
+     "conduct-4",
+     "fraternity-II-1"
+    ]
+   },
+   {
+    "text": "Two members appointed for one year from faculty and staff",
+    "sections": [
+     "conduct-4",
+     "fraternity-II-1"
+    ]
+   },
+   {
+    "text": "Respondent may request two students to sit with the tribunal",
+    "sections": [
+     "conduct-4"
+    ]
+   },
+   {
+    "text": "Dean of Students designates the student members when requested",
+    "sections": [
+     "conduct-4"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "if someone files a complaint against me at school will my parents be told": {
+  "answerable": true,
+  "answer": "Your parents are told if the complaint leads to formal charges. The tribunal or the Dean first checks whether the complaint is sufficient to warrant formal investigation, and if it is, formal charges are served on you and your parents or guardians receive a copy. Any disciplinary action taken against you will also be reported to your parents or guardians.",
+  "parts": [
+   {
+    "text": "The tribunal or Dean first checks whether the complaint is sufficient to warrant formal investigation",
+    "sections": [
+     "conduct-8"
+    ]
+   },
+   {
+    "text": "If it is sufficient, formal charges are served and your parents or guardians get a copy",
+    "sections": [
+     "conduct-8"
+    ]
+   },
+   {
+    "text": "Any disciplinary action taken against you is reported to your parents or guardians",
+    "sections": [
+     "conduct-25"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "i left up and studied at another school for a while, can i just come back": {
+  "answerable": true,
+  "answer": "No, you can't just come back. Former students who attended another institution after leaving UP are treated as transferees and must qualify on the same basis as new transfer students, so your admission depends on the rules of the campus, college, and department offering the program you want. As a rejoining student, you should first request readmission from the Dean of the college where you were last enrolled.",
+  "parts": [
+   {
+    "text": "Former students who attended another school must qualify as transfer students (treated as transferees)",
+    "sections": [
+     "academic-7",
+     "academic-5"
+    ]
+   },
+   {
+    "text": "Transferee admission is subject to the rules of the CU, college, and department offering the preferred program",
+    "sections": [
+     "academic-5"
+    ]
+   },
+   {
+    "text": "Rejoining students first request readmission from the Dean of the college where last enrolled",
+    "sections": [
+     "academic-7"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "the tribunal expelled me, who do i go to if i want to appeal": {
+  "answerable": true,
+  "answer": "A Tribunal decision to expel you does not become final at the Tribunal level. You may file an appeal with the President or the Chancellor within ten (10) days, not counting Sundays and official holidays.",
+  "parts": [
+   {
+    "text": "Tribunal expulsion decision is not final at the Tribunal",
+    "sections": [
+     "conduct-18"
+    ]
+   },
+   {
+    "text": "Appeal to the President or the Chancellor",
+    "sections": [
+     "conduct-19"
+    ]
+   },
+   {
+    "text": "File within 10 days, excluding Sundays and official holidays",
+    "sections": [
+     "conduct-19"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "im a student mom, is there a daycare on campus for my 4 year old": {
+  "answerable": true,
+  "answer": "Yes. The Balay-Balay Child Minding Center takes 3- to 5-year-old children, so your 4-year-old is in range, and it has centers on the UPV Iloilo City and Miagao campuses. The handbook describes it as serving working parents and does not say whether students can enroll their children, so contact the center at bbcmc.upvisayas@up.edu.ph to check.",
+  "parts": [
+   {
+    "text": "Balay-Balay Child Minding Center exists",
+    "sections": [
+     "support-9"
+    ]
+   },
+   {
+    "text": "For children aged 3 to 5",
+    "sections": [
+     "support-9"
+    ]
+   },
+   {
+    "text": "Located at Iloilo City and Miagao campuses",
+    "sections": [
+     "support-9"
+    ]
+   },
+   {
+    "text": "Described as serving working parents",
+    "sections": [
+     "support-9"
+    ]
+   },
+   {
+    "text": "Contact: bbcmc.upvisayas@up.edu.ph",
+    "sections": [
+     "support-9"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "classes started 2 weeks ago, can i still add a new subject": {
+  "answerable": true,
+  "answer": "Generally no: adding a new subject is not allowed once one week of regular class meetings has been held, and two weeks have already passed. The only exception is if the Dean permits your registration on the basis of your scholastic record.",
+  "parts": [
+   {
+    "text": "No new subject may be taken after one week of regular class meetings",
+    "sections": [
+     "academic-11",
+     "academic-14"
+    ]
+   },
+   {
+    "text": "Exception: the Dean may permit registration based on the student's scholastic record",
+    "sections": [
+     "academic-11"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "only some of the tribunal members showed up for my frat hearing, can it still go on": {
+  "answerable": true,
+  "answer": "Yes, as long as at least a majority of the Student Disciplinary Tribunal's members are present, since that makes a quorum for it to conduct formal investigations of fraternity-related cases. The student juror and parent juror appointed to your case count toward that quorum.",
+  "parts": [
+   {
+    "text": "Hearing can proceed if at least a majority of SDT members are present (quorum)",
+    "sections": [
+     "fraternity-II-2"
+    ]
+   },
+   {
+    "text": "Appointed student and parent jurors count toward the quorum",
+    "sections": [
+     "fraternity-IV-4"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "on top of my harassment penalty can they also make me go to counseling or a seminar": {
+  "answerable": true,
+  "answer": "Yes. On top of the corrective measure for sexual harassment, and regardless of how many times the offense was committed, you may also be required to undergo counseling and to attend relevant trainings, seminars, or lectures, such as gender sensitivity training. These additional measures are served within the period of your main corrective measure.",
+  "parts": [
+   {
+    "text": "Additional measures may be imposed on top of the corrective measure, regardless of the number of offenses",
+    "sections": [
+     "ash-23"
+    ]
+   },
+   {
+    "text": "Counseling may be required",
+    "sections": [
+     "ash-23"
+    ]
+   },
+   {
+    "text": "Attendance in trainings, seminars, or lectures (e.g., gender sensitivity training) may be required",
+    "sections": [
+     "ash-23"
+    ]
+   },
+   {
+    "text": "Imposed within the period of service of the corrective measure",
+    "sections": [
+     "ash-23"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "im transferring out of up, do my parents need to sign anything": {
+  "answerable": true,
+  "answer": "Yes. To leave the University with honorable dismissal, you must submit a written petition to the University Registrar, and it has to be signed by your parent or guardian.",
+  "parts": [
+   {
+    "text": "Written petition to leave goes to the University Registrar",
+    "sections": [
+     "academic-28"
+    ]
+   },
+   {
+    "text": "The petition must be signed by the parent or guardian",
+    "sections": [
+     "academic-28"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "the chancellor upheld my 2 year suspension, is there anyone higher i can still appeal to": {
+  "answerable": true,
+  "answer": "Yes. Because your suspension is longer than one academic year, the Board of Regents may review the Chancellor's decision on appeal. Any suspension of one year or more is also automatically reviewed by the Executive Committee, whose decision becomes final 15 days after you receive it unless an appeal is made to, and given due course by, the Board of Regents; after the university's higher authorities, you also have the right to go to the courts.",
+  "parts": [
+   {
+    "text": "Board of Regents may review on appeal Chancellor's decisions imposing suspension of more than one academic year",
+    "sections": [
+     "conduct-21"
+    ]
+   },
+   {
+    "text": "Executive Committee automatically reviews suspensions of one year or more",
+    "sections": [
+     "conduct-20"
+    ]
+   },
+   {
+    "text": "Executive Committee decision is final 15 days after receipt unless appealed to and given due course by the Board of Regents",
+    "sections": [
+     "conduct-20"
+    ]
+   },
+   {
+    "text": "Right to appeal to higher authorities where allowed, and thereafter to the courts",
+    "sections": [
+     "rights"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "a canteen worker on campus keeps catcalling me, do up harassment rules cover him": {
+  "answerable": true,
+  "answer": "Yes. Catcalling counts as sexual harassment under the Code: it covers offensive remarks of a sexual nature made verbally inside UP premises, and sexist remarks or persistent unwanted attention with sexual overtones are listed as offenses. You can report him to the OASH even if he is not a UP member, and the case proceeds under the terms of his engagement or contract with the University; contracts with concessionaires include an anti-sexual harassment protocol.",
+  "parts": [
+   {
+    "text": "Unwanted offensive remarks of a sexual nature, made verbally, are sexual harassment",
+    "sections": [
+     "ash-5"
+    ]
+   },
+   {
+    "text": "Sexual harassment covers acts committed inside UP premises",
+    "sections": [
+     "ash-5"
+    ]
+   },
+   {
+    "text": "Sexist remarks and persistent unwanted attention with sexual overtones are listed offenses",
+    "sections": [
+     "ash-7"
+    ]
+   },
+   {
+    "text": "A UP member's report against a non-member is handled by the OASH in the same way",
+    "sections": [
+     "ash-16"
+    ]
+   },
+   {
+    "text": "The case proceeds under the terms of his engagement or contract with the University",
+    "sections": [
+     "ash-16",
+     "ash-22"
+    ]
+   },
+   {
+    "text": "Contracts with concessionaires include an anti-sexual harassment protocol",
+    "sections": [
+     "ash-29"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "i have a harassment hearing coming up, is it gonna be like a court trial": {
+  "answerable": true,
+  "answer": "No. Under the UP Anti-Sexual Harassment Code, the hearing is not a trial-type hearing; it is summary in nature, and the Hearing Committee is not bound by technical rules of evidence. You and any witnesses submit affidavits and answer the committee's clarifying questions, and you may bring a lawyer not connected with the University, but the lawyer can only advise you.",
+  "parts": [
+   {
+    "text": "The hearing is not a trial-type hearing",
+    "sections": [
+     "ash-4"
+    ]
+   },
+   {
+    "text": "The hearing is summary in nature",
+    "sections": [
+     "ash-21",
+     "ash-11"
+    ]
+   },
+   {
+    "text": "Not bound by technical rules of evidence",
+    "sections": [
+     "ash-21"
+    ]
+   },
+   {
+    "text": "Parties and witnesses submit affidavits subject to clarificatory questions by the committee",
+    "sections": [
+     "ash-21"
+    ]
+   },
+   {
+    "text": "You may be assisted by a counsel not connected with the University, whose role is limited to advice",
+    "sections": [
+     "ash-14"
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "my harassment hearing is on my exam day, can i ask to move it": {
+  "answerable": true,
+  "answer": "No. If your hearing is before the ASH Hearing Committee under the UP Anti-Sexual Harassment Code, requests to postpone or cancel hearings are prohibited, so you cannot ask to move it because of your exam.",
+  "parts": [
+   {
+    "text": "Requests to postpone or cancel hearings before the ASH Hearing Committee are prohibited",
+    "sections": [
+     "ash-21"
+    ]
+   }
+  ],
+  "note": ""
+ }
+}

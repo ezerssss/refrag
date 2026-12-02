@@ -764,3 +764,110 @@
   - Answers: 85,375 and 45,630 input, 5,686 and 3,489 output. About $0.46 and $0.25.
   - The two batches about $3.68. The task in all about $14.05.
 - The check page: the 79 questions are on it. The cards were made simpler at Ezra's request (Nov 29): a card shows the question, the answer, a yellow box only for parts stated in more than one section, the needed sections folded with their quotes and text, and the buttons. The list of all parts and the other sections the reader flagged is in one fold at the bottom. The page opens on the multi-hop questions. `answers2` was still empty after the last publish, so no answer was lost.
+
+## T5c. Test questions, third round (2026-12-02, Ezra's check of the candidates still to come)
+- What this session saw of the graph: I read this file first, so I know which links the program found. That played no part here. The reference questions come from the answer key only, and no search was run. I did not open `outputs/references/`, `outputs/retrieval.csv`, `outputs/baseline.csv` or `outputs/results/`.
+
+### Done so far
+- Round 2 kept: `candidates.csv`, `answer_parts.csv` and `section_pass.csv` copied to `round2_...`. Also moved, so this round starts clean: `questions.csv`, `dropped.csv` and `answers.json` to `round2_...`, and `section_answers/` to `section_answers_round2/`. The store collection `answers2` (79 documents: 33 keep, 2 fix, 44 drop) is copied to `data/round2_check.csv` with the columns of `round1_check.csv`. `answers` and `answers2` were saved before any change, to compare at the end.
+- Prompts rewritten to the wording of the brief (decision 53), with only the answer form added at the end of each.
+- `src/draft_questions.py` rewritten. `questions.csv` now has id, kind, origin, topic, question. Kinds: `kept` (34: the 33 round 2 questions marked keep or fix, minus q59, plus q77, text unchanged), `reference` and `everyday`. Ids are `q001` and up, so they cannot be mixed up with the round 2 ids.
+- Round 1 link questions reused as they are (17): explicit-01, 05, 07, 08, 11, 12, 13, 14, 16 and implicit-01, 02, 03, 04, 05, 08, 09, 11. Not reused: explicit-02, 03, 06, 09 and implicit-12 hold two asks; explicit-15 asks the same as round 2 q61 (adviser at the initiation) and implicit-10 the same as round 2 q53 (alumni member beats someone up); explicit-04, explicit-10, implicit-06 and implicit-07 were dropped by Ezra. So 13 links get a new call.
+- `src/find_needed_sections.py`: only carries `kind` and `topic` into `candidates.csv`.
+- Fake client on a scratch copy: 13 link calls and 41 section calls, each topic once; a question with "section 4" and a "none fits" were dropped; the section pass made 14,850 answers for 90 questions (90 x 165), and a rerun made no call. Black passes, no comments.
+
+### The trial (6 new questions)
+- q052, link conduct-3 to conduct-28: "our dean just posted a new conduct rule for our college, can they punish me for breaking it right away or when does it actually take effect". Needed: rights, conduct-3, conduct-28.
+- q053, link conduct-9 to conduct-12: "just got served discipline charges, how many days do i have to send my written side and how much heads up do i get before the hearing date". Needed: conduct-9, conduct-12.
+- q054, link conduct-25 to conduct-20: "our college gave me a 1 year suspension for cheating, does it automatically get reviewed higher up and can they make it heavier?". Needed: conduct-25, conduct-20.
+- q055, everyday academic-1: "im an undergrad, about how many weeks of the sem will actually be face to face classes". Needed: academic-1, academic-2 (the answer works out 8 to 12 weeks from 50 to 75% of 16 weeks).
+- q056, everyday academic-2: "whats the last week i can still drop a subject this first sem". Needed: academic-15 (single-hop).
+- q057, everyday academic-3: "im on probation next sem, can i still take the full 21 units since i have lab subjects". Needed: academic-3, academic-23.
+- All 3 reference questions have both ends of their link needed. 990 of 990 pass calls answered, no quote missing.
+- Tokens: drafting 12,357 input, 93,772 cache write, 468,860 cache read, 1,806 output (about $0.65). Section pass 59,904, 156,216, 781,080, 18,061 (about $0.77). Answers 20,628 input, 2,523 output (about $0.13). Trial about $1.55.
+- Estimate for the rest: 48 drafting calls (about $2.20), about 96 questions through the pass, about 15,840 calls (about $6.50), about 96 answers (about $3.40). About $12, so about $13.60 with the trial, under the 20 dollar budget. About 1 hour 15 minutes.
+
+### Ezra's answers at the stop (Dec 2)
+- Go ahead with the full run. Keep the two trial questions that repeat ones he dropped in round 1 (q052 on when a dean's rule takes effect, q053 on days to answer and notice before the hearing), and judge them at the check. The five round 1 link questions with two asks are not reused. explicit-01 ("what happens if i get caught copying answers during a midterm") is reused as it is, though it is close to the trial question "what happens if i got caught cheating during an exam?", which was searched long ago; Ezra decides at the check.
+- `section_answers_round2/` is in `.gitignore`, next to `section_answers/`.
+- The section pass now runs 24 sections at a time, not 8 (`WORKERS` in `find_needed_sections.py`). Same calls and cost, shorter wait. The drafting stays one call after another, because each call is given every question written before it.
+
+### The full run (Dec 2)
+- Drafting: 48 calls (10 links, 38 sections), all gave a question, none dropped. With the trial: 13 new reference questions, 41 everyday questions. The two links that gave no question in round 1 (ash-2 to ash-1, hazing-10 to hazing-3) gave one this time.
+- 105 questions in all: 34 kept, 30 reference (17 reused from round 1, 13 new), 41 everyday.
+- Section pass: 17,325 answers, 105 times 165. Every call answered. 618 rows said yes. No quote missing from its section.
+- Answers: 105, every question answerable.
+- Groups:
+
+  | | Single-hop | Multi-hop | None | All |
+  |---|---|---|---|---|
+  | Kept | 24 | 9 | 1 | 34 |
+  | Reference | 5 | 25 | 0 | 30 |
+  | Everyday | 9 | 32 | 0 | 41 |
+  | All | 38 | 66 | 1 | 105 |
+
+  - Needed sections per question: 0 for 1, 1 for 38, 2 for 50, 3 for 14, 4 for 2. The largest need 4: q036 (round 1 explicit-05, a commotion on campus: conduct-2, rights, conduct-26, special-power) and q099 (starting an org: org-guidelines, soa-policies, support-3, support-1).
+  - Parts stated in more than one section: 44 of 367 parts, in 28 questions. They are yellow on the page.
+- Reference questions: all 30 are a checked link of the answer key, one question per link (checked by a script against `data/gold_references.csv`). For 19 links the pass found both ends needed. For 11 it did not: q039, q040, q041, q042, q046 (reused from round 1) and q058, q060, q062, q064, q065, q066 (new). In most of them the missing end states a part that another section states too, so by decision 49 it is not needed on its own.
+- Kept questions whose needed sections came out different from what Ezra checked (8, all on the page with the old and new list side by side):
+  - Single-hop in round 2: q004 (was q05, probation) now academic-23 and academic-24; q028 (was q61, adviser at the initiation) now hazing-8 and hazing-nota-bene; q029 (was q66, credentials not released) now academic-6 and academic-11.
+  - Multi-hop in round 2: q011 (was q20, forced kiss) now ash-7 only; q022 (was q40) adds conduct-26; q026 (was q53) adds fraternity-VI-4; q030 (was q70, appeal after expulsion) now none, every part is stated in two sections; q034 (was q77, Ezra's five sections) now ash-5 and ash-29.
+  - The other 21 kept single-hop and 3 kept multi-hop (q16, q32, q76 of round 2) came out the same.
+  - q004 is the case the T5b trial found: the answer adds what happens if the student fails again. The sentence added in T5b ("Answer the student's own case...") is not in the new answer prompt, since decision 53 gives its wording.
+- Length: the new questions are much longer than before. Average words: kept 13.6, reused round 1 16.1, new reference 29.2 (longest 38), everyday 29.6 (longest 43). Real students in the look-up of T5 wrote about 7. Most new ones hold two asks, which decision 53 allows, and the shorter prompt has only "Short and loose" on length, where the round 1 prompt said "usually under 15 words".
+- No new question names a section number or a document (the check of the script, run again on all 71 that are not kept).
+- Tokens and cost (Opus 5.5 $4 in, $5 cache write, $0.20 cache read, $20 out; Sonnet 5.5 $2, $2.50, $0.10, $10, per million):
+  - Drafting: 167,515 input, 93,772 cache write, 4,407,284 cache read, 18,141 output. About $2.38.
+  - Section pass: 1,028,181 input, 156,216 cache write, 15,309,168 cache read, 322,864 output. About $7.21.
+  - Answers: 692,311 input, 58,794 output. About $3.95.
+  - Full run about $13.54. With the trial about $15.09 for the task, under the 20 dollar budget.
+  - Time: 4 minutes of drafting, 18 minutes of section pass and answers.
+
+### The check page
+- "Question Check", https://claude.ai/artifact/B2tWA5ABMrmT1MseBPoY4o, the same page. It now shows round 3 and saves to a new store collection, `answers3`, with the same fields as before (verdict, note, updated, and for a fix question, answer, needed).
+- Ezra found the first version hard to follow, so the page now explains itself: a note at the top on where the questions came from, filters named "Made from a link", "Made from a situation" and "Your old question, changed", and on each card one line with the section titles it was made from.
+- 79 cards: 30 reference, 41 everyday, and the 8 kept questions whose needed sections changed. The 26 kept questions that came out the same are not shown. Two rows of filters, kind and group, each with how many are kept and marked. Reference first, then everyday, then the kept ones. A card is as in T5b, plus its kind, its link or situation section, where it came from, and for a kept one the needed sections Ezra checked next to the new ones.
+- The page reads `round3.json`, published next to it, built by a script in the session's scratch folder from `candidates.csv`, `answer_parts.csv`, `section_pass.csv`, `round2_candidates.csv`, `data/round2_check.csv` and `chunks.json`. Every section a card names is in the file. `round2.json` and the round 1 file are still published next to it but not shown.
+- Checked: the store collections `answers` (74) and `answers2` (79) were saved before any change and again after the publish, and are the same byte for byte. `answers3` is empty. The page script parses, and headless Firefox at 420 pixels wide showed the header, both filter rows and the first cards from a copy on my machine without the store.
+- Not checked: the live page in Claude, every card showing there, and an answer surviving a reload. Please mark one candidate, reload, and see that it stays.
+
+### Done when
+- Every reference question's two sections are a checked link of the answer key: yes, all 30, by a script. Both ends needed: 19 links; not both: 11 (above).
+- The section pass made one call for every new question and section: yes, 17,325 answers, 105 times 165, every kept and reused question included.
+- No new question names a section number or a document: yes.
+- Counts by kind and group, the largest number of needed sections, tokens and cost: above.
+- The check page shows every new candidate, and `answers` and `answers2` are unchanged: what was and was not checked is above.
+- Black passes on `draft_questions.py` and `find_needed_sections.py`, and there are no comments.
+
+### Differs from the plan
+- `questions.csv` and `candidates.csv` have a `topic` column too: the two ends of the link for a reference question, the section for an everyday one, empty for a kept one. `origin` says where the question came from (round 2 q16, round 1 explicit-01, new).
+- Also moved to `round2_` names, besides the three files of the brief: `questions.csv`, `dropped.csv` and `answers.json`. Otherwise the kept questions would have kept their round 2 answers.
+- The round 1 questions to reuse are a fixed list in `draft_questions.py` (`ROUND1_REUSED`), picked by reading them. Two kept ones were left out because they ask what a kept round 2 question asks (above).
+- The section pass runs 24 sections at a time (Ezra asked why it was slow).
+- Ids are `q001` to `q105`, so they cannot be mixed up with the round 2 ids.
+
+### Differs from the proposal
+- Section 2.6 says a language model drafts the questions and the researcher checks them. This round has three kinds: kept from round 2, written from a link of the answer key, and written from an everyday situation in Academic Information or Support Services, with the model asked for a question that needs more than one section. This is decision 52, so it is likely already in `docs/PROPOSAL-CHANGES.md`. If not, suggested: change the paper, say which questions came from which kind (decision 52 already asks for this).
+- The questions of this round are about four times as long as the real student questions of the look-up (about 29 words against 7). Suggested: change the paper, one sentence in the limits, or shorten them at the check.
+
+### Ezra's check, and a strict second look (Dec 2)
+- Read from `answers3`: 33 keep, 1 fix (q079, a reworded question), 45 drop. Notes: only q082 ("this is interesting", with an idea for another question: "i got sick and i think ill miss most of the classes and exams this sem, will I get an INC if I file a LOA?"). No question was added for it yet.
+- The roster: the 34 kept or fixed here, plus the 26 kept round 2 questions that came out the same and were not on the page. 60 questions.
+- Ezra asked me to judge strictly, for every one of the 60, whether each needed section is really needed or whether another one already answers the question. I read each answer part by part, the quoted words of every section that said yes, and the section text where the quotes were not enough. 16 change, all by dropping a section, except q039, where the pass missed the section that gives the penalty (fraternity-I-1, item I: suspension of 6 to 12 months) and a section that does not answer the question (org-guidelines) was in its place. Each change and its reason is in `outputs/questions/roster.csv` (columns `needed_before` and `why_changed`). Four of them go back to what Ezra checked in round 2 (q022, q026, q028, q029).
+- After the check: 36 single-hop and 24 multi-hop. Of the 24, 10 have a link of the answer key between two needed sections (4 explicit, 6 implicit) and 14 have none. Counted from the answer key only, not from the graph.
+- `outputs/questions/roster.csv` is a proposal for Ezra. It is not `data/questions.csv`, which the main session writes.
+- Ezra's answers in `answers3` are copied to `data/round3_check.csv` (79 rows, same columns as the round 1 and 2 copies).
+
+### Ezra's own question, and the rewording page (Dec 2)
+- Ezra asked to add the question from his note on q082. It is q106, kind `ezra`, appended to `questions.csv` as he wrote it: "i got sick and i think ill miss most of the classes and exams this sem, will I get an INC if I file a LOA?". It went through the same pass (165 calls) and answer step: multi-hop, academic-18 (when an INC is given) and academic-26 (a leave in the second half has the class standing noted but not entered as a grade). I checked it strictly too, and both are needed. No link of the answer key between them. Cost about $0.12.
+- This differs from decision 52, which says Ezra does not write questions himself. The paper should say that one question came from him.
+- The roster is now 61: 36 single-hop and 25 multi-hop (`outputs/questions/roster.csv`).
+- The "Question Check" page now shows the roster for rewording, not the round 3 check. Each card has the question in an edit box, Save, and "Back to the old wording", with the needed sections, the reason if the strict check changed them, the answer, and the answer part by part (parts from sections that are no longer needed are struck through). It saves to a new store collection, `wording` (question, note, updated). `answers`, `answers2` and `answers3` were not changed; `answers3` was compared byte for byte after the publish. The page reads `roster.json`, built by a script in the scratch folder.
+- Next: when Ezra is done, every reworded question goes through the pass and the answer step again, and I say which ones got different needed sections.
+
+### Ezra's answers on the strict check and his rewording (Dec 2)
+- Ezra accepted all 16 changes of the strict check. `outputs/questions/roster.csv` holds them in `needed`.
+- Rewording: the `wording` store has 8 documents. Four change the question: q026 (in the question box) and q022, q071, q079 (the new wording typed in the note box; I used the note as the new question). The other four were saved with the old wording. Ezra said Save could not be pressed on some cards. The page redrew every card from the store after each save, which could wipe or block text typed on other cards. The page now keeps typed text on the device before Save, never redraws other cards on a save, shows an Unsaved tab and the error on a failed save, and has a tab for the 16 cards the strict check changed.
+- The 4 new wordings are in `questions.csv`, and `roster.csv` has the old wording in a new column, `question_before`. All 4 went through the pass (660 calls) and the answer step again, about $0.92 (the cache of every section was written once more).
+- Result, judged strictly as before: no rewording changes the needed sections. q071 and q079 come out the same from the pass. For q022 the pass again lists the summary action section, and for q026 the two sections on preventive suspension and appearing within 24 hours; the strict check had already dropped those for the old wording, for the same reasons (the student did not say the dean acted summarily; the question does not say the victim was from another fraternity, and appearing within 24 hours is not asked). `candidates.csv` keeps what the pass said; `roster.csv` keeps the strict result.
+- Final roster: 61 questions, 36 single-hop and 25 multi-hop. Of the 25, 10 have a link of the answer key between two needed sections (4 explicit, 6 implicit) and 15 have none. `data/questions.csv` and the draw of 20 and 20 are for the main session (decision 51).

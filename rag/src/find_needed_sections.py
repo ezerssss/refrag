@@ -11,7 +11,7 @@ from gold_sweep import ask, load_api_key, read_prompt, section_block, squash
 PASS_MODEL = "claude-sonnet-5-5"
 PASS_EFFORT = "low"
 ANSWER_MODEL = "claude-opus-5-5"
-WORKERS = 8
+WORKERS = 24
 QUESTIONS = "outputs/questions/questions.csv"
 OUTPUT = "outputs/questions"
 SAVED = "outputs/questions/section_answers"
@@ -253,7 +253,9 @@ def candidate(question, answer, rows):
 
     return {
         "id": question["id"],
+        "kind": question["kind"],
         "origin": question["origin"],
+        "topic": question["topic"],
         "question": question["question"],
         "answer": answer["answer"] if answer else "",
         "needed": " ".join(needed),
@@ -334,7 +336,17 @@ def main():
     write_csv(
         f"{OUTPUT}/candidates.csv",
         candidates,
-        ["id", "origin", "question", "answer", "needed", "group", "problem"],
+        [
+            "id",
+            "kind",
+            "origin",
+            "topic",
+            "question",
+            "answer",
+            "needed",
+            "group",
+            "problem",
+        ],
     )
     write_csv(
         f"{OUTPUT}/answer_parts.csv",
@@ -356,7 +368,8 @@ def main():
     print()
 
     for row, rows in zip(candidates, yes_rows):
-        print(f"{row['id']} [{row['group']}: {row['needed']}] {row['question']}")
+        print(f"{row['id']} {row['kind']} {row['topic']}")
+        print(f"  [{row['group']}: {row['needed']}] {row['question']}")
         print(f"  said yes: {len(rows)} ({' '.join(r['section'] for r in rows)})")
         print(f"  answer: {row['answer']}")
 
