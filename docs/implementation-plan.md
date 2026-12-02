@@ -296,6 +296,10 @@ Not part of the current plan. No coding session should start this on its own.
     - `data/questions.csv` was written by the main session on Dec 2 from the roster (question, needed, group) and `outputs/questions/candidates.csv` (answer). The answer of a question the strict read changed may say more than its needed sections do. Answers are not graded.
     - Of the 25 multi-hop questions, 10 have an explicit or implicit link of the answer key between two needed sections (4 explicit, 6 implicit) and 15 have none.
     - Ezra's defence of questions with two asks (Dec 2): the two asks are about one situation of the student and belong together, the way a student would ask them in one message. The paper says this, and says how many of the 25 are of this form.
+55. The paper does not cite sources on how students word questions, and does not compare the length of the questions to them (Ezra, Dec 2). It replaces what he asked for on Nov 29.
+    - The paper describes the questions the way Laksono and Rijati describe theirs (their Section H, read again on Dec 2: drafted with a language model, checked by one researcher, how many were revised; no prompt, no claim about style, no length). On top of that it gives the model, the instructions the model got (first person, everyday words, no section numbers), the steps that find the needed sections, and how many questions Ezra dropped, reworded or wrote.
+    - The paper makes no claim that the questions are worded like those of real students in other studies. What it can say: the researcher is a student of the university and kept only the questions he found natural.
+    - The look-up of T5 stays in docs/STATUS.md as a note. Three example questions in `prompts/question_instructions.md` came from it. The paper does not need to say where the examples came from.
 
 ## Tasks
 
@@ -628,9 +632,25 @@ Not part of the current plan. No coding session should start this on its own.
   - Black passes and there are no comments.
 - Prompt: `Do task T6 only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
 
-### T7. Run and lock (Dec 1 and Dec 2)
-- Do: run everything, save tables and figures, generate a few demo answers, fix what breaks, lock the numbers. Then write results, discussion and conclusion.
-- Added Nov 16 evening (Ezra's decision): also make one Jupyter notebook, notebooks/results.ipynb. The course requires a notebook in the final zip. It runs the task scripts in order and shows the tables and figures. It adds no new logic, so the scripts in src/ stay the only place where the method lives.
+### T7. Results notebook, figures and demo answers (about 2 to 3 h, under 1 dollar)
+- Why: the course wants one Jupyter notebook in the final zip, the paper needs figures, and the proposal says answers are generated only as a demo and are not graded.
+- Before this task starts, the main session runs the final numbers and locks them (Ezra's go needed): from `rag/`, `python src/evaluate.py data/questions.csv` and `python src/compare_settings.py data/questions.csv`. From then on `data/questions.csv`, `outputs/chunks.json`, the graph and `src/retrieve.py` do not change. This task changes none of them and no number.
+- Read first: decisions 46, 47, 48, 50, 52 and 54, and the T6 entry in docs/STATUS.md.
+- Do:
+  1. Run the two commands again. Every file in `outputs/results/` must come out byte for byte the same as the committed one. If one differs, stop and tell Ezra.
+  2. `src/plot_results.py`: reads `outputs/results/summary.csv` and writes two figures to `outputs/figures/`, as PDF and PNG. One for Recall and one for Full-Hit Rate: the three ways of searching side by side, for the groups all, single-hop, multi-hop, multi-hop with a link, multi-hop with no link. Plain matplotlib, readable in black and white, no title inside the figure (the paper gives the caption).
+  3. `src/answer.py`: takes a question id and a way of searching, gets the sections with the functions of `src/retrieve.py`, and asks the model to answer from those sections only and to name the section behind each statement. Model `claude-opus-5-5`. It writes `outputs/demo_answers.md` with the question, the sections each way returned and the answer. Run it for 3 questions, each with the plain top 5 and with the reference search: one multi-hop question where the reference search found a needed section the plain top 5 missed, one where it did not help, and one single-hop question. Take the first of each kind in `outputs/results/per_question.csv`, so nothing is picked by hand. If no question of a kind exists, say so and take the next kind.
+  4. `notebooks/results.ipynb`: runs the scripts of the method in order (`build_chunks.py`, `build_graph.py`, `graph_recall.py`, `evaluate.py`, `compare_settings.py`, `plot_results.py`) and shows the tables and the figures, with one or two plain sentences above each. It adds no logic of its own. It does not run the scripts that call the model (`gold_sweep.py`, `gold_second_opinion.py`, `draft_questions.py`, `find_needed_sections.py`, `answer.py`); it shows `outputs/demo_answers.md` as it is. It is run from `rag/`.
+- Stop and ask Ezra before: any paid call (show the 3 questions and the estimated cost first), and before adding a package. Jupyter is not in `requirements.txt` today; say which package and version you would add and wait for his OK. Never print or commit the API key.
+- Do not: change a question, a chunk, the graph, `retrieve.py`, `evaluate.py` or any number. Do not grade the answers. Do not write the paper.
+- Done when:
+  - The rerun gave the same files.
+  - The two figures exist in both formats and show the numbers of `summary.csv` (check three bars by hand and say which).
+  - `outputs/demo_answers.md` has 3 questions with two answers each, and every section an answer names was among the sections returned.
+  - The notebook runs from top to bottom on a fresh kernel with no error, and `outputs/results/` is still the same after it.
+  - Black passes and there are no comments.
+- Differs from the proposal: say in STATUS.md which model wrote the demo answers and how the 3 questions were chosen.
+- Prompt: `Do task T7 only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
 
 ### T3b. Label "the preceding" as implicit, and follow a section number into another document of the handbook (about 1 h)
 - Why: decisions 40 and 41.
