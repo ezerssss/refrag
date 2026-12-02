@@ -305,6 +305,12 @@ Not part of the current plan. No coding session should start this on its own.
     - The four are the first of each kind in `outputs/results/per_question.csv`, so nothing is picked by hand: q022 (a link brings in a needed section the plain top 8 misses), q068 (the plain top 8 finds a needed section the reference search misses), q079 (all three miss one), q001 (single-hop).
     - Model `claude-opus-5-5`, told to answer from the returned sections only and to name the section behind each statement. The answers are not graded.
     - Jupyter (`jupyter==1.1.1`) is in `requirements.txt` with Ezra's OK, only for the notebook the course asks for.
+57. The repo is split into the system and the evaluation, and the leftovers are deleted (Ezra, Dec 3). Task T9.
+    - `rag/` holds only the system: the chunkers, the search, the reference finding and the graph, and the reference-aware search (the top k plus the linked sections). Its data is what the system needs (the handbook and the corrections file), and its outputs are the chunks and the references. The plain top 5 and the plain top 8 exist only to be compared against, so they go to the evaluation (Ezra, Dec 3).
+    - A second folder at the root, `evaluation/`, holds the experiment: the test questions, the answer key and the hand check of the links, the evaluation scripts, the results and figures, the notebook, the demo answers, and how the data was made (answer key, questions, chunk check).
+    - Deleted for good (git keeps them): the files of question rounds 1 and 2, the 12 trial questions, and the old baseline run with its script. The questions carried over from rounds 1 and 2 get no file of their own (Ezra, Dec 3: keep it simple). They are in the final question files, and the `origin` column of `roster.csv` says where each one came from.
+    - The paper does not talk about rounds. What it has to say, because 28 of the 50 questions were first drafted in rounds 1 and 2: the questions were drafted in three ways (from one section as the topic, 23 of the 50; from a link of the answer key, 8; from an everyday situation, 18) and one was written by the researcher. Every one of them went through the same pass for its needed sections and the same check. No retrieval was run on any question before the test set was fixed.
+    - `CLAUDE.md` gets the new layout from the main session after T9 is checked.
 
 ## Tasks
 
@@ -740,6 +746,48 @@ Decision 37. It changes no result. The numbers were locked on Dec 3 (commit `a97
   - Black passes and there are no comments.
 - STATUS.md entry: what moved where, and what a reader with another corpus has to write. The main session uses it for the paper.
 - State on Dec 3: done, committed by the task session as `fc5fb34`, and checked by the main session. The main session ran `build_graph.py`, `graph_recall.py`, `retrieve.py`, `evaluate.py` and `compare_settings.py` again and git shows no tracked output changed (the task had not run `compare_settings.py`). No handbook word, pattern or `re` import is left in `explicit.py`, `implicit.py` or `build_graph.py`; Black passes; no comments. `handbook.py` is 102 lines: the threshold, the document names, four patterns, the three pointing phrases and three functions that turn a match into chunk ids.
+
+### T9. Split the repo into the system and the evaluation (about 2 h, no paid call)
+Decision 57. It changes no result. The numbers were locked in commit `a97ea3e`; every file under today's `rag/outputs/results/`, `rag/outputs/references/`, `rag/outputs/chunks.json` and `rag/outputs/figures/` must have the same bytes after the move as before it.
+- Why: Ezra wants `rag/` to be only the system, the experiment in its own folder, and nothing left over from earlier tries.
+- Before anything moves: copy `rag/outputs/` and `rag/data/` to a scratch folder and write down a checksum of every file, so the end can be compared with the start.
+- The layout to end with. Paths are from the repo root.
+  - `rag/` (the system; scripts run from inside `rag/`, as now):
+    - `data/`: the handbook PDF, `chunk_corrections.csv`.
+    - `src/`: `chunkers/`, `references/`, `build_chunks.py`, `build_graph.py`, `search.py`, `retrieve.py` (the reference-aware search only).
+    - `outputs/`: `chunks.json`, `part_stats.csv`, `long_sections.csv`, `footnotes.csv`, `references/` (`edges.csv`, `implicit_candidates.csv`, `unlinked_references.csv`, `section_degrees.csv`).
+    - `README.md`, `requirements.txt`, `.env.example`. Do not open, move or print `rag/.env`. Do not move `rag/.venv/`.
+  - `evaluation/` (the experiment; scripts run from inside `evaluation/`):
+    - `data/`: `questions.csv`, `gold_references.csv`, `edges_checked.csv`.
+    - `src/`: `evaluate.py`, `compare_settings.py`, `graph_recall.py`, `plot_results.py`, `plot_section_lengths.py`.
+    - `outputs/`: `results/`, `figures/`, `missed_links.csv`.
+    - `notebooks/results.ipynb`.
+    - `demo/`: `answer.py`, `demo_answer_instructions.md`, `demo_answers.json`, `demo_answers.md`.
+    - `dataset/answer_key/`: `gold_sweep.py`, `gold_second_opinion.py`, their four prompt files, `gold_review.csv`, `gold_review.html`, `gold_sections_to_read.csv`, `gold_sections_read.csv`, `second_opinion.csv`.
+    - `dataset/questions/`: `draft_questions.py`, `find_needed_sections.py`, their three prompt files, `candidates.csv`, `questions.csv`, `dropped.csv`, `section_pass.csv`, `answer_parts.csv`, `answers.json`, `roster.csv`, and Ezra's check of the final candidates (`round3_check.csv`, renamed `check.csv`).
+    - `dataset/chunk_check/`: the three files of today's `rag/outputs/second_opinion/`.
+- Delete with `git rm`: `rag/data/round1_check.csv`, `rag/data/round2_check.csv`, `rag/data/trial_questions.csv`, every `round1_*` and `round2_*` file in `rag/outputs/questions/`, `rag/outputs/baseline.csv`, `rag/outputs/retrieval.csv`, `rag/src/baseline.py`, and the `.gitkeep` files of folders that are no longer empty or no longer exist.
+- Code changes this needs, and no others:
+  1. `retrieve.py` is split. It imports the 12 trial questions from `baseline.py`, and its `retrieve`, `print_checks` and `main` only serve that trial run: take all of that out. `K`, `M`, `neighbours_of` and `reference_aware` stay in `rag/src/retrieve.py`, because the reference-aware search is the system's own search step. The two functions `baseline` and `quantity_control` are only the comparisons, so they move to `evaluation/src/evaluate.py` (or one small file next to it if that reads better), and `compare_settings.py` and `answer.py` import them from there. The body of each of the four functions is moved as it is, not rewritten.
+  2. `build_graph.py` prints the precision from `data/edges_checked.csv`. That is the experiment's data, so the precision printout moves to `evaluation/src/graph_recall.py`, which then prints precision and recall. `build_graph.py` still prints its other checks.
+  3. The evaluation scripts import from the system (`search`, `retrieve`, `build_graph`) and read the system's outputs. Give each one the same two plain lines at the top that add `../rag/src` to the import path, and point their file paths at `../rag/outputs/...`. No package, no install step, no config file.
+  4. `answer.py`, `draft_questions.py`, `find_needed_sections.py` and `gold_second_opinion.py` import helpers from `gold_sweep.py` (`ask`, `load_api_key`, `read_prompt`, `section_block` and a few more). Move exactly those shared helpers into one small file, `evaluation/src/ask_model.py`, and import them from there in all five scripts. `load_api_key` keeps reading `rag/.env`, now by its path from `evaluation/`.
+  5. `draft_questions.py` reads four files of rounds 1 and 2 to carry questions over (`kept_from_round2`, `reused_from_round1` and their constants). Those files are deleted, so take the two functions and their constants out. The script then goes on from the `questions.csv` that exists, which it already knows how to do. No new file is made for the carried-over questions. Say in STATUS.md that the script in the repo drafts the reference and the everyday questions, and that the questions with a `round 1` or `round 2` origin in `roster.csv` were drafted by an earlier version that is only in the git history.
+  6. The notebook: its cells call the scripts at their new places, in the same order, and it moves up to the folders it needs the same plain way it does now. Its text is brought up to date.
+  7. `.gitignore`: the paths of the saved section answers and of the index files follow the move. The saved answers of round 2 (`section_answers_round2/`, not tracked) are no longer named.
+- `rag/README.md` is rewritten, and `evaluation/README.md` is new. Each says in a few plain lines what the folder is, how to set it up, and which script to run in which order. Ezra's writing style in `CLAUDE.md` applies.
+- Do not: change a pattern, a chunker, the search, a question, a result, or any file in `docs/` other than your `STATUS.md` entry. Do not touch `paper/`. Do not make a paid call. Do not rename the columns or the values of any data file (the `origin` column of `roster.csv` keeps its words).
+- Done when:
+  - From `rag/`: `python src/build_chunks.py` and `python src/build_graph.py` give `chunks.json` and the four files of `references/` with the same checksums as at the start.
+  - From `evaluation/`: `python src/graph_recall.py` prints precision 22 of 29 (18 of 25 explicit, 4 of 4 implicit) and recall 18 of 18, 4 of 12, 14, and `missed_links.csv` has the same checksum. `python src/evaluate.py data/questions.csv` and `python src/compare_settings.py data/questions.csv` give all six result files with the same checksums. `python src/plot_results.py` and `python src/plot_section_lengths.py` give the three PDFs with the same checksums.
+  - `demo/answer.py` can write `demo_answers.md` again from the saved answers with no call, and the file has the same checksum.
+  - The notebook runs from top to bottom on a fresh kernel with no error, and nothing it writes differs.
+  - Every moved script that calls the model can be imported with no error, and a dry run with a fake client (as T2c and T2f did) shows that `gold_sweep.py` and `find_needed_sections.py` still build the same messages. No real call.
+  - `git status` shows no stray file, and a search of the tracked files finds no `round1`, `round2`, `trial_questions` or `baseline.csv` outside `docs/` and the `origin` column of `roster.csv`.
+  - Black passes and there are no comments.
+- STATUS.md entry: a table of every old path and its new path (or "deleted"), the code changes, and how each line of "Done when" was checked. The main session uses the table to read the older notes.
+- Stop and ask Ezra before: deleting anything not on the list above, and anything that would change a tracked data file.
+- Prompt: `Do task T9 only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
 
 ## How to use sessions
 - Planning chat: decisions, scope, and writing the paper. Since Nov 16 evening this is the main Claude Code session in this repo, not claude.ai. This file is the master copy of the plan.
