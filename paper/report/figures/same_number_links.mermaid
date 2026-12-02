@@ -1,0 +1,13 @@
+flowchart LR
+    subgraph C ["Rules on Student Conduct and Discipline"]
+        direction TB
+        C25["Section 25<br/>“... the misconduct defined in Section 2 (a) ...”"]
+        C2["Section 2"]
+    end
+
+    subgraph A ["Anti-Sexual Harassment Code"]
+        A2["Section 2"]
+    end
+
+    C25 -- "linked" --> C2
+    C25 -. "not linked" .-> A2

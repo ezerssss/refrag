@@ -1,0 +1,25 @@
+---
+config:
+  layout: elk
+  elk:
+    nodePlacementStrategy: BRANDES_KOEPF
+    considerModelOrder: NODES_AND_EDGES
+---
+flowchart LR
+    Q["Question"]
+
+    subgraph S25 ["Section 25 of the conduct rules (one chunk)"]
+        direction LR
+        P1["Piece 1"]
+        P2["Piece 2"]
+        P3["Piece 3"]
+        P4["Piece 4"]
+        P1 ~~~ P2 ~~~ P3 ~~~ P4
+    end
+
+    S18["Section 18"]
+    S20["Section 20"]
+
+    Q -- "most similar piece" --> P1
+    P3 -- "refers to" --> S18
+    P3 -- "refers to" --> S20
