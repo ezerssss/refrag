@@ -926,3 +926,10 @@
   - `outputs/references/` has five files, not four. The fifth, `missed_links.csv`, comes from `graph_recall.py`. All five are the same.
   - A small change of shape, with no change in any file it writes: a "preceding" hit that finds no chunk before it now also carries the type implicit. Before, only the linked one did. Unlinked hits are written with no type column, and none exists in the handbook anyway.
 - Differs from the proposal: nothing new. The part of the paper on how another reader can use the method is row 34 of `docs/PROPOSAL-CHANGES.md`. This entry gives the facts for it.
+
+## Dataset figure (2026-12-03, by the main session with Ezra's OK)
+- Why: the report rubric asks for a visualization of the dataset in the methodology, and the proposal promises the distribution of section lengths.
+- Built: `rag/src/plot_section_lengths.py`. It reads `outputs/chunks.json` and writes `outputs/figures/section_lengths.pdf` and `.png`: one dot per chunk at its length in tokens, one row per part of the handbook, a log axis, and a dashed line at 512 tokens, the most the embedding model reads. Black and white, no title inside. The dots of a row are spread up and down by a fixed rule, so two runs give the same file.
+- The notebook has three new cells after the table of part statistics: one sentence, the run of the script, and the picture. Its line on the demo answers said three questions and now says four, each answered from the reference-aware search and from the plain top 8.
+- Checked: two runs give the same PDF. The notebook ran from top to bottom with no error, and every file in `outputs/` and `data/` other than the new figure has the same checksum before and after. Black passes, no comments.
+- Differs from the proposal: nothing. Section 3 lists "the distribution of section lengths in tokens".

@@ -739,6 +739,7 @@ Decision 37. It changes no result. The numbers were locked on Dec 3 (commit `a97
   - `data/edges_checked.csv` still matches all 29 links (the precision printout lists none as not checked).
   - Black passes and there are no comments.
 - STATUS.md entry: what moved where, and what a reader with another corpus has to write. The main session uses it for the paper.
+- State on Dec 3: done, committed by the task session as `fc5fb34`, and checked by the main session. The main session ran `build_graph.py`, `graph_recall.py`, `retrieve.py`, `evaluate.py` and `compare_settings.py` again and git shows no tracked output changed (the task had not run `compare_settings.py`). No handbook word, pattern or `re` import is left in `explicit.py`, `implicit.py` or `build_graph.py`; Black passes; no comments. `handbook.py` is 102 lines: the threshold, the document names, four patterns, the three pointing phrases and three functions that turn a match into chunk ids.
 
 ## How to use sessions
 - Planning chat: decisions, scope, and writing the paper. Since Nov 16 evening this is the main Claude Code session in this repo, not claude.ai. This file is the master copy of the plan.
