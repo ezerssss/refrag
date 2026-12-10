@@ -1041,3 +1041,42 @@ Done after `950740f`, from the list above:
 
 ### Differs from the proposal
 - Nothing new. The proposal's Full-Hit Rate is already dropped from the paper (decision 58, `docs/PROPOSAL-CHANGES.md`). This task brings the code in line.
+
+## T11. New demo answers for q022 (2026-12-11)
+- Before anything changed, every file in `evaluation/outputs/` and `rag/outputs/` (21 files, the index files left out) got a checksum, and the old demo files and the notebook were copied to the scratch folder.
+
+### What changed in `answer.py`
+All paths are from `evaluation/`.
+- `demo/answer.py` sets its own `K = 4` and `M = 1` and no longer imports `K` from `retrieve.py` or `quantity_control` from `evaluate.py`.
+- The two ways are `reference_aware`, labelled "Reference-aware retrieval (top 4 + 1 link)", which calls `reference_aware(ranking, outgoing, incoming, k=K, m=M)` with both directions, and `cosine`, labelled "Cosine similarity search alone (top 5)", which takes `ranking[: K + M]`, the same slice `compare_limits.py` uses. The command is `python demo/answer.py q022 reference_aware` or `python demo/answer.py q022 cosine`.
+- The "added by a link" mark is placed from position K on, so it now uses K = 4.
+- The header of `demo_answers.md` names the configuration from `K` and `M`. The rest of the script is unchanged.
+- The old `demo_answers.json` and `demo_answers.md` were deleted with `git rm` (git keeps them), and the two new files hold only q022.
+- `README.md`, line 36, and the demo text cell of the notebook (section 8) now describe the new demo in the paper's words.
+
+### The sections each way returned
+Before the paid calls, the retrieval alone was run for q022 ("the dean gave me a 2 week suspension, when does it actually take effect", needed conduct-18 and conduct-23). It matches the paper:
+- Reference-aware retrieval, top 4 + 1 link: conduct-20, ash-18, conduct-23, conduct-25, then conduct-18 (Finality of Decision), added by a link.
+- Cosine similarity search alone, top 5: the same four, then fraternity-I-3.
+
+### The two answers
+- Two calls to `claude-opus-5-5`, as `answer.py` printed them. Reference-aware retrieval: 4,214 input and 869 output tokens. Cosine similarity search alone: 4,547 input and 1,463 output tokens. No cache use. About $0.08 for both at the prices in the T2c entry.
+- The answer from reference-aware retrieval says when the decision becomes final: a Dean's suspension of 30 days or less is final 15 days after the student receives it, or 15 days after the answer to a motion for reconsideration filed within 5 days (conduct-18). It then gives the rule on final exams: a suspension decided within 30 days before final exams takes effect the next semester, except for a graduating student, who is suspended at once (conduct-23). Its note says the sections give no exact start date once the decision is final.
+- The answer from the top 5 gives the same rule on final exams, but it cannot say when the decision becomes final, and its note says so. It fills the gap with the fraternity rules (fraternity-I-3), which say a suspension takes effect at once when the decision is final, and adds that this holds only if the student's case falls under those rules.
+- Each answer names only sections that were returned for its way: `answer.py` printed "none" for both.
+
+### How each line of "Done when" was checked
+- `demo/demo_answers.md` has q022 with two answers, and the sections listed are the ones above.
+- Neither answer names a section that was not returned (above).
+- Writing the Markdown again with no call: `python demo/answer.py` with no arguments stops with an error, because the script always makes a call. I did not add a way around it, as the brief says. The file was written again from `demo_answers.json` by calling `write_markdown` from a one-line Python command, as in T9, and it came out byte for byte the same.
+- The 21 checksums of `evaluation/outputs/` and `rag/outputs/` are the same after the calls and after the notebook run.
+- The notebook ran from top to bottom on a fresh kernel with no error (`jupyter nbconvert --to notebook --execute --inplace`, about 3 minutes). It has no error or stderr output and no path of the machine. Compared cell by cell with the copy from the start, it differs only in the demo text cell and in the cell that shows `demo_answers.md` (progress bars left out).
+- Black passes on `answer.py` and the notebook (from a throwaway venv in the scratch folder, as before). No comments or docstrings.
+- Two paid calls, no more.
+
+### Differs from the plan
+- The way of the top 5 is called `cosine` on the command line, which is short and plain.
+- `git status` shows the two demo files as deleted in the index and new on disk, because `git rm` was followed by writing them again. A commit records them as changed.
+
+### Differs from the proposal
+- Nothing new. That the demo answers come from `claude-opus-5-5` is item 1 of the T7 entry, and the configurations of two to five sections come from decisions 58 to 60.

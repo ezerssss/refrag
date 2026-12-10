@@ -33,5 +33,5 @@ After the two build steps of `../rag/`, from inside `evaluation/`:
 
 These call the Claude API:
 
-- `python demo/answer.py <question id> <reference_aware or quantity_control>` writes one demo answer.
+- `python demo/answer.py <question id> <reference_aware or cosine>` writes one demo answer, from reference-aware retrieval at the top 4 plus 1 link or from the top 5 of cosine similarity search alone.
 - The data steps, already run once: `python dataset/answer_key/gold_sweep.py`, `python dataset/answer_key/gold_second_opinion.py`, `python dataset/questions/draft_questions.py` and `python dataset/questions/find_needed_sections.py`.

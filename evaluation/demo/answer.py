@@ -9,11 +9,13 @@ sys.path += ["../rag/src", "src"]
 
 from ask_model import ask, load_api_key, read_prompt, section_block, title
 from build_graph import load_graph
-from evaluate import load_questions, quantity_control
-from retrieve import K, reference_aware
+from evaluate import load_questions
+from retrieve import reference_aware
 from search import build_index, rank_sections
 
 MODEL = "claude-opus-5-5"
+K = 4
+M = 1
 CHUNKS = "../rag/outputs/chunks.json"
 EDGES = "../rag/outputs/references/edges.csv"
 PROMPT = "demo/demo_answer_instructions.md"
@@ -21,8 +23,8 @@ QUESTIONS = "data/questions.csv"
 SAVED = "demo/demo_answers.json"
 OUTPUT = "demo/demo_answers.md"
 WAYS = {
-    "reference_aware": "Reference-aware (top 5 + linked)",
-    "quantity_control": "Quantity control (top 8)",
+    "reference_aware": "Reference-aware retrieval (top 4 + 1 link)",
+    "cosine": "Cosine similarity search alone (top 5)",
 }
 USAGE_FIELDS = [
     "input_tokens",
@@ -58,11 +60,11 @@ def returned_sections(chunks, question, way):
     index = build_index(chunks)
     ranking = [chunk_id for chunk_id, _ in rank_sections(index, question)]
 
-    if way == "quantity_control":
-        return quantity_control(ranking)
+    if way == "cosine":
+        return ranking[: K + M]
 
     outgoing, incoming = load_graph(EDGES)
-    return reference_aware(ranking, outgoing, incoming)
+    return reference_aware(ranking, outgoing, incoming, k=K, m=M)
 
 
 def message(question, sections, by_id):
@@ -128,10 +130,11 @@ def write_markdown(saved, questions, by_id):
     answered = sorted({key.split()[0] for key in saved})
     blocks = [question_block(questions[q], saved, by_id) for q in answered]
     header = (
-        f"# Demo answers\n\nWritten by {MODEL}, once from the sections the "
-        "reference-aware search returned and once from the plain top 8. The first five "
-        "sections of the reference-aware search are the plain top 5. The answers are not "
-        "graded."
+        f"# Demo answers\n\nWritten by {MODEL}, once from the sections that "
+        f"reference-aware retrieval returned at the top {K} plus {M} link, both "
+        f"directions, and once from the top {K + M} of cosine similarity search alone. "
+        f"The first {K} sections of reference-aware retrieval are the top {K} of cosine "
+        "similarity search alone. The answers are not graded."
     )
 
     with open(OUTPUT, "w") as f:
