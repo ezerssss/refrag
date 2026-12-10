@@ -1163,7 +1163,7 @@ Before the paid calls, the retrieval alone was run. It matches the brief:
 
 ## Demo script for the live presentation (Dec 11)
 
-`rag/src/ask.py` takes any question typed in the terminal and answers it twice with `claude-opus-5-5`: once from the baseline (top k+m) and once from reference-aware retrieval (top k plus up to m links), with k and m from `retrieve.py`. It prints the sections each way returned, the ones added by a link on their own line, and the answer. The prompt is two sentences: answer using only these sections, and say so if the answer is not in them. It saves nothing and is only for the live demo, not for any result. Run from inside `rag/`: `.venv/bin/python src/ask.py "question"`.
+`rag/src/ask.py` answers the demo question of the paper, the one about drinking in the dorm, twice with `claude-opus-5-5`: once from the baseline (top k+m) and once from reference-aware retrieval (top k plus up to m links), at the top 2 + 3 links against the top 5, as in Section 3.5 of the paper. It prints the sections each way returned, the ones added by a link on their own line, and the answer. The prompt is two sentences: answer using only these sections, and say so if the answer is not in them. It saves nothing and is only for the live demo, not for any result. Run from inside `rag/`: `.venv/bin/python src/ask.py`.
 
 Checked on the dorm drinking question. The baseline answer finds the rule in conduct-2 but says the penalty is not in its sections. The reference-aware answer gets conduct-25 and conduct-26 from links and gives the penalty, 7 to 30 days of suspension and expulsion the fourth time. Two calls per question.
 
