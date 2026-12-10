@@ -311,6 +311,14 @@ Not part of the current plan. No coding session should start this on its own.
     - Deleted for good (git keeps them): the files of question rounds 1 and 2, the 12 trial questions, and the old baseline run with its script. The questions carried over from rounds 1 and 2 get no file of their own (Ezra, Dec 3: keep it simple). They are in the final question files, and the `origin` column of `roster.csv` says where each one came from.
     - The paper does not talk about rounds. What it has to say, because 28 of the 50 questions were first drafted in rounds 1 and 2: the questions were drafted in three ways (from one section as the topic, 23 of the 50; from a link of the answer key, 8; from an everyday situation, 18) and one was written by the researcher. Every one of them went through the same pass for its needed sections and the same check. No retrieval was run on any question before the test set was fixed.
     - `CLAUDE.md` gets the new layout from the main session after T9 is checked.
+58. The main analysis becomes a same-size comparison, scored by F1 (Ezra, Dec 10, after talking with his adviser). It replaces the comparison of top 5 + 3 against top 8 as the result of the paper.
+    - Why (the adviser's two points): questions need one to three sections, so lists of 5 and 8 are long, and a search that returns more sections finds more needed ones only because it returns more. The old quantity control (top 8) always got 3 extra sections while the links averaged about one, so it was not a fair match.
+    - What: the reference-aware search starts from top k (k = 1 to 5) and adds the sections linked to them, up to a limit of 1, 2, 3, 4, 5 links or no limit. For each question, semantic search returns exactly as many sections as the reference-aware search did. Both are scored by Recall, Precision and F1, averaged over the 50 questions, with the average number of sections. The Wilcoxon signed-rank test is run on the F1 of each question, one test per row.
+    - Dropped from the paper: the top 5 + 3 against top 8 result, Full-Hit Rate, and the token counts. The old result files stay in `evaluation/outputs/results/` as they were.
+    - "An all-links vs. similarity comparison" is lifted from the CUT list for this, so the "no limit" table can show that a higher limit stops changing anything on this handbook.
+    - Kept for the discussion: the questions whose needed sections are linked in the graph (7 of 7 fully answered), and the other data, to be listed with Ezra before it is written.
+    - Built by the main session with Ezra's go on Dec 10: `evaluation/src/compare_same_size.py`, which writes `evaluation/outputs/results/same_size.csv`, and three cells in the notebook.
+    - F1 needs its source read before it goes in the paper (Manning, Raghavan and Schutze, Introduction to Information Retrieval, section 8.3); the book's site refused the connection on Dec 10.
 
 ## Tasks
 

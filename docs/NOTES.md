@@ -11,7 +11,9 @@ If a note here turns into a decision about the tasks, it moves to the plan.
 
 ## 0. Where things stand (update this every time something changes)
 
-Last updated: Dec 3, about 5 am, after the whole paper was drafted ahead on the review page. Read this block first; where the older lines below differ, this block is right.
+Last updated: Dec 10. The deadline is Dec 11. Ezra's adviser found the results underwhelming and made two points, which changed the main analysis (plan decision 58): the comparison is now reference-aware search against semantic search of the same size per question, for top 1 to 5 and link limits 1 to 5 and none, scored by Recall, Precision and F1, Wilcoxon on F1. Built by the main session: `evaluation/src/compare_same_size.py` writes `evaluation/outputs/results/same_size.csv`, and the notebook shows it. Result: at the same size the two are a tie (no row near significance; semantic search ahead from top 2, the references slightly ahead from top 4 and 5 at limit 1); a limit above 2 or 3 changes nothing because sections link to few others. The drafted Results, Discussion, Conclusion, abstract and research questions on the review page were written for the old comparison and must be rewritten. Next with Ezra: the table layout he drew (two groups of Recall, Precision, F1 plus Sections), then a list of the other data to present (for example the linked questions), then the paper. Below is the state of Dec 3.
+
+Last updated before that: Dec 3, about 5 am, after the whole paper was drafted ahead on the review page. Read this block first; where the older lines below differ, this block is right.
 
 State of the paper, Dec 3, 5 am:
 - The review happens on the Claude Doc "Paper Revisions", https://claude.ai/artifact/PBeMyjsSkQAMy2uswx9DJZ (body node `a2deaa4e-22d7`, container id `b3a5835f-e32b-47e0-9447-bc60f987249a`). Every section there has Before (the proposal) and After (the final text) per paragraph, "What backs it" and "Touches elsewhere". The After text is the text of the final report. Nothing is in `paper/report/main.tex` yet.
