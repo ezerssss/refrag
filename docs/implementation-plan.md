@@ -326,6 +326,11 @@ Not part of the current plan. No coding session should start this on its own.
     - The paper does not compare this study with Laksono and Rijati head on. It cites them as related work and where a choice follows them, and describes this study's own decisions, experiments and reasons. Any difference is left for the reader to see.
     - For the paper: the graph numbers, the main table, the split, the directions, two demo answers. The dataset and the limits are covered briefly. The missed-section analysis is dropped.
     - Built by the main session: `evaluation/src/compare_limits.py` writes `evaluation/outputs/results/limits.csv`; the notebook shows it.
+60. The comparison stops at 5 sections allowed (Ezra, Dec 10, late night). Every configuration with k + m from 2 to 5 (10 configurations) is reported; the runs from 6 to 10 sections are dropped from the paper.
+    - Why (for the presentation only, not written in the paper, as Laksono and Rijati also give no reason for their sizes): every question needs at most 3 sections (25 need 1, 24 need 2, 1 needs 3), so 5 allowed leaves room for two extra. Before this, k and m each ran to 5 only because the proposal started at k = 5, which gave 10 by accident.
+    - What it costs: the 7 linked questions are no longer significant anywhere (best p 0.0625, top 3 + 2 against top 5); the paper says the gain is large but not significant.
+    - Not in the paper either (Ezra): questions that ask several things at once as a weak point, and the claim that referring sections explain the thing themselves.
+61. Full-Hit Rate is taken out of the code too, not only the paper (Ezra, Dec 11). The code goes in the submission zip and should not report a measure the paper dropped. Task T10. This changes the note of decision 58 that the old result files stay as they were: they lose the full hit column, and every other number in them stays the same.
 
 ## Tasks
 
@@ -804,6 +809,33 @@ Decision 57. It changes no result. The numbers were locked in commit `a97ea3e`; 
 - Stop and ask Ezra before: deleting anything not on the list above, and anything that would change a tracked data file.
 - Prompt: `Do task T9 only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
 - State on Dec 3: done, committed and pushed by the task session as `35cc681`, and checked by the main session. Of the files in that commit, every moved data and output file is a pure move (git shows them as renames with the same content), 25 files are deleted, and the content changes are the ones the brief lists. The main session ran the whole method again from the new folders (`build_chunks.py`, `build_graph.py`, `graph_recall.py`, `evaluate.py`, `compare_settings.py` and both figure scripts) and git shows no tracked file changed. `neighbours_of` and `reference_aware` in `retrieve.py` and `baseline` and `quantity_control` in `evaluate.py` have the same bodies as before. No tracked file outside `docs/` names a deleted file. The three empty folders the move left in `rag/` were removed, `rag/.env.example` got its stale line fixed, and `CLAUDE.md` has the new layout.
+
+### T10. Take Full-Hit Rate out of the code (about 1 h, no paid call)
+Decision 61. The paper no longer reports Full-Hit Rate (decision 58). The code still computes it, writes it to three result files, draws a figure of it and names it in the README and the notebook. This task removes it and changes no other number.
+- Before anything changes: copy `evaluation/outputs/` to a scratch folder and write down a checksum of every file, so the end can be compared with the start.
+- Where it is today (run from `evaluation/`):
+  - `src/evaluate.py`: `score` sets `full_hit`, and `summarize` sets `full_hit_rate`. They end up in `outputs/results/per_question.csv` and `outputs/results/summary.csv`.
+  - `src/compare_settings.py`: the printed line names `full hit`, and `outputs/results/settings.csv` has a `full_hit_rate` column (it comes from `summarize`).
+  - `src/plot_results.py`: `METRICS` has a `full_hit_rate` entry, which draws `outputs/figures/full_hit_rate.pdf` and `.png`.
+  - `README.md`, line 3: "It reports Recall, Full-Hit Rate and the Wilcoxon signed-rank test."
+  - `notebooks/results.ipynb`: a text cell says "a full hit means all of them did", and the saved outputs show the column and the printed lines.
+- Do:
+  1. Take the full hit out of `score` and `summarize`. The other fields keep their names and their order.
+  2. Take `full hit` out of the line `compare_settings.py` prints.
+  3. Take the `full_hit_rate` entry out of `METRICS` in `plot_results.py`, and delete `outputs/figures/full_hit_rate.pdf` and `full_hit_rate.png` with `git rm`.
+  4. Rewrite line 3 of `README.md` so it says what the scripts report today, with no Full-Hit Rate. Read `compare_limits.py`, `evaluate.py` and `compare_settings.py` to get it right, and keep it to the few plain lines it has now.
+  5. Take the full hit sentence out of the notebook's text cell, then run the notebook from top to bottom on a fresh kernel so its saved outputs no longer show the column.
+  6. Run `python src/evaluate.py data/questions.csv`, `python src/compare_settings.py data/questions.csv`, `python src/compare_limits.py data/questions.csv` and `python src/plot_results.py` again to write the files.
+- Do not: change a question, the answer key, the graph, the search, any other measure or column, or any file in `rag/`, `paper/` or `docs/` other than your `STATUS.md` entry. Do not tidy other old parts of the code you notice (for example the top 5 + 3 against top 8 comparison). List them in STATUS.md instead. Do not make a paid call.
+- Done when:
+  - A search of the tracked files outside `docs/` and `paper/` finds no `full_hit`, `full hit` or `Full-Hit` (case ignored).
+  - `per_question.csv`, `summary.csv` and `settings.csv` equal the copies from the start with the full hit column taken out: same rows, same values, same order. Show the check.
+  - `tests.csv`, `missed_sections.csv`, `missed_counts.csv`, `limits.csv`, `sections_allowed.csv`, `recall.pdf`, `recall.png` and both `section_lengths` figures have the same checksums as at the start.
+  - The notebook runs from top to bottom on a fresh kernel with no error.
+  - Black passes and there are no comments.
+- STATUS.md entry: what was removed and where, how each line of "Done when" was checked, and any other leftover of the old design you noticed but did not touch.
+- Stop and ask Ezra before: changing anything not on the list above, or if a result other than the full hit column changes.
+- Prompt: `Do task T10 only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
 
 ## How to use sessions
 - Planning chat: decisions, scope, and writing the paper. Since Nov 16 evening this is the main Claude Code session in this repo, not claude.ai. This file is the master copy of the plan.

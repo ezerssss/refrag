@@ -1,0 +1,21 @@
+---
+config:
+  layout: elk
+  elk:
+    nodePlacementStrategy: BRANDES_KOEPF
+    considerModelOrder: NODES_AND_EDGES
+---
+flowchart TD
+    C["165 chunks"]
+    L["154 sentences that might refer to another section"]
+    B["Each one labelled explicit, implicit, term mention, or not a reference"]
+    H["113 checked: every explicit or implicit one, and 47 of the 90 term mentions"]
+    R["30 random chunks read in full: no reference missed"]
+    T["Full reference list"]
+
+    C -- "Claude Sonnet 5.5 lists" --> L
+    L -- "Claude Opus 5.5 labels" --> B
+    B -- "researcher checks" --> H
+    C -- "researcher reads" --> R
+    H --> T
+    R --> T

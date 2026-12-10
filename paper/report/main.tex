@@ -6,11 +6,15 @@
 \usepackage{hyperref}
 \usepackage{color}
 \renewcommand\UrlFont{\color{blue}\rmfamily}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
 
 \begin{document}
 
 \title{Evaluating Reference-Aware Retrieval in RAG\\for the UPV Student Handbook}
-\subtitle{CMSC 197 Mini-Project Proposal}
+\subtitle{CMSC 197 Mini-Project}
+\titlerunning{Reference-Aware Retrieval for the UPV Student Handbook}
 
 % Instructor goes last as required by the guide.
 \author{Ezra I. Magbanua\inst{1} \and
@@ -148,203 +152,461 @@ correctly.
 \section{Methodology}
 
 \subsection{Overview}
-The study will follow a build-and-compare process with five tasks: (1)
+This study followed a build-and-compare process with five tasks: (1)
 preparing the handbook text, (2) splitting it into section-based chunks, (3)
-building the reference graph, (4) running the retrieval conditions, and (5)
-evaluating them on a set of test questions. Only the retrieval step changes
-between conditions. The embedding model, the vector store, and the chunks stay
-the same, so any difference in the results comes from how the sections are
-retrieved.
+building the reference graph, (4) running reference-aware retrieval and cosine
+similarity search, and (5) comparing them on a set of test questions. Only the
+retrieval step differs between the two. The embedding model, the vector store,
+and the chunks stay the same, so any difference in the results comes from how
+the sections are retrieved.
 
 \subsection{Corpus and Preprocessing}
-The text of the handbook will be extracted from the PDF, and repeated page
-headers, footers, and page numbers will be removed. The study will cover three
-parts of the handbook as listed in its table of contents: \emph{Academic
-    Information}, \emph{Support Services and Facilities}, and \emph{University
-    Policies and Guidelines for Students}. The first and third parts contain most
-of the cross-references in the handbook, while the second part contains very
-few, which allows the study to check whether reference-aware retrieval affects
-questions on sections without references. All other parts will be excluded,
+\label{sec:corpus}
+The corpus is the UP Visayas Student Handbook for Academic Year 2024--2025,
+which is publicly available as a PDF on the UPV
+website.\footnote{\url{https://our.upv.edu.ph/media/attachments/2025/06/02/upv-student-handbook-for-ay-2024-2025.pdf}}
+This study used three of its parts as they are listed in its table of
+contents:
+\begin{itemize}
+    \item \textbf{Academic Information} (pp.~16--44): the rules on admission,
+          registration, grading, scholastic delinquency, leave of absence, and
+          graduation.
+    \item \textbf{Support Services and Facilities} (pp.~45--77): information on
+          guidance and counseling, scholarships, and residential, health, and
+          library services.
+    \item \textbf{University Policies and Guidelines for Students}
+          (pp.~78--167): a collection of eleven separate policies, each with its
+          own title, such as the Rules and Regulations on Student Conduct and
+          Discipline, the UP Anti-Sexual Harassment Code, the rules on
+          fraternities and other student organizations, the rules on hazing, and
+          the UP Privacy Notice for Students.
+\end{itemize}
+Almost all of the cross-references that were found are in University Policies
+and Guidelines for Students, while Academic Information and Support Services and
+Facilities each have only a few. The rest of the handbook was not used,
 including the messages, the vision and mission, the university's history, and
 the annexes.
 
-\subsection{Section-Based chunking}
-Each section of the handbook will become one chunk. Following Laksono and
+The text of the three parts was extracted from the PDF, and the repeated page
+headers, footers, and page numbers were removed. The 16 footnotes were removed
+as well, since most of them only give the history of a rule or explain a name,
+although a few add to the rule itself, such as the footnote saying that cases
+of cheating in UPV go directly to the Student Disciplinary Tribunal. The words
+inside pictures, such as the flowchart of the enrollment process, are also not
+part of the corpus, since only text was extracted from the PDF. What these
+footnotes and pictures say can therefore not be retrieved, which is a
+limitation of this study.
+
+\subsection{Section-Based Chunking}
+\label{sec:chunking}
+Each section of the handbook became one chunk. The handbook does not have a
+unified layout, so a section means a numbered section or a heading that is
+listed in the table of contents. Following Laksono and
 Rijati~\cite{laksono2026citation}, who split their law at the article level
-using a pattern on the article heading, the conduct rules and other policies in
-\emph{University Policies and Guidelines for Students} will be split on their
-``SECTION N.'' headings, the academic rules in \emph{Academic Information} will
-be split on their run-in headings such as ``Probation.'' and ``Dismissal.'',
-and \emph{Support Services and Facilities} will be split on its subheadings
-such as ``Guidance and Counseling Services'' and ``Scholarships and Financial
-Assistance.'' This granularity was chosen for two reasons. First, chunking by
-sections found the correct sections most often on the German Civil
+using a pattern on the article heading, each part was split on the headings
+that mark these sections:
+\begin{itemize}
+    \item \textbf{Academic Information.} This part was split on the headings
+          listed in its table of contents, such as ``Registration'' and ``Leave
+          of Absence (LOA).'' The four rules under Scholastic Delinquency were
+          split further on their run-in headings, which are ``Warning.'',
+          ``Probation.'', ``Dismissal.'' and ``Permanent Disqualification.'',
+          since the handbook itself refers to them one by one, as in ``the rules
+          on Dismissal.''
+    \item \textbf{Support Services and Facilities.} This part was also split on
+          the headings listed in its table of contents, such as ``Guidance and
+          Counseling Services'' and ``Scholarships and Financial Assistance.''
+    \item \textbf{University Policies and Guidelines for Students.} Four of its
+          eleven policies are written in numbered sections, namely the conduct
+          rules, the Anti-Sexual Harassment Code, the fraternity rules, and the
+          hazing rules, so they were split on their ``Section~N.'' headings. In
+          the fraternity rules the numbering starts again at Section~1 in every
+          chapter, which the handbook calls a Rule. The other seven policies,
+          such as the UP Privacy Notice for Students, have no numbered sections,
+          so each of them became one chunk.
+\end{itemize}
+A text that is outside the numbered sections of a policy, such as a preamble,
+became a chunk of its own.
+
+This granularity was chosen for two reasons. First, chunking by sections found
+the correct sections most often on the German Civil
 Code~\cite{prior2026german}. Second, the references in the handbook point to
 whole sections, so each chunk matches one node in the reference
-graph~\cite{laksono2026citation}. Each chunk will keep its heading, the part of
-the handbook it belongs to, and a unique ID as metadata.
+graph~\cite{laksono2026citation}. Each chunk kept its heading, the part of the
+handbook it belongs to, the policy it belongs to if it is part of one, and a
+unique ID as metadata. The sections of the fraternity rules are printed without
+headings, so these chunks kept the title of their chapter instead.
 
-Some sections of the handbook are longer than what the embedding model can
-read. The model only reads the first 512 tokens of a text and ignores the rest,
-so a long section such as Section 25 of the conduct rules would only be found
-through its first part. To handle this, sections longer than 512 tokens will be
-split into smaller pieces of at most 512 tokens, with an overlap of 50 tokens
-between consecutive pieces so that a sentence cut at the end of one piece still
-appears whole in the next. Each piece will be embedded separately but will keep
-the ID of the section it came from. If several pieces of the same section are
-retrieved, only the most similar one will be counted, so the retriever still
-returns whole sections and each chunk still matches one node in the reference
-graph.
+This gave 165 chunks. Table~\ref{tab:chunks} shows how many came from each part
+and how long they are, and Fig.~\ref{fig:lengths} shows the length of every
+chunk. Most chunks are short, with a median of 132 tokens, but a few are very
+long, such as the UP Privacy Notice for Students, which is one chunk of 7,424
+tokens. The chunks were then checked against the pages of the handbook, and the
+few errors from the extraction, such as a web link that was broken at the end
+of a line, were fixed in a separate file that is applied every time the chunks
+are built.
+
+\begin{table}
+    \caption{Number of chunks in each part and their length in tokens.}
+    \label{tab:chunks}
+    \centering
+    \small
+    \begin{tabular}{p{3.6cm}rrrrr}
+        \toprule
+        Part & Chunks & Shortest & Median & Longest & Over 512 \\
+        \midrule
+        Academic Information & 32 & 34 & 240.5 & 1,476 & 4 \\
+        Support Services and Facilities & 9 & 117 & 952 & 4,226 & 7 \\
+        University Policies and Guidelines for Students & 124 & 18 & 93.5 & 7,424 & 10 \\
+        \midrule
+        All & 165 & 18 & 132 & 7,424 & 21 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{figures/section_lengths.pdf}
+    \caption{Length of every chunk in tokens, by part of the handbook. The
+        dashed line is at 512 tokens, the most that the embedding model reads.}
+    \label{fig:lengths}
+\end{figure}
+
+Some sections of the handbook are longer than what the embedding model used in
+this study, BAAI/bge-small-en-v1.5, can read. The model only reads the first
+512 tokens of a text and ignores the rest, so a long section such as Section~25
+of the conduct rules would only be found through its first part. To handle
+this, the 21 sections longer than 512 tokens were split into smaller pieces of
+at most 512 tokens, with an overlap of 50 tokens. Each piece was embedded
+separately but kept the ID of the section it came from. If several pieces of
+the same section were retrieved, only the most similar one was counted, so the
+retriever still returns whole sections and each chunk still matches one node in
+the reference graph. Scoring a long text by its best piece follows Dai and
+Callan~\cite{dai2019deeper}, who split a document into overlapping passages and
+take the score of the best passage as the score of the document.
+
+Since the graph is built on whole sections, the references of a long section
+are followed no matter which of its pieces matched the question. For example,
+Section~25 of the conduct rules has four pieces and only the third one mentions
+Sections~18 and~20, but both can be added whenever any piece of Section~25 is
+retrieved, as shown in Fig.~\ref{fig:long}. This means that an added section is
+not always related to the piece that matched the question, which is a
+limitation of this study.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{figures/long_section_links.pdf}
+    \caption{A long section is split into pieces for the search only. Section~25
+        of the conduct rules has four pieces, and only the third one mentions
+        Sections~18 and~20. The links belong to the whole section, so both
+        sections can be added whichever piece matched the question.}
+    \label{fig:long}
+\end{figure}
 
 \subsection{Reference Graph Construction}
-References will be extracted from each chunk in two ways:
-\begin{enumerate}
-    \item \textbf{Explicit references.} Regular expressions will find phrases such
-          as ``Section~2 (a),'' ``Sections~3 and~4,'' and ``the preceding section,''
+\label{sec:graph}
+In this study, a reference is defined as a sentence in one section that sends
+the reader to another section. Two types were separated:
+\begin{itemize}
+    \item \textbf{Explicit reference.} The sentence gives the number of the
+          section it points to, as in ``Section~2 (a)'' or ``Rule~IV,
+          Section~4.''
+    \item \textbf{Implicit reference.} The sentence points to another part of
+          the handbook without giving its number. It can name the heading of a
+          section, as in ``the rules on Dismissal,'' point to a section by its
+          position, as in ``the preceding rule,'' or name a whole policy, as in
+          ``the SDT Rules.''
+\end{itemize}
+The references that were found make up the reference graph. In this graph,
+each reference becomes a link, a one-way connection from the section that
+makes the reference to the section it points to. For example, Section~25 of the
+conduct rules refers to Section~2, so the graph has a link from Section~25 to
+Section~2. For Section~25 this is an outgoing link, and for Section~2 it is an
+incoming link.
+
+Prior et al.~\cite{prior2026german} and Sannier et al.~\cite{sannier2017crossref}
+both call a reference explicit when it uses the numbering of the text. For
+implicit references they differ. The examples of Sannier et al. are phrases
+such as ``this section'' and ``the following paragraphs,'' which still point to
+a place in the text, while Prior et al. also count a term such as
+``consumer,'' which is defined in another section but does not point to it.
+The handbook has many sentences of this last type, as in ``they may apply for
+leave of absence (LOA),'' where leave of absence is explained in another
+section. In this study such a sentence is called a term mention and is not
+counted as a reference, so term mentions were counted separately and were not
+added to the reference graph.
+
+\subsubsection{How the References Were Found.}
+The references were extracted from the text of each chunk in two ways:
+\begin{itemize}
+    \item \textbf{Explicit references.} Regular expressions find phrases such as
+          ``Section~2 (a),'' ``Sections~3 and~4,'' and ``Rule~IV, Section~4,''
           similar to the regular-expression extraction of Laksono and
-          Rijati~\cite{laksono2026citation}. Since some rule sets in the handbook restart their numbering from Section~1, the same section number can appear in more than one rule set. A reference such as “Section~2” will therefore be linked to Section~2 of the same rule set where the reference appears.
-    \item \textbf{Implicit references.} Patterns will find phrases such as ``in
-          accordance with the rules on X,'' ``subject to X,'' and ``as provided in X,''
-          adapted from the approach of Sannier et
-          al.~\cite{sannier2017crossref}. The referenced topic X will then be matched to
-          the section headings using fuzzy string matching, and a link will only be
-          accepted if the match score is above a set threshold. For example, ``the rules
-          on Dismissal'' will be matched to the section headed ``Dismissal.''
-\end{enumerate}
-Like Laksono and Rijati~\cite{laksono2026citation}, the graph will be stored as
-two Python dictionaries: one for outgoing edges (the sections a section refers
-to) and one for incoming edges (the sections that refer to it). Each edge will
-also be labelled as explicit or implicit. All extracted edges will then be
-checked by hand against the handbook, and the precision of the automatic
-extraction, meaning the share of extracted edges that are correct, will be
-reported.
+          Rijati~\cite{laksono2026citation}. Since some policies in the handbook
+          restart their numbering from Section~1, the same section number can
+          appear in more than one policy. A reference such as ``Section~2'' was
+          therefore linked to Section~2 of the same policy where the reference
+          appears, as shown in Fig.~\ref{fig:same}. In the fraternity rules,
+          where the numbering also restarts in every chapter, the references
+          name the chapter as well, as in ``Rule~IV, Section~4.'' When the name
+          of another policy of the handbook follows the number, as in ``Rule~VI,
+          Section~5 of the Revised Rules and Regulations Governing
+          Fraternities,'' the reference was linked to that policy instead. A
+          number that belongs to a law outside the handbook, as in ``Section~9
+          of RA~9500,'' was skipped.
+    \item \textbf{Implicit references.} Patterns find the phrases ``the rules
+          on,'' ``subject to,'' and ``as provided in,'' adapted from the
+          approach of Sannier et al.~\cite{sannier2017crossref}. The words that
+          follow the phrase, such as ``Dismissal'' in ``the rules on
+          Dismissal,'' were then compared with every section heading using
+          fuzzy string matching, which scores from 0 to 100 how alike two pieces
+          of text are, and a link was only accepted if the best score was at
+          least 90. The phrases ``the preceding section'' and ``the preceding
+          rule'' were linked to the section that comes right before.
+\end{itemize}
+The threshold of 90 was set before any retrieval was run. Of the 38 phrases that
+the patterns found, only two matched a heading exactly: ``the rules on
+Dismissal'' and ``the rules on academic load.'' The best of the other 36 scored
+74, and almost all of their matches were wrong. For example, ``subject to
+cross-examination'' matched the heading ``Cross-Registration,'' and ``subject to
+availability of slots'' matched ``Finality of Decision,'' because fuzzy matching
+compares letters, not meaning. A lower threshold would only have added links
+like these, and any threshold from 75 to 100 gives the same links. Other
+phrases that point to a rule, such as ``as defined in,'' ``in accordance
+with'' and ``pursuant to,'' were tested as well. Together they matched 190
+more phrases but gave no new correct link at any threshold that keeps the wrong
+ones out, so they were not added.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{figures/same_number_links.pdf}
+    \caption{The same section number exists in more than one policy. Section~25
+        of the conduct rules mentions ``Section~2 (a),'' which is linked to
+        Section~2 of the conduct rules and not to Section~2 of the
+        Anti-Sexual Harassment Code.}
+    \label{fig:same}
+\end{figure}
+
+\subsubsection{Graph Storage.}
+Like Laksono and Rijati~\cite{laksono2026citation}, the graph was stored as two
+Python dictionaries: one that holds the outgoing links of each section and one
+that holds its incoming links. Each link was also
+labelled as explicit or implicit. When a section refers to the same section
+more than once, this was counted as one link, so Section~25 of the conduct
+rules, which names Section~2 thirteen times, has one link to Section~2.
+
+A reference to a whole policy, such as ``the SDT Rules,'' does not say which of
+the policy's sections it means. Linking it to every section of that policy
+would add about 400 links, far more than the 29 links in the graph, and
+almost all of them would point to sections that the reference did not mean.
+These references were therefore left out of the graph and only counted. This is
+a limitation of this study, and a way to follow them is left for future work.
+
+\subsubsection{How the Graph Was Checked.}
+Every link in the graph was checked by hand against the handbook to see
+whether it is a real reference, and the share of correct links is reported as
+the precision of the graph. This check does not show which references are
+missing from the graph. To find those, a list of every reference in the
+handbook was made and checked by hand, called the full reference list. Fig.~\ref{fig:truth} shows how
+it was made. A language model (Claude Sonnet 5.5) read each of the 165 chunks
+and listed every sentence that might refer to another section, which gave 154
+sentences, and a second model (Claude Opus 5.5) labelled each one as an
+explicit reference, an implicit reference, a term mention, or not a reference.
+The researcher then checked 113 of the 154 by hand. These include every
+sentence that either model labelled as an explicit or implicit reference, and a
+random sample of 47 of the 90 labelled as term mentions, a size that follows
+Cochran's formula for a margin of error of 10 percentage points at 95\%
+confidence~\cite{cochran1977sampling}. To look for references that the models
+did not list at all, 30 randomly chosen chunks were also read in full, and none
+was found. The full reference list was then compared with the graph to count
+how many of the handbook's references are in the graph. The list was drafted by
+language models and checked by a single researcher, who also built the method
+being tested, which is a limitation of this study.
+
+\begin{figure}
+    \centering
+    \includegraphics[height=0.42\textheight]{figures/ground_truth.pdf}
+    \caption{How the full reference list was made. One language model listed the
+        sentences that might be references, a second one labelled them, and the
+        researcher checked them and read 30 chunks in full.}
+    \label{fig:truth}
+\end{figure}
+
+\subsection{Reference-Aware Retrieval}
+\label{sec:system}
+Reference-aware retrieval, the method that this study tests, works in two steps,
+shown in Fig.~\ref{fig:system}. It first retrieves the top $k$ sections by
+cosine similarity, which scores how close in meaning each section is to the
+question. It then follows the links of these $k$ sections in the reference
+graph in both directions: the outgoing links lead to the sections that they
+refer to, and the incoming links lead to the sections that refer to them. The
+linked sections that were not already retrieved are ranked together by their
+cosine similarity to the question, and at most $m$ of them are added. Since a
+section often has fewer than $m$ links, it can return fewer than $k+m$
+sections.
+
+\begin{figure}
+    \centering
+    \includegraphics[height=0.42\textheight]{figures/system_steps.pdf}
+    \caption{How reference-aware retrieval works. The sections linked to the top
+        $k$ in both directions are ranked together by cosine similarity, and at
+        most $m$ of them are added.}
+    \label{fig:system}
+\end{figure}
+
+\subsubsection{Embedding Model and Search.}
+The text of each chunk, starting with its heading where it has one, was
+embedded with BAAI/bge-small-en-v1.5, and each question was embedded with the
+same model. FAISS then gave the cosine similarity between the question and
+every chunk. A long section that was split into pieces, as described in
+Section~\ref{sec:chunking}, takes the score of its best piece. Laksono and
+Rijati~\cite{laksono2026citation} used a hybrid retriever that also searches by
+keywords, while this study used the embedding search alone to keep the method
+simple.
 
 \subsection{Experimental Design}
-Three conditions will be compared:
-\begin{enumerate}
-    \item \textbf{Baseline (a):} the top-$k$ sections most similar to the question.
-    \item \textbf{Reference-aware retrieval (b):} start from the top-$k$ sections
-          of (a). In the reference graph, collect their out-neighbours (the sections
-          they refer to) and their in-neighbours (the sections that refer to them),
-          excluding sections already retrieved. Rank these collected sections using the
-          same similarity score the retriever uses to get the top-$k$, and add only the
-          top $m$ after the original $k$.
-    \item \textbf{Quantity control (c):} the top-$(k+m)$ sections most similar to
-          the question, without using the graph. This follows the quantity control of
-          Laksono and Rijati~\cite{laksono2026citation}, which separates the effect of
-          the graph from the effect of simply retrieving more sections. In this study,
-          (b) and (c) retrieve exactly the same number of sections.
-\end{enumerate}
-The values of $k$ and $m$ are configurable. They will start at $k=5$ and $m=3$.
-$k$ is kept small compared to the total number of sections so that the
-baseline does not already retrieve most of the document, and $m$ is kept
-smaller than $k$ so that the added sections supplement the original retrieval
-rather than replace it. Both may be adjusted once the number and length of the
-sections are known.
+\label{sec:design}
 
-The retrieved sections will be passed to a language model to generate answers,
-but only as a demonstration that the pipeline works. Like Laksono and
-Rijati~\cite{laksono2026citation}, the generated answers will not be formally
-graded, since only the retrieval step changes between conditions.
+\subsubsection{Comparison with Cosine Similarity Search Alone.}
+Reference-aware retrieval was compared with cosine similarity search alone,
+which retrieves
+the top $k+m$ sections, so that both are allowed the same number of sections.
+This follows the quantity control of Laksono and
+Rijati~\cite{laksono2026citation}, which separates the effect of the links from
+the effect of simply retrieving more sections.
+
+\subsubsection{Configurations of \texorpdfstring{$k$ and $m$}{k and m}.}
+Instead of fixing one value of $k$ and $m$, every combination of $k$ and $m$,
+each at least 1, that allows from 2 to 5 sections in total was run, which gives
+10 configurations. The configurations were grouped by how many sections they
+are allowed to return, $k+m$. For example, when four sections are allowed,
+cosine similarity search alone returns the top 4, while reference-aware
+retrieval can return the top 3 plus one linked section, the top 2 plus two
+linked sections, or the top 1 plus three linked sections.
+
+The main comparison follows the links in both directions. Every configuration
+was also run with the outgoing links only and with the incoming links only, to
+see which direction helps more.
+
+\subsubsection{Demonstration Answers.}
+The retrieved sections were also passed to a language model (Claude Opus 5.5)
+to generate answers, but only as a demonstration that the pipeline works. The
+model was told to answer from the retrieved sections only and to name the
+section behind each statement. Like Laksono and
+Rijati~\cite{laksono2026citation}, the generated answers were not graded, since
+only the retrieval step changes between configurations.
 
 \subsection{Evaluation Data}
-A set of about 40 questions will be created. Following Laksono and
-Rijati~\cite{laksono2026citation}, a language model will draft the questions
-and their answers, and the researcher will then check each one against the
-handbook and fix any errors. The questions will be written the way a student
-would ask them, in the first person and in everyday words instead of the
-wording of the handbook, and they will be written before any retrieval is run,
-so that no question is chosen or removed because of how a condition performed
-on it. Each question will be labelled with the sections
-needed to fully answer it and placed in one of three groups:
-\begin{enumerate}
-    \item \textbf{Single-hop:} one section is enough to answer the question.
-    \item \textbf{Multi-hop explicit:} the answer needs two or more sections
-          connected by an explicit reference.
-    \item \textbf{Multi-hop implicit:} the answer needs two or more sections
-          connected by an implicit reference.
-\end{enumerate}
-As in Laksono and Rijati~\cite{laksono2026citation}, the questions will be
-validated by a single researcher, which is a limitation of this study. To allow
-others to check them, the questions and their labels will be released together
-with the code.
+\label{sec:data}
+A set of 50 synthetic questions was made. Following Laksono and
+Rijati~\cite{laksono2026citation}, the questions were drafted by a language
+model (Claude Opus 5.5) and then checked by the researcher. They were drafted
+in three ways:
+\begin{itemize}
+    \item \textbf{From one section.} The model was given one section and asked
+          for a question about it.
+    \item \textbf{From a reference.} The model was given two sections where one
+          refers to the other, and asked for a question that needs both to be
+          fully answered. The pairs came from the full reference list, so they include
+          references that are not in the graph.
+    \item \textbf{From a student situation.} The model was given a section of
+          Academic Information or Support Services and Facilities and asked for
+          a situation that a student could be in that also involves another
+          rule, such as a student who takes a leave of absence for health
+          reasons and asks whether they can still graduate with honors.
+\end{itemize}
+One more question was written by the researcher.
+
+\subsubsection{How the Needed Sections Were Found.}
+First, a language model (Claude Sonnet 5.5) read each of the 165 sections
+against the question and said whether it helps to answer it. A second model
+(Claude Opus 5.5) then wrote a short answer and named the sections it used to
+create the answer, and these were labelled as the needed sections of the
+question. The researcher then checked each question, its answer, and its needed
+sections against the handbook, and accepted or rejected the question. In a
+final pass, a language model (Claude Opus 5.5) read every section labelled as
+needed against the question and its answer, and removed a section when another
+needed section already answered what was asked. This changed 16 questions, and
+the researcher accepted each change.
+
+\subsubsection{Question Groups.}
+In total, 105 questions were drafted and 45 were rejected in the check.
+Including the one question written by the researcher, this left 61 questions,
+and four of them were reworded by the researcher. Each question is in one of
+two groups:
+\begin{itemize}
+    \item \textbf{Single-hop:} one section is needed. 36 questions.
+    \item \textbf{Multi-hop:} two or more sections are needed. 25 questions.
+\end{itemize}
+Laksono and Rijati~\cite{laksono2026citation} used 20 single-hop and 20
+multi-hop questions, and the two groups were made equal here as well: all 25
+multi-hop questions were used, and 25 of the 36 single-hop questions were drawn
+at random. Of the 50 questions, 23 were drafted from one section, 8 from a
+reference, 18 from a student situation, and one was written by the researcher.
+
+Of the 25 multi-hop questions, 4 have a needed section with an explicit
+reference to another needed section, and 6 have one with an implicit
+reference. In the other 15, the needed sections do not refer to each other.
+Of these 10 references, 7 are in the reference graph and 3 are not.
+
+\subsubsection{Limitations of the Questions.}
+As in Laksono and Rijati~\cite{laksono2026citation}, the questions were checked
+by a single researcher, which is a limitation of this study. To allow others to
+check them, the questions and their needed sections are released together with
+the code.
 
 \subsection{Evaluation Metrics}
-Two metrics from Laksono and Rijati~\cite{laksono2026citation} will be used:
-\begin{enumerate}
-    \item \textbf{Recall:} the share of the needed sections that were retrieved.
-          If a question needs two sections and only one is retrieved, the recall is 0.5.
-    \item \textbf{Full-Hit Rate:} whether \emph{all} the needed sections were
-          retrieved, 1 if yes and 0 if not, averaged over the questions. This is
-          stricter than recall, since a multi-hop question cannot be fully answered with
-          only part of the needed sections.
-\end{enumerate}
-Both metrics will be reported for each condition and for each group of
-questions. Conditions (a) vs.\ (b) and (b) vs.\ (c) will be compared using the
-Wilcoxon signed-rank test, which Laksono and Rijati~\cite{laksono2026citation}
-used because it works for small, paired samples.
+\label{sec:metrics}
+Three metrics were computed for each question and then averaged over the
+questions:
+\begin{itemize}
+    \item \textbf{Recall:} the share of the needed sections that were
+          retrieved. If a question needs two sections and only one is
+          retrieved, the recall is 0.5. This metric follows Laksono and
+          Rijati~\cite{laksono2026citation}.
+    \item \textbf{Precision:} the share of the retrieved sections that are
+          needed. If four sections are retrieved and one of them is needed, the
+          precision is 0.25. Text that has nothing to do with the question acts
+          as noise and makes a language model answer worse~\cite{shi2023distracted},
+          so a higher precision is better.
+    \item \textbf{F1:} Recall alone rewards returning many sections, and
+          Precision alone rewards returning few, so F1 combines the two into one
+          score, $F_1 = 2PR/(P+R)$, where $P$ is precision and $R$ is
+          recall~\cite{vanrijsbergen1979ir,chinchor1992muc4}. In this study,
+          Recall and Precision have the same weight, since a missed section
+          leaves the answer incomplete and an unneeded section adds
+          noise~\cite{shi2023distracted,liu2024lost}.
+\end{itemize}
+
+\subsubsection{Significance Test.}
+Each configuration of reference-aware retrieval was compared with cosine
+similarity search alone at the same number of sections allowed, for example the
+top 3 plus one link against the top 4. A two-sided Wilcoxon signed-rank test on
+the F1 of each question was used to determine whether the difference between
+the two is significant. Questions whose F1 was the same under both were left
+out, and the exact p-value was used. The same test compared the three
+directions of the links with each other at every configuration.
 
 \subsection{Rationale for the Design}
 Section-based chunking was chosen because methods that keep the document's
 structure found the correct sections most often on the German Civil Code. On
 the same corpus, LLM-heavy methods such as contextual chunking, RAPTOR, and
 Lumber-style chunking performed relatively worse and were slower to
-build~\cite{prior2026german}. Reference expansion adds no LLM calls when
-building the index, and each added section can be traced back to a specific
-reference. Ranking the added sections by similarity is a simple version of the
-integrated scoring that Laksono and Rijati~\cite{laksono2026citation} list as
-future work. Finally, evaluating only the retrieval step follows both Laksono
-and Rijati~\cite{laksono2026citation} and Prior et al.~\cite{prior2026german},
-and keeps the comparison focused on the part of the pipeline that actually
-changes.
+build~\cite{prior2026german}. Building the reference graph needs no language
+model, and each added section can be traced back to a specific reference. A
+language model was only used to make the full reference list and the test
+questions,
+which measure the method and are not part of it. Ranking the added sections by
+similarity is a simple version of the integrated scoring that Laksono and
+Rijati~\cite{laksono2026citation} list as future work. Finally, evaluating only
+the retrieval step follows both Laksono and Rijati~\cite{laksono2026citation}
+and Prior et al.~\cite{prior2026german}, and keeps the comparison focused on
+the part of the pipeline that actually changes.
 
-%-------------------------------------------------------------------------
-\section{Dataset}
-
-\paragraph{Corpus.} The corpus is the UP Visayas Student Handbook for Academic
-Year 2024--2025, published by the University of the Philippines Visayas and
-publicly available as a PDF on the UPV
-website.\footnote{\url{https://our.upv.edu.ph/media/attachments/2025/06/02/upv-student-handbook-for-ay-2024-2025.pdf}}
-The handbook is about 200 pages long and contains the University's academic
-policies, student services, and rules on student conduct. This study will use
-three of its parts:
-\begin{enumerate}
-    \item \textbf{Academic Information} (pp.~16--44): rules on admission,
-          registration, grading, scholastic delinquency, leave of absence, and
-          graduation. Its rules are organized under run-in headings and refer to each
-          other implicitly, as in ``in accordance with the rules on Dismissal.''
-    \item \textbf{Support Services and Facilities} (pp.~45--77): information on
-          guidance and counseling, scholarships, and residential, health, and library
-          services. This part contains very few cross-references.
-    \item \textbf{University Policies and Guidelines for Students}
-          (pp.~78--167): the Rules and Regulations on Student Conduct and Discipline, the
-          UP Anti-Sexual Harassment Code, and the rules on student organizations and
-          fraternities. These are organized into numbered sections and contain many
-          explicit references, as in ``the misconduct defined in Section~2 (a).''
-\end{enumerate}
-
-\paragraph{Test questions.} No question-answering dataset exists for this
-handbook, so a set of about 40 questions will be created as described in T5.
-The questions, their labelled sections, and their groups will be released on
-GitHub together with the code.
-
-\paragraph{Descriptive statistics.} The following will be reported:
+\subsection{Tools}
 \begin{itemize}
-    \item the number of sections in each part of the handbook,
-    \item the distribution of section lengths in tokens,
-    \item the number of explicit and implicit references (edges in the reference
-          graph), and the precision of their automatic extraction, which is the share of
-          extracted references that the manual check finds correct,
-    \item the number of incoming and outgoing references per section, including
-          the most-referenced sections, and
-    \item the number of questions in each of the three groups: single-hop,
-          multi-hop explicit, and multi-hop implicit.
-\end{itemize}
-
-%-------------------------------------------------------------------------
-\section{Tools and Packages}
-\begin{itemize}
-    \item \textbf{Python} and \textbf{Jupyter Notebook} for all experiments.
+    \item \textbf{Python} for all scripts, and a \textbf{Jupyter notebook} that
+          runs them in order.
     \item \textbf{PyMuPDF} for extracting text from the handbook PDF.
     \item \textbf{Python \texttt{re}} (regular expressions) for splitting sections
           and finding explicit references.
@@ -356,12 +618,15 @@ GitHub together with the code.
           from Hugging Face designed for retrieval, small enough to run without a GPU.
     \item \textbf{FAISS} as the vector store, which Laksono and
           Rijati~\cite{laksono2026citation} also used.
-    \item \textbf{Claude (Anthropic API)} for drafting the test questions and
-          generating the demonstration answers.
-    \item \textbf{pandas} and \textbf{matplotlib} for analysis and charts.
+    \item \textbf{Claude (Anthropic API)}: Claude Opus 5.5 for drafting the test
+          questions, labelling the sentences of the full reference list, and
+          generating the demonstration answers, and Claude Sonnet 5.5 for
+          reading the sections when the full reference list and the needed
+          sections were made.
+    \item \textbf{pandas} and \textbf{matplotlib} for analysis and charts, and
+          \textbf{Mermaid} for the diagrams.
     \item \textbf{SciPy} for the Wilcoxon signed-rank test.
-    \item \textbf{GitHub} for the code and dataset, and \textbf{Overleaf} for the
-          report.
+    \item \textbf{GitHub} for the code and dataset.
 \end{itemize}
 
 %-------------------------------------------------------------------------

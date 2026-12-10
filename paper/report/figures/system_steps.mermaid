@@ -1,0 +1,24 @@
+---
+config:
+  layout: elk
+  elk:
+    nodePlacementStrategy: BRANDES_KOEPF
+    considerModelOrder: NODES_AND_EDGES
+---
+flowchart TD
+    Q["Question"]
+    K["Top k sections"]
+    O["Sections they refer to"]
+    I["Sections that refer to them"]
+    L["Linked sections not yet retrieved"]
+    M["Up to m linked sections"]
+    A["Top k sections and up to m linked sections"]
+
+    Q -- "ranked by cosine similarity" --> K
+    K -- "outgoing links" --> O
+    K -- "incoming links" --> I
+    O --> L
+    I --> L
+    L -- "ranked by cosine similarity" --> M
+    K -- "kept" --> A
+    M -- "added" --> A
