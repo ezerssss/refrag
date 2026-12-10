@@ -1160,3 +1160,9 @@ Before the paid calls, the retrieval alone was run. It matches the brief:
 
 ### Differs from the proposal
 - Nothing new. The demo question is not a test question, as in the T12 entry.
+
+## Demo script for the live presentation (Dec 11)
+
+`evaluation/demo/ask.py` takes any question typed in the terminal and answers it twice with `claude-opus-5-5`: once from the baseline (top k+m) and once from reference-aware retrieval (top k plus up to m links), with k and m from `retrieve.py`. It prints the sections each way returned, the ones added by a link after a `|`, and the answer. The prompt is two sentences: answer using only these sections, and say so if the answer is not in them. It saves nothing and is only for the live demo, not for any result. Run from inside `evaluation/`: `../rag/.venv/bin/python demo/ask.py "question"`.
+
+Checked on the dorm drinking question. The baseline answer finds the rule in conduct-2 but says the penalty is not in its sections. The reference-aware answer gets conduct-25 and conduct-26 from links and gives the penalty, 7 to 30 days of suspension and expulsion the fourth time. Two calls per question.
