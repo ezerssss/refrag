@@ -26,9 +26,10 @@ The scripts that call a model read the API key from `../rag/.env`.
 After the two build steps of `../rag/`, from inside `evaluation/`:
 
 1. `python src/graph_recall.py` prints the precision and the recall of the graph, and writes `outputs/missed_links.csv`.
-2. `python src/evaluate.py data/questions.csv` writes every file in `outputs/results/` except `settings.csv`.
+2. `python src/evaluate.py data/questions.csv` writes `per_question.csv`, `summary.csv`, `tests.csv`, `missed_sections.csv` and `missed_counts.csv` in `outputs/results/`.
 3. `python src/compare_settings.py data/questions.csv` writes `outputs/results/settings.csv`, the side table of other values of k and m.
-4. `python src/plot_results.py` and `python src/plot_section_lengths.py` write `outputs/figures/`.
+4. `python src/compare_limits.py data/questions.csv` writes the main comparison to `outputs/results/limits.csv` and `outputs/results/sections_allowed.csv`.
+5. `python src/plot_results.py` and `python src/plot_section_lengths.py` write `outputs/figures/`.
 
 These call the Claude API:
 

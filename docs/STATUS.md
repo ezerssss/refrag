@@ -1030,6 +1030,12 @@ All paths are from `evaluation/`.
 - `plot_results.py` draws only Recall from `summary.csv`, and the report does not include `recall.pdf`. With one entry left, the loop over `METRICS` could go.
 - The notebook: the section on `compare_limits.py` has no number and sits between 5 and 6. It says "from 2 to 10", and it and section 5 use the older words "setting", "the system" and "plain search".
 
+### Cleanup after the commit (Ezra's OK, Dec 11)
+Done after `950740f`, from the list above:
+- `README.md`, the Run list: step 2 now names the five files `evaluate.py` writes, and a new step 4 runs `compare_limits.py`, which writes the main comparison to `limits.csv` and `sections_allowed.csv`. The figure step is now step 5.
+- The notebook: the section on `compare_limits.py` is now "6. Reference-aware retrieval against cosine similarity search alone". Figure and Demo answers are now 7 and 8. Its text and section 5 say "configuration" for "setting", "reference-aware retrieval" for "the system", and "cosine similarity search alone" for "plain search". So does the demo line, which said "the plain top 8". "The system in `rag/`" in the first two cells stays, since there it names the folder. Only text cells changed, so the saved outputs are as they were. The notebook is valid and Black passes.
+- Still left, until Ezra decides whether the zip keeps them: the runs up to 10 sections allowed, the older comparison and the missed-section analysis in `evaluate.py`, `compare_settings.py`, and the Recall figure that the report does not use.
+
 ### Differs from the plan
 - The plan names only the text sentence for the notebook. The cell that showed `full_hit_rate.png` and the heading and line of section 6 changed too, because the figure is deleted and the notebook has to run.
 
