@@ -332,6 +332,7 @@ Not part of the current plan. No coding session should start this on its own.
     - Not in the paper either (Ezra): questions that ask several things at once as a weak point, and the claim that referring sections explain the thing themselves.
 61. Full-Hit Rate is taken out of the code too, not only the paper (Ezra, Dec 11). The code goes in the submission zip and should not report a measure the paper dropped. Task T10. This changes the note of decision 58 that the old result files stay as they were: they lose the full hit column, and every other number in them stays the same.
 62. New demo answers (Ezra, Dec 11). The old ones were made at the top 5 plus up to 3 links against the top 8, outside the two to five sections of decision 60. The new demo is one question, q022 ("the dean gave me a 2 week suspension, when does it actually take effect"), answered twice: once from reference-aware retrieval at the top 4 plus one link, both directions, and once from the top 5 of cosine similarity search alone. It is the example of Section 4.2 of the paper: the link adds conduct-18, a needed section the top 5 misses. Same model (`claude-opus-5-5`) and same instructions as before. Two paid calls. The old answers are replaced; git keeps them. Task T11.
+63. The demo question changes to the beer in the dorm question of the introduction (Ezra, Dec 11, night): "me and my friends were drinking beer in the university dorm, is that okay?" q022 was not relatable and the link helped it at only one configuration. The beer question closes the loop with the introduction: Section 2 is 2nd and Section 25 (Sanctions, the penalty) only 12th by similarity, and at the top 3 plus two links the link from Section 25 to Section 2 brings Section 25 in, while the top 5 takes Academic Load and a fraternity rule instead. It is not one of the 50 test questions, which the paper says in one sentence; the demo is not graded. Configuration: the top 3 plus two links against the top 5, both directions. Two paid calls. The q022 answers are replaced; git keeps them. Task T12.
 
 ## Tasks
 
@@ -861,6 +862,27 @@ Decision 62. The paper's Section 3.5 shows one question answered from two sets o
 - STATUS.md entry: what changed in `answer.py`, the sections each way returned, the token usage of the two calls as `answer.py` printed it, and in two or three plain sentences what each answer says and what the answer from the top 5 leaves out. The main session writes Section 3.5 of the paper from this.
 - Stop and ask Ezra before: any paid call beyond the two, or if the sections in step 3 differ from the paper.
 - Prompt: `Do task T11 only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
+
+### T12. Demo answers for the beer in the dorm question (about 30 min, two paid calls)
+Decision 63. T11 made the demo answer q022 at the top 4 plus one link and the top 5. This task makes it answer the introduction's beer question at the top 3 plus two links and the top 5. Same model and same instructions.
+- Before anything changes: write down the checksum of every file in `evaluation/outputs/`, `evaluation/data/` and `rag/outputs/`. None may change.
+- Where it is today (run from `evaluation/`): `demo/answer.py` has `K = 4`, `M = 1` and `QUESTIONS = "data/questions.csv"`, and loads its question with `load_questions` from `evaluate.py`. `demo/demo_answers.json` and `demo/demo_answers.md` hold the q022 answers. The notebook's demo text cell and `README.md` describe q022.
+- Do:
+  1. Add `demo/demo_questions.csv` with the same columns as `data/questions.csv` (`id,question,answer,needed,group`) and one row: id `beer`, question `me and my friends were drinking beer in the university dorm, is that okay?`, answer left empty, needed `conduct-2 conduct-25`, group `multi-hop`. Do not add it to `data/questions.csv`: it is not a test question.
+  2. In `answer.py`, set `K = 3`, `M = 2` and point `QUESTIONS` at `demo/demo_questions.csv`. Change nothing else unless the script breaks without it; if it does, say what and why in STATUS.md.
+  3. Delete the old `demo_answers.json` and `demo_answers.md` with `git rm`, so the new files hold only the beer question.
+  4. Before the paid calls, run only the retrieval for the beer question and show Ezra the sections each way returns. It must match: reference-aware retrieval, top 3 plus two links, returns fraternity-preamble, conduct-2, fraternity-I-1, then conduct-26 (Summary Actions) and conduct-25 (Sanctions) added by links; the top 5 returns the same first three, then academic-3 (Academic Load) and fraternity-I-3. If it does not match, stop and tell Ezra.
+  5. Run `python demo/answer.py beer reference_aware` and `python demo/answer.py beer cosine`. Two paid calls, no more. If a call fails, stop and tell Ezra before trying again.
+  6. Update the notebook's demo text cell and `README.md` so they describe the new demo: the introduction's beer question, not one of the 50 test questions, at the top 3 plus two links against the top 5. Use the paper's words: "reference-aware retrieval", "the baseline" (the top k+m sections by cosine similarity, with no links), "configuration". Rerun the notebook on a fresh kernel.
+- Do not: change the search, the graph, the test questions, any result file, or any file in `rag/`, `paper/` or `docs/` other than your `STATUS.md` entry. Do not answer other questions. Do not grade the answers.
+- Done when:
+  - `demo/demo_answers.md` has the beer question with two answers, and the sections listed for each way are the ones in step 4.
+  - Every section an answer names was among the sections returned for that way (`answer.py` prints this).
+  - The checksums from the start are unchanged.
+  - The notebook runs on a fresh kernel with no error. Black passes and there are no comments.
+- STATUS.md entry: what changed, the sections each way returned, the token usage of the two calls, and in two or three plain sentences what each answer says, in particular whether each one gives the penalty for drinking in the dorm. The main session writes Section 3.5 of the paper from this.
+- Stop and ask Ezra before: any paid call beyond the two, or if the sections in step 4 differ.
+- Prompt: `Do task T12 only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
 
 ## How to use sessions
 - Planning chat: decisions, scope, and writing the paper. Since Nov 16 evening this is the main Claude Code session in this repo, not claude.ai. This file is the master copy of the plan.
