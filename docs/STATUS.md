@@ -1163,6 +1163,60 @@ Before the paid calls, the retrieval alone was run. It matches the brief:
 
 ## Demo script for the live presentation (Dec 11)
 
-`evaluation/demo/ask.py` takes any question typed in the terminal and answers it twice with `claude-opus-5-5`: once from the baseline (top k+m) and once from reference-aware retrieval (top k plus up to m links), with k and m from `retrieve.py`. It prints the sections each way returned, the ones added by a link after a `|`, and the answer. The prompt is two sentences: answer using only these sections, and say so if the answer is not in them. It saves nothing and is only for the live demo, not for any result. Run from inside `evaluation/`: `../rag/.venv/bin/python demo/ask.py "question"`.
+`rag/src/ask.py` takes any question typed in the terminal and answers it twice with `claude-opus-5-5`: once from the baseline (top k+m) and once from reference-aware retrieval (top k plus up to m links), with k and m from `retrieve.py`. It prints the sections each way returned, the ones added by a link on their own line, and the answer. The prompt is two sentences: answer using only these sections, and say so if the answer is not in them. It saves nothing and is only for the live demo, not for any result. Run from inside `rag/`: `.venv/bin/python src/ask.py "question"`.
 
 Checked on the dorm drinking question. The baseline answer finds the rule in conduct-2 but says the penalty is not in its sections. The reference-aware answer gets conduct-25 and conduct-26 from links and gives the penalty, 7 to 30 days of suspension and expulsion the fourth time. Two calls per question.
+
+## T14. Take out the code the paper does not use (2026-12-11)
+- Before anything changed, `evaluation/outputs/` was copied to the scratch folder, and every file in `evaluation/outputs/`, `evaluation/data/` and `rag/outputs/` got a checksum (24 files).
+
+### The number map
+Every number in Sections 2 and 3 and the Discussion of `paper/report/main.tex` that comes from `evaluation/outputs/` or `evaluation/src/`, and where it comes from now. "Recomputed" means I worked it out again from the kept code after the change and got the paper's number.
+- Tables 3 to 9: `outputs/results/limits.csv` from `compare_limits.py`. The baseline rows are its `plain_` columns, the other rows its `system_` columns. Group `all` with direction both, outgoing and incoming gives Tables 3, 8 and 9. Groups `single-hop`, `link in the graph`, `link not in the graph` and `multi-hop with no link` give Tables 4 to 7. A script in the scratch folder read all seven tables out of `main.tex` and compared them with the new `limits.csv`: 490 cells, none differ.
+- "10 configurations" (2.6): `compare_limits.py`, every k and m with k+m from 2 to 5.
+- The 7 questions linked in the graph, the 3 not in the graph and the 15 with no link (2.7, and the Discussion): `prepare`, `describe_link` and `groups_of` in `compare_limits.py`, from `data/gold_references.csv` and the graph. They are the `questions` column of `limits.csv`. The split of the 10 into 4 explicit and 6 implicit is from the T5 work in `dataset/questions/`, not from `evaluation/src/`.
+- Table 2, the 7 wrong links, and the 18 of 18 and 4 of 12: the printout of `graph_recall.py`, which this task did not touch. The 8 missed links are in `outputs/missed_links.csv`, which is the same as at the start. The split into 4, 2 and 2 was done by hand by the main session from that file.
+- "28 of the 50 questions" had no link for the top 1 (3.2): `limits.csv`, top 1 + 1 link returns 1.44 sections on average, so 22 got a link and 28 did not. Recomputed: 28.
+- "higher on 21 questions, lower on 2 and the same on 27", "Recall was higher on only 3 questions and lower on 2" (3.2, the top 3 + 1 link against the top 4): no file has them. `limits.csv` has 23 questions whose F1 differed (21 + 2). Recomputed with `measures` and `reference_aware`: 21, 2, 27 and 3, 2.
+- "rose on 15 questions and fell on 2" (3.3, single-hop, the top 3 + 2 links against the top 5): `limits.csv` has 17 differing. Recomputed: 15 and 2.
+- "the F1 changed on only 4 or 5 of them" (4.2, the 7 linked questions): the `questions_differing` column of `limits.csv`. It is 4 or 5 at the top 2 + 1 (5), top 3 + 1 (4), top 4 + 1 (4) and top 3 + 2 links (5), but 6 at the top 1 + 1, top 2 + 2 and top 2 + 3 links, and 7 at the top 1 + 2, 1 + 3 and 1 + 4 links. The files did not change, so this was already true before the task. See the last list.
+- "2 of the 30 comparisons" between the directions (3.4), and the test between directions named in 2.8: no script makes them. The main session ran them by hand on Dec 11. Recomputed with `signed_rank_test` of `compare_limits.py`: 30 comparisons, two below 0.05, the top 3 + 1 link outgoing against incoming (p 0.0319) and the top 3 + 2 links outgoing against both (p 0.0085). Both favour the outgoing links, as the paper says.
+- "at most 0.06 in Recall and 0.03 in F1" between the directions (3.4): `limits.csv`, group `all`. The largest gaps are 0.06 and 0.033.
+- 3.44, 3.58 and 3.88 sections (4.2): `limits.csv`, `system_sections` of the top 3 + 2 links, outgoing, incoming and both.
+- The UP Privacy Notice in the top 5 for 10 of the 50 questions and needed by none (4.5): until this task it was in `per_question.csv` (the `returned` column of the top 5), which is now deleted. The number still comes from kept code: the top 5 is `rankings[q][:5]` from `prepare`, the same list as the baseline at five sections allowed. Recomputed: 10, and needed by 0. No kept file writes it.
+- Numbers outside this task's files, left as they were: Table 1, the 165 chunks and the 21 long sections (`rag/outputs/`); 37 of 165 sections with a link (`rag/outputs/references/section_degrees.csv`, counted again: 37); 30 of 165 sections that make a reference and 21 to a specific section (`data/gold_references.csv`, counted again: 30 and 21); the questions and the drafting counts (`dataset/questions/`); Section 2 1st and Section 25 10th in the demo (the main session's check, NOTES.md).
+
+### What was removed, and why the paper does not use it
+All paths are from `evaluation/`. Every file was removed with `git rm`.
+- `src/evaluate.py`. It made the older three-way comparison (top 5, top 5 plus up to 3 links, top 8), the test on Recall and the missed-section analysis, which decision 59 dropped from the paper. The functions that `compare_limits.py` and `demo/answer.py` use (`write_csv`, `load_questions`, `load_answer_key_links`, `graph_pairs`, `describe_link`, `groups_of`, `prepare`, `signed_rank_test`) moved into `compare_limits.py` with their bodies as they were, except for three changes. `prepare` returns only the questions, the rankings and the graph, since the token counts and the answer key links it also returned were used only by the old comparison. `write_csv` loses its `fields` argument, which only the missed-section file used. `yes_no` is written out in its one remaining use in `describe_link`. Moving them leaves less code than keeping a trimmed `evaluate.py`, whose name would no longer say what it does. `demo/answer.py` now imports `load_questions` from `compare_limits`.
+- `src/compare_settings.py`: the side table of other k and m (decision 47), which `compare_limits.py` replaced.
+- `src/plot_results.py`, `outputs/figures/recall.pdf` and `.png`: the Recall figure of the three-way comparison. The report does not include it.
+- `outputs/results/per_question.csv`, `summary.csv`, `tests.csv`, `missed_sections.csv`, `missed_counts.csv` (from `evaluate.py`) and `settings.csv` (from `compare_settings.py`): no kept script writes them.
+- `src/compare_limits.py` now runs only the configurations with k+m from 2 to 5 (decision 60). `STARTS` and `LIMITS` became one constant, `MOST_SECTIONS = 5`. The loops keep their order (direction, then m, then k), so the rows that stay keep their order.
+- The notebook lost its sections 4 (three ways of searching), 5 (other k and m) and 7 (Recall figure). Section 6 is now "4. Reference-aware retrieval against the baseline", and the demo is section 5. The text of the new section 4 was rewritten in the paper's words, says that every configuration from 2 to 5 sections allowed is run, and says the baseline is the row marked "(plain)" in the table.
+- `README.md`: the first paragraph says only what `compare_limits.py` does, in the paper's words, and the Run list has three steps: `graph_recall.py`, `compare_limits.py`, `plot_section_lengths.py`.
+
+### How each line of "Done when" was checked
+- The rows. `limits.csv` had 450 rows and has 180, and `sections_allowed.csv` had 204 rows and has 84. A script in the scratch folder took the old rows with k+m from 2 to 5 and compared them with the new files: both equal, with the same header, the same values and the same order. The ten lines `compare_limits.py` prints are the ten rows of Table 3.
+- The number map: above, each with the kept script or file it comes from.
+- `evaluation/data/` and `rag/outputs/` have the same checksums as at the start. In `evaluation/outputs/` the only changes are the eight deleted files and the two rewritten files of `compare_limits.py`. `missed_links.csv` and both `section_lengths` figures are the same.
+- No kept file names a removed script or output. A case-blind search of the tracked files outside `docs/` and `paper/` for `evaluate.py`, `from evaluate`, `compare_settings`, `plot_results`, the eight output names and `quantity_control` or "quantity control" finds only `CLAUDE.md`, which names "quantity control" as the third condition of the proposal. No kept code calls `baseline`, `quantity_control`, `summarize`, `run_tests`, `missed_sections`, `count_missed`, `print_table` or `link_kind`.
+- The notebook ran from top to bottom on a fresh kernel with no error (`jupyter nbconvert --to notebook --execute --inplace`, about 3 minutes). It has no error or stderr output and no path of the machine. The run changed no file in `evaluation/outputs/`, `evaluation/data/` or `rag/outputs/`.
+- `demo/answer.py` imports with no error, and `write_markdown` writes `demo_answers.md` again from `demo_answers.json`, byte for byte the same.
+- Black 26.12.0 passes on `compare_limits.py`, `answer.py` and the notebook (from a throwaway venv in the scratch folder). No comments or docstrings.
+- No paid call was made.
+
+### Noticed, not touched
+- The test between the three directions (2.8 and 3.4) is in the paper, but no script in the repo runs it. The code in the zip does not give the "2 of 30". Adding it to `compare_limits.py` would be a loop of about ten lines over the 10 configurations and the 3 pairs. That is for the main session to decide.
+- The same holds for the counts per question in 3.2 and 3.3 (21, 2, 27; 3, 2; 15, 2) and the Privacy Notice count in 4.5. The kept code gives them, but no file holds them.
+- "the F1 changed on only 4 or 5 of them" in 4.2 is true at the configurations with the large gains, but not at all of them (above). The main session may want to name the configurations or say "4 to 7".
+- `limits.csv`, `sections_allowed.csv` and the lines `compare_limits.py` prints still say `system` and `plain` (columns `system_recall`, `plain_f1` and so on, and rows "top n (plain)"). The paper says "reference-aware retrieval" and "the baseline". Renaming them would change the header of both files.
+- `README.md` and the notebook's section 3 still say "answer key" for `data/gold_references.csv`, which the paper calls the full reference list. The folder `dataset/answer_key/` has the same name.
+- Another session moved `evaluation/demo/ask.py` to `rag/src/ask.py` while this task ran (a staged rename) and changed its note above. I did not touch either.
+
+### Differs from the plan
+- `evaluate.py` is deleted and its kept functions are in `compare_limits.py`. The plan allows either way.
+- The notebook's new section 4 has one more sentence than the plan names, saying that the baseline is the row marked "(plain)", since the table it shows uses that word.
+
+### Differs from the proposal
+- Nothing new. The three-way comparison and the side table of other k and m were already dropped from the paper by decisions 58 to 60.

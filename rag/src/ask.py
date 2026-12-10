@@ -3,9 +3,6 @@ import sys
 
 import anthropic
 
-sys.path += ["../rag/src", "src"]
-
-from ask_model import load_api_key
 from build_graph import load_graph
 from retrieve import K, M, reference_aware
 from search import build_index, rank_sections
@@ -15,6 +12,15 @@ PROMPT = (
     "Answer the student's question using only these sections of the UPV "
     "Student Handbook. If the answer is not in them, say so."
 )
+
+
+def api_key():
+    with open(".env") as f:
+        for line in f:
+            name, _, value = line.strip().partition("=")
+
+            if name == "ANTHROPIC_API_KEY":
+                return value
 
 
 def answer(client, question, sections, by_id):
@@ -33,24 +39,25 @@ def answer(client, question, sections, by_id):
 def main():
     question = sys.argv[1]
 
-    with open("../rag/outputs/chunks.json") as f:
+    with open("outputs/chunks.json") as f:
         chunks = json.load(f)
 
     by_id = {c["id"]: c for c in chunks}
     ranking = [s for s, _ in rank_sections(build_index(chunks), question)]
-    outgoing, incoming = load_graph("../rag/outputs/references/edges.csv")
+    outgoing, incoming = load_graph()
 
     baseline = ranking[: K + M]
     system = reference_aware(ranking, outgoing, incoming)
 
-    client = anthropic.Anthropic(api_key=load_api_key())
+    client = anthropic.Anthropic(api_key=api_key())
 
     print(f"\n=== Baseline: top {K + M} ===")
     print("Sections:", ", ".join(baseline), "\n")
     print(answer(client, question, baseline, by_id))
 
     print(f"\n=== Reference-aware: top {K} + {M} links ===")
-    print("Sections:", ", ".join(system[:K]), "| from links:", ", ".join(system[K:]), "\n")
+    print("Sections:", ", ".join(system[:K]))
+    print("From links:", ", ".join(system[K:]), "\n")
     print(answer(client, question, system, by_id))
 
 
