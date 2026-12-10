@@ -94,9 +94,9 @@ Student Conduct and Discipline. Section 2 of the conduct rules lists the
 specific forms of misconduct, such as drinking alcoholic beverages in the
 dormitories, while Section 25 gives the sanction for each one by referring back
 to Section 2, as in ``the misconduct defined in Section 2 (c).'' A student who
-asks whether it is okay to drink beer in the dormitory will retrieve Section 2,
-since it describes the act, but the penalty is in Section 25, which names the
-act only by its letter in Section 2. The academic rules also contain implicit
+asks what happens if they are caught drinking in the dormitory will retrieve
+Section 2, since it describes the act, but the answer is in Section 25, which
+names the act only by its letter in Section 2. The academic rules also contain implicit
 references. One example is the rule on permanent disqualification, which
 applies to a student ``dropped in accordance with the rules on Dismissal.''
 This names a topic instead of a section number.
@@ -997,22 +997,24 @@ of the outgoing links alone.
 \subsection{Demonstration Answers}
 One question was answered twice by a language model
 (Section~\ref{sec:design}): the question from the introduction, ``me and my
-friends were drinking beer in the university dorm, is that okay?'' It is not
-one of the 50 test questions, and the answers were not graded. Its needed
-sections are Section~2 of the conduct rules, which lists drinking in the
-dormitories as misconduct, and Section~25, which gives the penalty. Both ways
-returned the same top 3: the preamble of the fraternity rules, Section~2 of the
-conduct rules, and Section~1 of Rule~I of the fraternity rules. With the top 3
-plus two links, reference-aware retrieval then added Sections~26 and~25 of the
+friends were drinking in the university dorm, what happens if we get caught?''
+It is not one of the 50 test questions, and the answers were not graded. Its
+needed sections are Section~2 of the conduct rules, which lists drinking in the
+dormitories as misconduct, and Section~25, which gives the penalty. By cosine
+similarity, Section~2 was 1st and Section~25 only 10th. Both ways kept the
+same top 2: Section~2 of the conduct rules and Section~1 of Rule~I of the
+fraternity rules. With the top 2 plus three links, reference-aware retrieval
+added Section~2 of Rule~I of the fraternity rules and Sections~26 and~25 of the
 conduct rules, which both refer to Section~2. The baseline, the top 5, added
-the section on academic load and Section~3 of Rule~I of the fraternity rules
-instead.
+three more sections of the fraternity and hazing rules instead. With the top 3
+plus two links, Section~25 would not have been added, because the two other
+linked sections are more similar to the question.
 
-Both answers said that drinking in the dormitory is not allowed, except in
-places the University has expressly allowed. Only the answer from
-reference-aware retrieval gave the penalty: a suspension of 7 to 30 calendar
-days, and expulsion for the fourth offense. The answer from the baseline said
-that its sections do not give the penalty.
+Both answers said that drinking in the dormitory is misconduct, unless it is
+in a place the University allows. Only the answer from reference-aware
+retrieval gave the penalty: a suspension of 7 to 30 calendar days, expulsion
+for the fourth offense, and a report to the student's parents. The answer from
+the baseline said that its sections do not give the penalty.
 
 %-------------------------------------------------------------------------
 \section{Discussion}
