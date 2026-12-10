@@ -1080,3 +1080,43 @@ Before the paid calls, the retrieval alone was run for q022 ("the dean gave me a
 
 ### Differs from the proposal
 - Nothing new. That the demo answers come from `claude-opus-5-5` is item 1 of the T7 entry, and the configurations of two to five sections come from decisions 58 to 60.
+
+## T12. Demo answers for the beer in the dorm question (2026-12-11)
+- Before anything changed, every file in `evaluation/outputs/`, `evaluation/data/` and `rag/outputs/` got a checksum (24 files, the index files included), and the old demo files, the notebook and `README.md` were copied to the scratch folder.
+
+### What changed
+All paths are from `evaluation/`.
+- New file `demo/demo_questions.csv`, with the columns of `data/questions.csv` and one row: id `beer`, the question "me and my friends were drinking beer in the university dorm, is that okay?", no answer, needed conduct-2 and conduct-25, group multi-hop. The question has a comma, so it is in quotes, as in `questions.csv`. It is not in `data/questions.csv`.
+- `demo/answer.py` sets `K = 3`, `M = 2` and reads its question from `demo/demo_questions.csv`.
+- One more change in `answer.py`, outside the brief: the two labels had "top 4 + 1 link" and "top 5" typed in, and the header of `demo_answers.md` said "plus {M} link". At K = 3 and M = 2 these would have printed the wrong numbers, so the labels are now built from K and M ("Reference-aware retrieval (top 3 + 2 links)", "Cosine similarity search alone (top 5)") and the header says "links". The script did not break without it, but the file it writes would have been wrong.
+- The old `demo_answers.json` and `demo_answers.md` were deleted with `git rm`. The new files hold only the beer question.
+- `README.md` (the `demo/` line and the line of `answer.py` under the calls to the Claude API) and the demo text cell of the notebook (section 8) now describe the beer question, say it is not one of the 50 test questions, and name the two configurations in the paper's words: reference-aware retrieval at the top 3 plus two links, and the baseline, the top 5 sections by cosine similarity with no links.
+
+### The sections each way returned
+Before the paid calls, the retrieval alone was run for the beer question. It matches the brief:
+- Reference-aware retrieval, top 3 + 2 links: fraternity-preamble, conduct-2 (Specific Misconduct), fraternity-I-1, then conduct-26 (Summary Actions) and conduct-25 (Sanctions), both added by a link.
+- The baseline, top 5: the same first three, then academic-3 (Academic Load) and fraternity-I-3.
+
+### The two answers
+- Two calls to `claude-opus-5-5`, as `answer.py` printed them. Reference-aware retrieval: 6,715 input and 519 output tokens. The baseline: 4,688 input and 521 output tokens. No cache use. About $0.07 for both at the prices in the T2c entry.
+- Both answers say no: drinking in the dorms and the space around them is misconduct under conduct-2, unless it is in a place the University has allowed, and being drunk anywhere on campus is misconduct too.
+- Only the answer from reference-aware retrieval gives the penalty: suspension of 7 to 30 calendar days, expulsion the fourth time, and the parents are told of any disciplinary action (conduct-25). I checked this against the handbook: drinking is item (c) of Section 2, and item (c) of Section 25 gives these numbers.
+- The answer from the baseline cannot give the penalty, and its note says so: "These sections do not say what penalty applies to drinking in the dorm." Both notes add that the sections do not say which places, if any, are allowed for drinking.
+- Each answer names only sections that were returned for its way: `answer.py` printed "none" for both.
+
+### How each line of "Done when" was checked
+- `demo/demo_answers.md` has the beer question with two answers, and the sections listed are the ones above.
+- Neither answer names a section that was not returned (above).
+- The 24 checksums are the same after the calls and after the notebook run.
+- The notebook ran from top to bottom on a fresh kernel with no error (`jupyter nbconvert --to notebook --execute --inplace`, about 3 minutes). It has no error or stderr output and no path of the machine. Compared cell by cell with the copy from the start, the text cell and the output of section 8 changed. Three cells that run the scripts differ only in how the progress bars and the Hugging Face warning were split; their printed results are the same.
+- Black passes on `answer.py` and the notebook (from a throwaway venv in the scratch folder). No comments or docstrings.
+- Not asked, but checked: `write_markdown` writes `demo_answers.md` again from `demo_answers.json` with no call, byte for byte the same.
+- Two paid calls, no more.
+
+### Differs from the plan
+- The labels and the header of `answer.py`, above.
+- `demo_answers.md` still says "cosine similarity search alone" in its header and in the label of the top 5, and the command name is `cosine`. The paper now says "the baseline". The brief kept the rest of the script as it was, so I did not change these. The file can be written again from the saved answers with no paid call if the wording should change.
+- The main session's commit 7af1d10 ("Close settled proposal changes") also took in the deletion of the old q022 demo files, because `git rm` stages it. Nothing is lost, and the new files are not committed yet.
+
+### Differs from the proposal
+- Nothing new. The demo question is not one of the test questions, but the demo is not graded and the answers come from `claude-opus-5-5`, as in the T7 entry.

@@ -506,8 +506,8 @@ was also run with the outgoing links only and with the incoming links only, to
 see which direction helps more.
 
 \subsubsection{Demonstration Answers.}
-For one question, the sections retrieved by both were also passed to a
-language model (Claude Opus 5.5) to generate answers, but only as a
+For the example question of the introduction, the sections retrieved by both
+were also passed to a language model (Claude Opus 5.5) to generate answers, but only as a
 demonstration that the pipeline works. The model was told to answer from the
 retrieved sections only and to name the section behind each statement. Like
 Laksono and Rijati~\cite{laksono2026citation}, the generated answers were not
@@ -996,25 +996,23 @@ of the outgoing links alone.
 
 \subsection{Demonstration Answers}
 One question was answered twice by a language model
-(Section~\ref{sec:design}): ``the dean gave me a 2 week suspension, when does
-it actually take effect.'' Its needed sections are Section~18 of the conduct
-rules, on when a decision becomes final, and Section~23, on the effect of a
-decision. Both ways returned the same top 4: Sections~20, 23 and~25 of the
-conduct rules and Section~18 of the Anti-Sexual Harassment Code. With the top 4
-plus one link, reference-aware retrieval added Section~18 of the conduct rules
-through the link from Section~25, the sanctions. The baseline, the top 5,
-added Section~3 of Rule~I of the fraternity rules instead.
+(Section~\ref{sec:design}): the question from the introduction, ``me and my
+friends were drinking beer in the university dorm, is that okay?'' It is not
+one of the 50 test questions, and the answers were not graded. Its needed
+sections are Section~2 of the conduct rules, which lists drinking in the
+dormitories as misconduct, and Section~25, which gives the penalty. Both ways
+returned the same top 3: the preamble of the fraternity rules, Section~2 of the
+conduct rules, and Section~1 of Rule~I of the fraternity rules. With the top 3
+plus two links, reference-aware retrieval then added Sections~26 and~25 of the
+conduct rules, which both refer to Section~2. The baseline, the top 5, added
+the section on academic load and Section~3 of Rule~I of the fraternity rules
+instead.
 
-The answer from reference-aware retrieval said when the suspension becomes
-final: 15 days after the student receives the decision, or 15 days after the
-action on a motion for reconsideration filed within 5 days. It then gave the
-rule on final examinations: a suspension that becomes final within 30 days
-before any final examination takes effect the next semester, unless the student
-is graduating. The answer from the baseline gave the same rule on final
-examinations, but it could not say when the decision becomes final, and it said
-so. It used the fraternity rules instead, which say that a suspension takes
-effect at once when the decision is final, and added that this holds only if
-the case falls under those rules.
+Both answers said that drinking in the dormitory is not allowed, except in
+places the University has expressly allowed. Only the answer from
+reference-aware retrieval gave the penalty: a suspension of 7 to 30 calendar
+days, and expulsion for the fourth offense. The answer from the baseline said
+that its sections do not give the penalty.
 
 %-------------------------------------------------------------------------
 \section{Discussion}

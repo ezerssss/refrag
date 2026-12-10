@@ -14,17 +14,17 @@ from retrieve import reference_aware
 from search import build_index, rank_sections
 
 MODEL = "claude-opus-5-5"
-K = 4
-M = 1
+K = 3
+M = 2
 CHUNKS = "../rag/outputs/chunks.json"
 EDGES = "../rag/outputs/references/edges.csv"
 PROMPT = "demo/demo_answer_instructions.md"
-QUESTIONS = "data/questions.csv"
+QUESTIONS = "demo/demo_questions.csv"
 SAVED = "demo/demo_answers.json"
 OUTPUT = "demo/demo_answers.md"
 WAYS = {
-    "reference_aware": "Reference-aware retrieval (top 4 + 1 link)",
-    "cosine": "Cosine similarity search alone (top 5)",
+    "reference_aware": f"Reference-aware retrieval (top {K} + {M} links)",
+    "cosine": f"Cosine similarity search alone (top {K + M})",
 }
 USAGE_FIELDS = [
     "input_tokens",
@@ -131,7 +131,7 @@ def write_markdown(saved, questions, by_id):
     blocks = [question_block(questions[q], saved, by_id) for q in answered]
     header = (
         f"# Demo answers\n\nWritten by {MODEL}, once from the sections that "
-        f"reference-aware retrieval returned at the top {K} plus {M} link, both "
+        f"reference-aware retrieval returned at the top {K} plus {M} links, both "
         f"directions, and once from the top {K + M} of cosine similarity search alone. "
         f"The first {K} sections of reference-aware retrieval are the top {K} of cosine "
         "similarity search alone. The answers are not graded."

@@ -16,7 +16,7 @@ The scripts that call a model read the API key from `../rag/.env`.
 - `src/`: the evaluation scripts. `ask_model.py` holds the helpers that every script calling the Claude API shares.
 - `outputs/`: `results/`, `figures/` and `missed_links.csv`.
 - `notebooks/results.ipynb`: runs the steps below in order and shows what they write.
-- `demo/`: `answer.py` answers a test question from the sections a search returned. The answers are a demo and are not graded.
+- `demo/`: `answer.py` answers the beer in the dorm question of the paper's introduction from the sections a search returned. The question is in `demo_questions.csv` and is not one of the 50 test questions. The answers are a demo and are not graded.
 - `dataset/`: how the data was made, with the scripts, prompts and files of each step.
   - `answer_key/`: the sweep that drafted the answer key, its review files, and a second opinion on the labels.
   - `questions/`: the scripts that drafted the test questions and found their needed sections, and the hand check of the candidates (`check.csv`).
@@ -33,5 +33,5 @@ After the two build steps of `../rag/`, from inside `evaluation/`:
 
 These call the Claude API:
 
-- `python demo/answer.py <question id> <reference_aware or cosine>` writes one demo answer, from reference-aware retrieval at the top 4 plus 1 link or from the top 5 of cosine similarity search alone.
+- `python demo/answer.py beer <reference_aware or cosine>` writes one demo answer, from reference-aware retrieval at the top 3 plus 2 links or from the baseline, the top 5 sections by cosine similarity with no links.
 - The data steps, already run once: `python dataset/answer_key/gold_sweep.py`, `python dataset/answer_key/gold_second_opinion.py`, `python dataset/questions/draft_questions.py` and `python dataset/questions/find_needed_sections.py`.
