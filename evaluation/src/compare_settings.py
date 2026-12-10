@@ -26,8 +26,8 @@ def main():
     for row in rows:
         print(
             f"k {row['k']} m {row['m']} {row['direction']} {row['way']}:"
-            f" recall {row['recall']}, full hit {row['full_hit_rate']},"
-            f" sections {row['sections']}, tokens {row['tokens']}"
+            f" recall {row['recall']}, sections {row['sections']},"
+            f" tokens {row['tokens']}"
         )
 
 

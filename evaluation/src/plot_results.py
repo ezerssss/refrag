@@ -24,7 +24,6 @@ WAYS = [
 ]
 METRICS = [
     ("recall", "Recall"),
-    ("full_hit_rate", "Full-Hit Rate"),
 ]
 BAR_WIDTH = 0.26
 

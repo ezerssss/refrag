@@ -1,6 +1,6 @@
 # refrag: the evaluation
 
-The experiment that tests the system in `../rag/`. It compares three ways of searching on 50 test questions: the top 5 sections (baseline), the top 5 plus up to 3 linked sections (reference-aware), and the top 8 (quantity control). It reports Recall, Full-Hit Rate and the Wilcoxon signed-rank test.
+The experiment that tests the system in `../rag/` on 50 test questions. `compare_limits.py` makes the main comparison: reference-aware retrieval, the top k sections plus up to m sections linked to them, against cosine similarity search alone of the top k+m sections, for every configuration with k and m from 1 to 5. It reports Recall, Precision and F1, and the Wilcoxon signed-rank test on the F1 of each question. `evaluate.py` makes the earlier comparison of three ways of searching: the top 5 sections (baseline), the top 5 plus up to 3 linked sections (reference-aware), and the top 8 (quantity control). It reports Recall and the Wilcoxon signed-rank test on Recall, and `compare_settings.py` gives the same Recall for other values of k and m.
 
 ## Setup
 Set up `../rag/` first. The evaluation uses the same Python environment. Activate it, and run everything from inside `evaluation/`:

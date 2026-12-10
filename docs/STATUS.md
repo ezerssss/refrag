@@ -1002,3 +1002,36 @@
 
 ### Differs from the proposal
 - Nothing. The proposal does not describe the layout of the repo.
+
+## T10. Take Full-Hit Rate out of the code (2026-12-11)
+- Before anything changed, `evaluation/outputs/` (15 files) and the notebook were copied to the scratch folder, with a checksum of every file.
+
+### What was removed and where
+All paths are from `evaluation/`.
+- `src/evaluate.py`: the `full_hit` field of `score` and the `full_hit_rate` field of `summarize`. The other fields keep their names and their order.
+- `src/compare_settings.py`: `full hit` is gone from the line it prints, which now gives recall, sections and tokens.
+- `src/plot_results.py`: the `full_hit_rate` entry of `METRICS`. Recall is the only figure it draws now. `outputs/figures/full_hit_rate.pdf` and `.png` were deleted with `git rm`.
+- `README.md`, line 3: it now says what the scripts report today. `compare_limits.py` makes the main comparison, reference-aware retrieval against cosine similarity search alone of the top k+m, for every configuration with k and m from 1 to 5, and reports Recall, Precision and F1 with the Wilcoxon signed-rank test on each question's F1. `evaluate.py` makes the earlier three-way comparison and reports Recall and the test on Recall, and `compare_settings.py` gives the same Recall for other values of k and m.
+- `notebooks/results.ipynb`: the sentence "and a full hit means all of them did" is gone from section 4. The cell that showed `full_hit_rate.png` is deleted, since the file no longer exists and the notebook would stop there. Section 6 had "Figures" and "The two figures of the paper". It now has "Figure" and "The figure of Recall", since one figure is left and the report does not use it (below).
+- The three result files lost their full hit column: `per_question.csv` (`full_hit`), `summary.csv` and `settings.csv` (`full_hit_rate`).
+
+### How each line of "Done when" was checked
+- The search. `git ls-files`, leaving out `docs/` and `paper/`, then a case-blind `grep` for `full_hit`, `full hit` and `full-hit`: no file matched, and no tracked file name has it either.
+- The three result files. Each was read as rows and compared with its start copy after taking the column out of the copy: `per_question.csv` 151 rows, `summary.csv` 22 rows and `settings.csv` 34 rows, header row included. All three are equal: same rows, same values, same order.
+- The other files. A new checksum of `outputs/` against the start: the only changes are the three files above and the two deleted figures. `tests.csv`, `missed_sections.csv`, `missed_counts.csv`, `limits.csv`, `sections_allowed.csv`, `recall.pdf`, `recall.png`, both `section_lengths` figures and `missed_links.csv` are the same.
+- The notebook ran from top to bottom on a fresh kernel with no error (`jupyter nbconvert --to notebook --execute --inplace`, about 3 minutes). It has no error or stderr output and no path of the machine. All 31 files in `rag/outputs/`, `rag/data/`, `evaluation/outputs/`, `evaluation/data/` and `evaluation/demo/` have the same checksums before and after the run, and `git status` shows nothing changed in `rag/`. Its saved outputs were compared cell by cell with the old notebook: they differ only where the full hit was (the printout of `evaluate.py` and `compare_settings.py`, the two tables, the printout of `plot_results.py`) and in the loading speed shown by the progress bar.
+- Black passes on the three scripts and the notebook (Black 26.12.0, from a throwaway venv in the scratch folder, as before). No comments or docstrings.
+- No paid call was made.
+
+### Leftovers of the old design, not touched
+- `README.md`, the Run list: it does not name `compare_limits.py`, and it says `evaluate.py` writes every file in `outputs/results/` except `settings.csv`. `limits.csv` and `sections_allowed.csv` come from `compare_limits.py`.
+- `compare_limits.py` still runs k and m each from 1 to 5, so `sections_allowed.csv` goes up to 10 sections allowed. Decision 60 stops the paper at 5.
+- `evaluate.py` still makes the top 5 + 3 against top 8 comparison, the test on Recall and the missed-section analysis (dropped from the paper by decision 59). `compare_settings.py` is the side table of decision 47, which `compare_limits.py` replaced.
+- `plot_results.py` draws only Recall from `summary.csv`, and the report does not include `recall.pdf`. With one entry left, the loop over `METRICS` could go.
+- The notebook: the section on `compare_limits.py` has no number and sits between 5 and 6. It says "from 2 to 10", and it and section 5 use the older words "setting", "the system" and "plain search".
+
+### Differs from the plan
+- The plan names only the text sentence for the notebook. The cell that showed `full_hit_rate.png` and the heading and line of section 6 changed too, because the figure is deleted and the notebook has to run.
+
+### Differs from the proposal
+- Nothing new. The proposal's Full-Hit Rate is already dropped from the paper (decision 58, `docs/PROPOSAL-CHANGES.md`). This task brings the code in line.
