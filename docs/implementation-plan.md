@@ -331,6 +331,7 @@ Not part of the current plan. No coding session should start this on its own.
     - What it costs: the 7 linked questions are no longer significant anywhere (best p 0.0625, top 3 + 2 against top 5); the paper says the gain is large but not significant.
     - Not in the paper either (Ezra): questions that ask several things at once as a weak point, and the claim that referring sections explain the thing themselves.
 61. Full-Hit Rate is taken out of the code too, not only the paper (Ezra, Dec 11). The code goes in the submission zip and should not report a measure the paper dropped. Task T10. This changes the note of decision 58 that the old result files stay as they were: they lose the full hit column, and every other number in them stays the same.
+62. New demo answers (Ezra, Dec 11). The old ones were made at the top 5 plus up to 3 links against the top 8, outside the two to five sections of decision 60. The new demo is one question, q022 ("the dean gave me a 2 week suspension, when does it actually take effect"), answered twice: once from reference-aware retrieval at the top 4 plus one link, both directions, and once from the top 5 of cosine similarity search alone. It is the example of Section 4.2 of the paper: the link adds conduct-18, a needed section the top 5 misses. Same model (`claude-opus-5-5`) and same instructions as before. Two paid calls. The old answers are replaced; git keeps them. Task T11.
 
 ## Tasks
 
@@ -836,6 +837,30 @@ Decision 61. The paper no longer reports Full-Hit Rate (decision 58). The code s
 - STATUS.md entry: what was removed and where, how each line of "Done when" was checked, and any other leftover of the old design you noticed but did not touch.
 - Stop and ask Ezra before: changing anything not on the list above, or if a result other than the full hit column changes.
 - Prompt: `Do task T10 only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
+
+### T11. New demo answers for q022 (about 30 min, two paid calls)
+Decision 62. The paper's Section 3.5 shows one question answered from two sets of sections. The demo in `evaluation/demo/` still answers four questions from the top 5 plus up to 3 links and from the top 8. This task makes it answer q022 from the top 4 plus one link and from the top 5.
+- Before anything changes: write down the checksum of every file in `evaluation/outputs/` and `rag/outputs/`. Neither may change.
+- Where it is today (run from `evaluation/`):
+  - `demo/answer.py`: `WAYS` names "Reference-aware (top 5 + linked)" and "Quantity control (top 8)". `returned_sections` calls `reference_aware(ranking, outgoing, incoming)` and `quantity_control(ranking)` with the defaults K = 5 and M = 3. `question_block` marks a section "added by a link" when its place is K or later. `write_markdown` writes a header that names the plain top 8.
+  - `demo/demo_answers.json` and `demo/demo_answers.md`: the old answers for four questions.
+  - `README.md`, line 36, and the notebook's demo text cell (it says "four questions" and "the top 8 of cosine similarity search alone").
+- Do:
+  1. Change `answer.py` so the two ways are reference-aware retrieval at the top 4 plus one link, both directions, and cosine similarity search alone of the top 5. Use `reference_aware(ranking, outgoing, incoming, k=4, m=1)` and the top 5 of the ranking. Give the two ways plain labels, for example "Reference-aware retrieval (top 4 + 1 link)" and "Cosine similarity search alone (top 5)", and make the "added by a link" mark use the same k. Keep the way names on the command line short and plain. Keep the rest of the script as it is.
+  2. Move the old `demo_answers.json` and `demo_answers.md` aside (delete them with `git rm`; git keeps the old ones), so the new files hold only the new answers.
+  3. Before the paid calls, run only the retrieval part for q022 and show Ezra the sections each way returns. It must match the paper: the top 4 are conduct-20, ash-18, conduct-23 and conduct-25; the link adds conduct-18; the top 5 adds fraternity-I-3 instead. If it does not match, stop and tell Ezra.
+  4. Run `python demo/answer.py q022 <way>` once for each way. That is two paid calls, no more. If a call fails, stop and tell Ezra before trying again.
+  5. Update `README.md` line 36 and the notebook's demo text cell so they describe the new demo in the paper's words ("reference-aware retrieval", "cosine similarity search alone", "configuration"). Rerun the notebook on a fresh kernel so it shows the new `demo_answers.md`.
+- Do not: change the search, the graph, the questions, any result file, or any file in `rag/`, `paper/` or `docs/` other than your `STATUS.md` entry. Do not answer other questions. Do not grade the answers.
+- Done when:
+  - `demo/demo_answers.md` has q022 with two answers, and the sections listed for each way are the ones in step 3.
+  - Every section an answer names was among the sections returned for that way (`answer.py` prints this).
+  - `python demo/answer.py` can write `demo_answers.md` again from the saved answers with no call, and gives the same file. If the script has no way to do this without a call, say so in STATUS.md rather than adding one.
+  - The checksums of `evaluation/outputs/` and `rag/outputs/` are unchanged.
+  - The notebook runs on a fresh kernel with no error. Black passes and there are no comments.
+- STATUS.md entry: what changed in `answer.py`, the sections each way returned, the token usage of the two calls as `answer.py` printed it, and in two or three plain sentences what each answer says and what the answer from the top 5 leaves out. The main session writes Section 3.5 of the paper from this.
+- Stop and ask Ezra before: any paid call beyond the two, or if the sections in step 3 differ from the paper.
+- Prompt: `Do task T11 only. Read CLAUDE.md, docs/implementation-plan.md and docs/STATUS.md first.`
 
 ## How to use sessions
 - Planning chat: decisions, scope, and writing the paper. Since Nov 16 evening this is the main Claude Code session in this repo, not claude.ai. This file is the master copy of the plan.

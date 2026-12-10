@@ -150,6 +150,7 @@ correctly.
 
 %-------------------------------------------------------------------------
 \section{Methodology}
+\label{sec:method}
 
 \subsection{Overview}
 This study followed a build-and-compare process with five tasks: (1)
@@ -628,6 +629,492 @@ the part of the pipeline that actually changes.
     \item \textbf{SciPy} for the Wilcoxon signed-rank test.
     \item \textbf{GitHub} for the code and dataset.
 \end{itemize}
+
+%-------------------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+
+\subsection{Reference Graph Precision and Coverage}
+\label{sec:graphresults}
+The reference graph has 29 links, 25 explicit and 4 implicit, of which 22 are
+correct, which means a precision of 75.9\% (Table~\ref{tab:graph}). The 7 wrong
+links came from the note printed after the hazing rules. The note sums up
+Republic Act No.~11053 and cites the sections of that law the same way the
+handbook cites its own, as in ``(Sec.~4).'' These citations were therefore
+linked to sections of the hazing rules, as if they were references within the
+hazing rules (Section~\ref{sec:graph}). Reference-aware retrieval used the
+graph as it is, with these wrong links. In total, only 37 of the 165 sections
+have at least one link, outgoing or incoming.
+
+\begin{table}[tbp]
+    \caption{Links in the graph and references in the full reference list, by type. References to a whole policy are not counted (Section~\ref{sec:graph}).}
+    \label{tab:graph}
+    \centering
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \begin{tabular}{lrrr}
+        \toprule
+        Type of reference & Links in the graph & Correct & In the full reference list \\
+        \midrule
+        Explicit & 25 & 18 & 18 \\
+        Implicit & 4 & 4 & 12 \\
+        \midrule
+        Total & 29 & 22 & 30 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The graph has all 18 explicit references of the full reference list, but only
+4 of its 12 implicit references. These 4 name the heading of the section, as
+in ``the rules on Dismissal,'' or say ``the preceding.'' Of the 8 that were
+missed, 4 use a phrase that is not among the patterns, as in ``the summary
+powers provided under existing SDT rules''; 2 point to a section that has no
+heading to match, as in ``the rules on circularization''; and 2 point to a
+section without naming it. Section~9 of the conduct rules, for example, says
+``as provided below,'' but it means Section~12 (Notice of Hearing), three
+sections later, so it cannot be linked by position the way ``the preceding''
+can.
+
+\subsection{Reference-Aware Retrieval vs.\ Cosine Similarity Search Alone}
+Table~\ref{tab:all} shows the average Recall, Precision and F1 over the 50
+questions for every configuration, grouped by the number of sections allowed.
+In each group, the first row is cosine similarity search alone and the rows
+below it are the configurations of reference-aware retrieval. Sections returned
+is the average number of sections returned, which can be lower than the number
+allowed (Section~\ref{sec:system}). The p-value is from the Wilcoxon
+signed-rank test on F1 against cosine similarity search alone in the same
+group.
+
+\begin{table}[tbp]
+    \caption{Average Recall, Precision and F1 over the 50 questions, by the number of sections allowed. In each group, the first row is cosine similarity search alone, and p is from the Wilcoxon signed-rank test on F1 against it.}
+    \label{tab:all}
+    \centering
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \begin{tabular}{llrrrrr}
+        \toprule
+        Sections & Search & Recall & Precision & F1 & Sections & p (F1) \\
+        allowed & & & & & returned & \\
+        \midrule
+        2 & Top 2 & 0.58 & 0.44 & 0.49 & 2.00 &  \\
+         & Top 1 + 1 link & 0.48 & 0.52 & 0.47 & 1.44 & 0.5158 \\
+        \midrule
+        3 & Top 3 & 0.72 & 0.37 & 0.47 & 3.00 &  \\
+         & Top 2 + 1 link & 0.64 & 0.42 & 0.49 & 2.52 & 0.6636 \\
+         & Top 1 + 2 links & 0.48 & 0.50 & 0.46 & 1.56 & 0.9704 \\
+        \midrule
+        4 & Top 4 & 0.79 & 0.30 & 0.42 & 4.00 &  \\
+         & Top 3 + 1 link & 0.79 & 0.35 & 0.47 & 3.58 & 0.0031 \\
+         & Top 2 + 2 links & 0.66 & 0.41 & 0.49 & 2.76 & 0.1150 \\
+         & Top 1 + 3 links & 0.48 & 0.50 & 0.46 & 1.64 & 0.7770 \\
+        \midrule
+        5 & Top 5 & 0.82 & 0.25 & 0.37 & 5.00 &  \\
+         & Top 4 + 1 link & 0.83 & 0.28 & 0.41 & 4.62 & 0.0032 \\
+         & Top 3 + 2 links & 0.79 & 0.33 & 0.45 & 3.88 & 0.0009 \\
+         & Top 2 + 3 links & 0.66 & 0.41 & 0.48 & 2.90 & 0.0093 \\
+         & Top 1 + 4 links & 0.48 & 0.50 & 0.46 & 1.64 & 0.1474 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+With two or three sections allowed, cosine similarity search alone had higher
+Recall, and the difference in F1 was not significant. For example, with two
+sections allowed, reference-aware retrieval keeps the top 1 and adds its best
+linked section, but for 28 of the 50 questions the top 1 had no link, so only
+the top 1 was returned. It returned 1.44 sections on average and found fewer of
+the needed sections.
+
+With four or five sections allowed, adding one link to the top 3 or the top 4
+found as many of the needed sections as cosine similarity search alone, or
+slightly more, and the F1 was significantly higher. The top 3 plus one link and
+the top 4 both had a Recall of 0.79, but reference-aware retrieval returned
+3.58 sections on average instead of 4, so its Precision was higher (0.35
+against 0.30), which raised its F1 as well (0.47 against 0.42, $p = 0.003$).
+Question by question, its F1 was higher on 21 questions, lower on 2 and the
+same on 27. Its Recall was higher on only 3 questions and lower on 2. Most of
+the gain in F1 therefore came from returning fewer sections, not from finding
+more of the needed ones.
+
+With five sections allowed, the F1 was also significantly higher for the top 3
+plus two links and the top 2 plus three links, but their Recall was lower (0.79
+and 0.66 against 0.82), so this gain also came from returning fewer sections.
+
+\subsection{Question Type}
+Tables~\ref{tab:single} to~\ref{tab:noref} show the same comparison as
+Table~\ref{tab:all}, one table for each type of question. The multi-hop
+questions are split into three groups (Section~\ref{sec:data}): those whose
+needed sections are linked in the graph, those whose needed sections refer to
+each other but are not linked in the graph, and those whose needed sections do
+not refer to each other.
+
+\begin{table}[tbp]
+    \caption{Average Recall, Precision and F1 over the 25 single-hop questions, by the number of sections allowed. In each group, the first row is cosine similarity search alone, and p is from the Wilcoxon signed-rank test on F1 against it.}
+    \label{tab:single}
+    \centering
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \begin{tabular}{llrrrrr}
+        \toprule
+        Sections & Search & Recall & Precision & F1 & Sections & p (F1) \\
+        allowed & & & & & returned & \\
+        \midrule
+        2 & Top 2 & 0.60 & 0.30 & 0.40 & 2.00 &  \\
+         & Top 1 + 1 link & 0.56 & 0.44 & 0.48 & 1.44 & 0.1289 \\
+        \midrule
+        3 & Top 3 & 0.72 & 0.24 & 0.36 & 3.00 &  \\
+         & Top 2 + 1 link & 0.60 & 0.26 & 0.36 & 2.52 & 0.6772 \\
+         & Top 1 + 2 links & 0.56 & 0.43 & 0.47 & 1.52 & 0.1594 \\
+        \midrule
+        4 & Top 4 & 0.80 & 0.20 & 0.32 & 4.00 &  \\
+         & Top 3 + 1 link & 0.76 & 0.21 & 0.33 & 3.64 & 0.2969 \\
+         & Top 2 + 2 links & 0.64 & 0.27 & 0.37 & 2.72 & 0.4171 \\
+         & Top 1 + 3 links & 0.56 & 0.43 & 0.47 & 1.60 & 0.0799 \\
+        \midrule
+        5 & Top 5 & 0.84 & 0.17 & 0.28 & 5.00 &  \\
+         & Top 4 + 1 link & 0.80 & 0.17 & 0.28 & 4.64 & 0.1953 \\
+         & Top 3 + 2 links & 0.76 & 0.20 & 0.32 & 3.84 & 0.0395 \\
+         & Top 2 + 3 links & 0.64 & 0.27 & 0.37 & 2.80 & 0.5958 \\
+         & Top 1 + 4 links & 0.56 & 0.43 & 0.47 & 1.60 & 0.1193 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+On the 25 single-hop questions (Table~\ref{tab:single}), reference-aware
+retrieval had a lower Recall than cosine similarity search alone at every
+configuration, but its F1 was the same or higher, because it returned fewer
+sections. The F1 was significantly higher only for the top 3 plus two links
+against the top 5 (0.32 against 0.28, $p = 0.040$), where it rose on 15
+questions and fell on 2.
+
+\begin{table}[tbp]
+    \caption{Average Recall, Precision and F1 over the 7 multi-hop questions whose needed sections are linked in the graph, by the number of sections allowed. In each group, the first row is cosine similarity search alone, and p is from the Wilcoxon signed-rank test on F1 against it.}
+    \label{tab:linked}
+    \centering
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \begin{tabular}{llrrrrr}
+        \toprule
+        Sections & Search & Recall & Precision & F1 & Sections & p (F1) \\
+        allowed & & & & & returned & \\
+        \midrule
+        2 & Top 2 & 0.36 & 0.36 & 0.36 & 2.00 &  \\
+         & Top 1 + 1 link & 0.50 & 0.50 & 0.50 & 1.71 & 0.5625 \\
+        \midrule
+        3 & Top 3 & 0.57 & 0.38 & 0.46 & 3.00 &  \\
+         & Top 2 + 1 link & 0.79 & 0.52 & 0.63 & 3.00 & 0.3125 \\
+         & Top 1 + 2 links & 0.50 & 0.41 & 0.44 & 2.14 & 0.9375 \\
+        \midrule
+        4 & Top 4 & 0.71 & 0.36 & 0.48 & 4.00 &  \\
+         & Top 3 + 1 link & 0.93 & 0.49 & 0.64 & 3.86 & 0.1250 \\
+         & Top 2 + 2 links & 0.79 & 0.45 & 0.57 & 3.57 & 0.3125 \\
+         & Top 1 + 3 links & 0.50 & 0.38 & 0.42 & 2.29 & 0.9375 \\
+        \midrule
+        5 & Top 5 & 0.71 & 0.29 & 0.41 & 5.00 &  \\
+         & Top 4 + 1 link & 0.93 & 0.39 & 0.54 & 4.86 & 0.1250 \\
+         & Top 3 + 2 links & 0.93 & 0.42 & 0.58 & 4.57 & 0.0625 \\
+         & Top 2 + 3 links & 0.79 & 0.42 & 0.54 & 4.00 & 0.3125 \\
+         & Top 1 + 4 links & 0.50 & 0.38 & 0.42 & 2.29 & 0.9375 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+On the 7 questions whose needed sections are linked in the graph
+(Table~\ref{tab:linked}), reference-aware retrieval had a higher F1 than cosine
+similarity search alone at every configuration except the top 1 plus two links
+and the top 1 plus three links. With one link added to the top 3, it had a
+Recall of 0.93 against 0.71 for the top 4, and an F1 of 0.64 against 0.48.
+Still, none of these differences was significant. The lowest p-value was
+0.0625, for the top 3 plus two links against the top 5.
+
+\begin{table}[tbp]
+    \caption{Average Recall, Precision and F1 over the 3 multi-hop questions whose needed sections refer to each other but are not linked in the graph, by the number of sections allowed. In each group, the first row is cosine similarity search alone, and p is from the Wilcoxon signed-rank test on F1 against it.}
+    \label{tab:notingraph}
+    \centering
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \begin{tabular}{llrrrrr}
+        \toprule
+        Sections & Search & Recall & Precision & F1 & Sections & p (F1) \\
+        allowed & & & & & returned & \\
+        \midrule
+        2 & Top 2 & 0.89 & 1.00 & 0.93 & 2.00 &  \\
+         & Top 1 + 1 link & 0.44 & 0.83 & 0.58 & 1.33 & 0.2500 \\
+        \midrule
+        3 & Top 3 & 0.89 & 0.67 & 0.76 & 3.00 &  \\
+         & Top 2 + 1 link & 0.89 & 0.89 & 0.89 & 2.33 & 0.5000 \\
+         & Top 1 + 2 links & 0.44 & 0.83 & 0.58 & 1.33 & 0.2500 \\
+        \midrule
+        4 & Top 4 & 0.89 & 0.50 & 0.64 & 4.00 &  \\
+         & Top 3 + 1 link & 0.89 & 0.61 & 0.72 & 3.33 & 0.5000 \\
+         & Top 2 + 2 links & 0.89 & 0.89 & 0.89 & 2.33 & 0.2500 \\
+         & Top 1 + 3 links & 0.44 & 0.83 & 0.58 & 1.33 & 1.0000 \\
+        \midrule
+        5 & Top 5 & 0.89 & 0.40 & 0.55 & 5.00 &  \\
+         & Top 4 + 1 link & 0.89 & 0.47 & 0.61 & 4.33 & 0.5000 \\
+         & Top 3 + 2 links & 0.89 & 0.58 & 0.70 & 3.67 & 0.5000 \\
+         & Top 2 + 3 links & 0.89 & 0.89 & 0.89 & 2.33 & 0.2500 \\
+         & Top 1 + 4 links & 0.44 & 0.83 & 0.58 & 1.33 & 1.0000 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+On the 3 questions whose reference is not in the graph
+(Table~\ref{tab:notingraph}), reference-aware retrieval never found more of the
+needed sections than cosine similarity search alone. None of the differences
+was significant, and the lowest p-value was 0.25.
+
+\begin{table}[tbp]
+    \caption{Average Recall, Precision and F1 over the 15 multi-hop questions whose needed sections do not refer to each other, by the number of sections allowed. In each group, the first row is cosine similarity search alone, and p is from the Wilcoxon signed-rank test on F1 against it.}
+    \label{tab:noref}
+    \centering
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \begin{tabular}{llrrrrr}
+        \toprule
+        Sections & Search & Recall & Precision & F1 & Sections & p (F1) \\
+        allowed & & & & & returned & \\
+        \midrule
+        2 & Top 2 & 0.60 & 0.60 & 0.60 & 2.00 &  \\
+         & Top 1 + 1 link & 0.33 & 0.60 & 0.42 & 1.33 & 0.0210 \\
+        \midrule
+        3 & Top 3 & 0.77 & 0.51 & 0.61 & 3.00 &  \\
+         & Top 2 + 1 link & 0.60 & 0.56 & 0.57 & 2.33 & 0.4238 \\
+         & Top 1 + 2 links & 0.33 & 0.60 & 0.42 & 1.40 & 0.0479 \\
+        \midrule
+        4 & Top 4 & 0.80 & 0.40 & 0.53 & 4.00 &  \\
+         & Top 3 + 1 link & 0.77 & 0.47 & 0.58 & 3.40 & 0.0840 \\
+         & Top 2 + 2 links & 0.60 & 0.54 & 0.56 & 2.53 & 0.3054 \\
+         & Top 1 + 3 links & 0.33 & 0.60 & 0.42 & 1.47 & 0.3223 \\
+        \midrule
+        5 & Top 5 & 0.83 & 0.33 & 0.48 & 5.00 &  \\
+         & Top 4 + 1 link & 0.83 & 0.37 & 0.51 & 4.53 & 0.1484 \\
+         & Top 3 + 2 links & 0.77 & 0.45 & 0.56 & 3.67 & 0.1230 \\
+         & Top 2 + 3 links & 0.60 & 0.54 & 0.56 & 2.67 & 0.2958 \\
+         & Top 1 + 4 links & 0.33 & 0.60 & 0.42 & 1.47 & 0.9341 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+On the 15 multi-hop questions whose needed sections do not refer to each other
+(Table~\ref{tab:noref}), reference-aware retrieval had a significantly lower F1
+at two configurations: the top 1 plus one link against the top 2 (0.42 against
+0.60, $p = 0.021$) and the top 1 plus two links against the top 3 (0.42
+against 0.61, $p = 0.048$). Keeping only the top 1 left out needed sections
+that cosine similarity search alone found second or third. At the other
+configurations, the F1 did not differ significantly, and the Recall was the
+same or lower.
+
+\subsection{Link Direction}
+Table~\ref{tab:all} shows reference-aware retrieval when it follows both
+directions of the links. Tables~\ref{tab:out} and~\ref{tab:in} show the same
+comparison when it follows only the outgoing links or only the incoming links.
+
+\begin{table}[tbp]
+    \caption{Average Recall, Precision and F1 over the 50 questions when reference-aware retrieval follows only the outgoing links, by the number of sections allowed. In each group, the first row is cosine similarity search alone, and p is from the Wilcoxon signed-rank test on F1 against it.}
+    \label{tab:out}
+    \centering
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \begin{tabular}{llrrrrr}
+        \toprule
+        Sections & Search & Recall & Precision & F1 & Sections & p (F1) \\
+        allowed & & & & & returned & \\
+        \midrule
+        2 & Top 2 & 0.58 & 0.44 & 0.49 & 2.00 &  \\
+         & Top 1 + 1 link & 0.46 & 0.56 & 0.48 & 1.22 & 0.5965 \\
+        \midrule
+        3 & Top 3 & 0.72 & 0.37 & 0.47 & 3.00 &  \\
+         & Top 2 + 1 link & 0.62 & 0.44 & 0.50 & 2.28 & 0.5307 \\
+         & Top 1 + 2 links & 0.46 & 0.55 & 0.48 & 1.28 & 0.6888 \\
+        \midrule
+        4 & Top 4 & 0.79 & 0.30 & 0.42 & 4.00 &  \\
+         & Top 3 + 1 link & 0.78 & 0.37 & 0.48 & 3.30 & $<$0.0001 \\
+         & Top 2 + 2 links & 0.64 & 0.43 & 0.50 & 2.42 & 0.0602 \\
+         & Top 1 + 3 links & 0.46 & 0.55 & 0.47 & 1.32 & 0.5813 \\
+        \midrule
+        5 & Top 5 & 0.82 & 0.25 & 0.37 & 5.00 &  \\
+         & Top 4 + 1 link & 0.82 & 0.29 & 0.42 & 4.42 & 0.0001 \\
+         & Top 3 + 2 links & 0.78 & 0.36 & 0.48 & 3.44 & 0.0001 \\
+         & Top 2 + 3 links & 0.64 & 0.43 & 0.50 & 2.50 & 0.0042 \\
+         & Top 1 + 4 links & 0.46 & 0.55 & 0.47 & 1.32 & 0.0748 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[tbp]
+    \caption{Average Recall, Precision and F1 over the 50 questions when reference-aware retrieval follows only the incoming links, by the number of sections allowed. In each group, the first row is cosine similarity search alone, and p is from the Wilcoxon signed-rank test on F1 against it.}
+    \label{tab:in}
+    \centering
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \begin{tabular}{llrrrrr}
+        \toprule
+        Sections & Search & Recall & Precision & F1 & Sections & p (F1) \\
+        allowed & & & & & returned & \\
+        \midrule
+        2 & Top 2 & 0.58 & 0.44 & 0.49 & 2.00 &  \\
+         & Top 1 + 1 link & 0.46 & 0.56 & 0.48 & 1.24 & 0.6464 \\
+        \midrule
+        3 & Top 3 & 0.72 & 0.37 & 0.47 & 3.00 &  \\
+         & Top 2 + 1 link & 0.60 & 0.42 & 0.48 & 2.30 & 0.7269 \\
+         & Top 1 + 2 links & 0.46 & 0.55 & 0.47 & 1.30 & 0.7012 \\
+        \midrule
+        4 & Top 4 & 0.79 & 0.30 & 0.42 & 4.00 &  \\
+         & Top 3 + 1 link & 0.74 & 0.34 & 0.46 & 3.40 & 0.0338 \\
+         & Top 2 + 2 links & 0.60 & 0.41 & 0.47 & 2.42 & 0.3109 \\
+         & Top 1 + 3 links & 0.46 & 0.55 & 0.47 & 1.32 & 0.5189 \\
+        \midrule
+        5 & Top 5 & 0.82 & 0.25 & 0.37 & 5.00 &  \\
+         & Top 4 + 1 link & 0.81 & 0.28 & 0.41 & 4.38 & 0.0001 \\
+         & Top 3 + 2 links & 0.74 & 0.33 & 0.44 & 3.58 & 0.0093 \\
+         & Top 2 + 3 links & 0.60 & 0.41 & 0.47 & 2.44 & 0.0284 \\
+         & Top 1 + 4 links & 0.46 & 0.55 & 0.47 & 1.32 & 0.0689 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Following both directions gave the highest Recall at every configuration, and
+following the incoming links alone gave the lowest. The outgoing links alone
+had the highest Precision and F1, or tied for them, at every configuration. All
+three had a significantly higher F1 than cosine similarity search alone at the
+same four configurations: the top 3 plus one link, the top 4 plus one link, the
+top 3 plus two links and the top 2 plus three links. Against each other, the
+three directions differed little, at most 0.06 in Recall and 0.03 in F1, and
+their F1 differed significantly in only 2 of the 30 comparisons, both in favour
+of the outgoing links alone.
+
+%-------------------------------------------------------------------------
+\section{Discussion}
+
+\subsection{F1 Rose Because Fewer Sections Were Returned}
+Over all 50 questions, reference-aware retrieval gained in Precision, not in
+Recall. It can only add a section when one of the top $k$ sections has a link,
+and only 37 of the 165 sections do (Section~\ref{sec:graphresults}). For many
+questions the top $k$ had no link, so reference-aware retrieval returned fewer
+sections than it was allowed, and fewer of them were unneeded. Since half of
+the questions need only one section, a shorter list scores a higher F1 whether
+or not a link was followed. Cosine similarity search alone shows the same
+effect: the top 2 has a higher F1 than the top 5 (Table~\ref{tab:all}). The
+significant gains at four and five sections allowed are therefore mostly the
+gain of a shorter list, which cosine similarity search alone also gets when it
+is allowed fewer sections.
+
+\subsection{Where the Links Helped}
+Only on the 7 questions whose needed sections are linked in the graph did
+reference-aware retrieval find needed sections that cosine similarity search
+alone missed. In one of them, a student asks when a two-week suspension takes
+effect. The top 4 included the sanctions section of the conduct rules, and its
+link added the section on when a decision becomes final, which the top 5 did
+not return. On these 7 questions the gain was large at most configurations but
+not significant, because the F1 changed on only 4 or 5 of them. Laksono and
+Rijati~\cite{laksono2026citation} found the same on an Indonesian law: their
+gain was only in the multi-hop questions with a link, and it did not reach
+significance ($p = 0.059$) because too few questions changed.
+
+Following the outgoing links alone gave the highest F1, mostly because it added
+fewer sections. With the top 3 plus up to two links, it returned 3.44 sections
+on average, against 3.58 for the incoming links alone and 3.88 for both
+directions. It also found slightly more needed sections than the incoming links
+alone (Tables~\ref{tab:out} and~\ref{tab:in}). This differs from Laksono and
+Rijati~\cite{laksono2026citation}, whose gain came entirely from the incoming
+links: a sanction article that refers to a prohibition article that was already
+retrieved. In the handbook, the example above runs the other way. The sanctions
+section was retrieved, and its outgoing link led to the needed section.
+
+\subsection{Where the Links Did Not Help}
+When no needed section is linked, following links costs a section from cosine
+similarity search, because reference-aware retrieval keeps only the top $k$ to
+stay within the number of sections allowed. On the single-hop questions its
+Recall was lower at every configuration (Table~\ref{tab:single}). On the
+multi-hop questions whose needed sections do not refer to each other, its F1
+was significantly lower at the top 1 plus one link and the top 1 plus two
+links, because the second needed section was often second or third in cosine
+similarity search (Table~\ref{tab:noref}). Links are therefore worth adding
+only on top of enough sections from cosine similarity search: one link added to
+the top 3 or the top 4 kept the Recall of cosine similarity search alone, while
+starting from the top 1 or the top 2 lost it.
+
+\subsection{Why the Gain Was Narrow}
+Links can only help a question whose needed sections refer to each other, and
+the handbook has few references. In the full reference list, only 30 of the
+165 sections make a reference, and only 21 of them refer to a specific section.
+So few sections depend on another section for their meaning, the way
+Section~25 of the conduct rules, which sets the penalties, depends on
+Section~2 for the list of offenses.
+
+Few questions needed such sections either. Of the 25 multi-hop questions, only
+10 need two sections where one refers to the other. The other 15 need sections
+that do not refer to each other, so no link could help them.
+
+The graph also missed most implicit references. It has every explicit reference
+of the full reference list but only 4 of the 12 implicit ones, because the
+patterns and fuzzy matching only find a reference that names a section heading
+or says ``the preceding'' (Section~\ref{sec:graphresults}). So only 7 of the 10
+questions have their needed sections linked in the graph, and the 3 others
+gained nothing. In the end, links could help at most 7 of the 50 questions.
+
+\subsection{Limitations}
+Besides those named in Section~\ref{sec:method}, this study has these
+limitations:
+\begin{itemize}
+    \item \textbf{One handbook.} The patterns were written for this handbook and
+          tested only on it, so it is not known how many references they would
+          find in other documents.
+    \item \textbf{Few linked questions.} Only 7 questions have needed sections
+          that are linked in the graph, too few for the gain on them to reach
+          significance.
+    \item \textbf{Equal weight for the two errors.} F1 counts a missed section
+          and an unneeded one as equally bad. If one of them hurts the answer
+          more, a weighted score could rank the configurations differently.
+    \item \textbf{Cosine similarity only.} Sections were found only by the
+          cosine similarity of their embeddings, so the results do not show what
+          links add to other ways of finding sections, such as BM25, which
+          scores a section by the words it shares with the question.
+    \item \textbf{Long sections.} A section is scored by its best piece, which
+          gives a long section more chances to match. The UP Privacy Notice for
+          Students, split into 17 pieces, was among the top 5 sections for 10 of
+          the 50 questions, although none of them needed it.
+    \item \textbf{References that were not followed.} References to a whole
+          policy and term mentions are not in the graph, so the sections behind
+          them can only be found by similarity.
+    \item \textbf{Answers were not graded.} This study measured which sections
+          were retrieved, not whether a language model answers better with them.
+\end{itemize}
+
+%-------------------------------------------------------------------------
+\section{Conclusion and Future Work}
+This study tested whether following the references between sections helps
+retrieval on the UP Visayas Student Handbook. A reference graph with 29 links
+was built from the references between its 165 sections. Reference-aware
+retrieval adds the sections linked to the top $k$. It was compared with cosine
+similarity search alone on 50 questions, with two to five sections allowed.
+
+Reference-aware retrieval had a significantly higher F1 at four configurations,
+all with four or five sections allowed. Most of that gain came from returning
+fewer sections, not from finding more needed ones. It found needed sections
+that cosine similarity search alone missed only on the 7 questions whose needed
+sections are linked in the graph, and too few of them changed for the gain to
+be significant. The gain was narrow for three reasons. Few sections of the
+handbook refer to each other. Few questions need two sections that refer to
+each other. The graph also found only 4 of the 12 implicit references.
+
+For a question-answering system on a document like this handbook, links work
+best as a small addition: one link on top of the top 3 or the top 4 sections
+from cosine similarity search, not in place of them. This is cheap to add. The
+graph is built without a language model, and each added section can be traced
+back to the sentence that refers to it. With an open embedding model that runs
+on a CPU and a small local language model for the answers, it could run on one
+machine as an assistant for the handbook.
+
+The next step is to find more of the references. This study only counted the
+references to a whole policy and the term mentions, and its patterns missed 8
+of the 12 implicit references. A language model that reads the sentence could
+find those. A larger set of questions whose needed sections are linked, checked
+by a second person, would show whether the gain on them is significant. Grading
+the answers that a language model gives from each configuration would show
+whether a missed section or an unneeded one hurts the answer more. Finally, the
+method could be tested on a corpus with more references between sections, and
+with other ways of finding sections, such as BM25.
 
 %-------------------------------------------------------------------------
 \bibliographystyle{splncs04}
