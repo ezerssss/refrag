@@ -14,8 +14,8 @@ from retrieve import reference_aware
 from search import build_index, rank_sections
 
 MODEL = "claude-opus-5-5"
-K = 3
-M = 2
+K = 2
+M = 3
 CHUNKS = "../rag/outputs/chunks.json"
 EDGES = "../rag/outputs/references/edges.csv"
 PROMPT = "demo/demo_answer_instructions.md"
@@ -24,7 +24,7 @@ SAVED = "demo/demo_answers.json"
 OUTPUT = "demo/demo_answers.md"
 WAYS = {
     "reference_aware": f"Reference-aware retrieval (top {K} + {M} links)",
-    "cosine": f"Cosine similarity search alone (top {K + M})",
+    "baseline": f"Baseline (top {K + M})",
 }
 USAGE_FIELDS = [
     "input_tokens",
@@ -60,7 +60,7 @@ def returned_sections(chunks, question, way):
     index = build_index(chunks)
     ranking = [chunk_id for chunk_id, _ in rank_sections(index, question)]
 
-    if way == "cosine":
+    if way == "baseline":
         return ranking[: K + M]
 
     outgoing, incoming = load_graph(EDGES)
@@ -132,9 +132,9 @@ def write_markdown(saved, questions, by_id):
     header = (
         f"# Demo answers\n\nWritten by {MODEL}, once from the sections that "
         f"reference-aware retrieval returned at the top {K} plus {M} links, both "
-        f"directions, and once from the top {K + M} of cosine similarity search alone. "
-        f"The first {K} sections of reference-aware retrieval are the top {K} of cosine "
-        "similarity search alone. The answers are not graded."
+        f"directions, and once from the baseline, the top {K + M} sections by cosine "
+        f"similarity with no links. The first {K} sections of reference-aware retrieval "
+        f"are also the first {K} of the baseline. The answers are not graded."
     )
 
     with open(OUTPUT, "w") as f:

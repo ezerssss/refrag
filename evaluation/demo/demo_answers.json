@@ -1,34 +1,28 @@
 {
-  "beer reference_aware": {
+  "drinking reference_aware": {
     "sections": [
-      "fraternity-preamble",
       "conduct-2",
       "fraternity-I-1",
+      "fraternity-I-2",
       "conduct-26",
       "conduct-25"
     ],
     "answer": {
       "statements": [
         {
-          "text": "No, generally it is not okay. Drinking alcoholic beverages inside dormitories and their immediate premises is listed as misconduct that can lead to disciplinary action.",
+          "text": "Drinking alcoholic beverages inside dormitories and their immediate premises is a specific misconduct that can lead to disciplinary action, unless it happens in a place the University expressly allows. Drunken behavior anywhere on University premises is also covered.",
           "sections": [
             "conduct-2"
           ]
         },
         {
-          "text": "The only exception is drinking in places the University has expressly allowed. Drunken behavior anywhere on University premises is also misconduct.",
-          "sections": [
-            "conduct-2"
-          ]
-        },
-        {
-          "text": "A student found guilty of this misconduct faces suspension of at least 7 and at most 30 calendar days.",
+          "text": "A student found guilty of this misconduct is suspended for at least 7 calendar days and at most 30 calendar days.",
           "sections": [
             "conduct-25"
           ]
         },
         {
-          "text": "If a student is found guilty of it for the fourth time, the penalty is expulsion.",
+          "text": "A student found guilty of this misconduct for the fourth time is expelled.",
           "sections": [
             "conduct-25"
           ]
@@ -38,29 +32,36 @@
           "sections": [
             "conduct-25"
           ]
+        },
+        {
+          "text": "If drinking leads to disorder, tumult, breach of peace, or serious disturbance on University premises, that is a separate misconduct. Its penalty is suspension of 15 to 45 calendar days, and a third offense means expulsion.",
+          "sections": [
+            "conduct-2",
+            "conduct-25"
+          ]
         }
       ],
-      "note": "These sections do not say which places, if any, the University has expressly allowed for drinking. They also do not say whether any part of the dorm is one of those places. Ask the dormitory management or the Office of Student Affairs to confirm."
+      "note": "These sections do not say whether the dormitory itself has its own penalties, such as losing your dorm slot or being removed from housing. They also do not say whether being caught as a group changes the penalty for each person."
     },
     "usage": {
-      "input_tokens": 6715,
+      "input_tokens": 6441,
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0,
-      "output_tokens": 519
+      "output_tokens": 635
     }
   },
-  "beer cosine": {
+  "drinking baseline": {
     "sections": [
-      "fraternity-preamble",
       "conduct-2",
       "fraternity-I-1",
-      "academic-3",
-      "fraternity-I-3"
+      "fraternity-I-3",
+      "fraternity-III-2",
+      "hazing-9"
     ],
     "answer": {
       "statements": [
         {
-          "text": "No. Drinking alcoholic beverages within dormitories and their immediate premises is listed as a specific misconduct, and a student who does it can be subject to disciplinary action.",
+          "text": "Drinking alcoholic beverages inside dormitories and their immediate premises is listed as a specific misconduct for which a student can face disciplinary action.",
           "sections": [
             "conduct-2"
           ]
@@ -72,19 +73,19 @@
           ]
         },
         {
-          "text": "Drunken behavior anywhere within University premises is also a separate misconduct that can lead to disciplinary action.",
+          "text": "Drunken behavior anywhere within University premises is also listed as misconduct subject to disciplinary action.",
           "sections": [
             "conduct-2"
           ]
         }
       ],
-      "note": "These sections do not say what penalty applies to drinking in the dorm. They also do not say whether any dormitory area has been expressly allowed by the University for drinking."
+      "note": "These sections do not say what penalty applies to drinking in a dorm, such as a warning, suspension, or expulsion. They also do not describe what happens after a student is caught, such as how a case is filed or investigated. They do not say whether the University allows drinking anywhere in your particular dorm."
     },
     "usage": {
-      "input_tokens": 4688,
+      "input_tokens": 4909,
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0,
-      "output_tokens": 521
+      "output_tokens": 468
     }
   }
 }

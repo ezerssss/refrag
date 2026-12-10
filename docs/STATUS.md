@@ -1120,3 +1120,43 @@ Before the paid calls, the retrieval alone was run for the beer question. It mat
 
 ### Differs from the proposal
 - Nothing new. The demo question is not one of the test questions, but the demo is not graded and the answers come from `claude-opus-5-5`, as in the T7 entry.
+
+## T13. Demo answers for the reworded drinking question (2026-12-11)
+- Before anything changed, every file in `evaluation/outputs/`, `evaluation/data/` and `rag/outputs/` got a checksum (24 files), and the demo files, the notebook and `README.md` were copied to the scratch folder.
+
+### What changed
+All paths are from `evaluation/`.
+- `demo/demo_questions.csv` has one row: id `drinking`, the question "me and my friends were drinking in the university dorm, what happens if we get caught?", no answer, needed conduct-2 and conduct-25, group multi-hop.
+- `demo/answer.py` sets `K = 2` and `M = 3`. The way `cosine` is now `baseline`, with the label "Baseline (top 5)". The header of `demo_answers.md` now says "once from the baseline, the top 5 sections by cosine similarity with no links". Its second sentence also said "cosine similarity search alone", so it now reads "The first 2 sections of reference-aware retrieval are also the first 2 of the baseline."
+- The T12 `demo_answers.json` and `demo_answers.md` were deleted with `git rm`. The new files hold only the drinking question.
+- `README.md` (the `demo/` line and the `answer.py` command) and the demo text cell of the notebook (section 8) now name the drinking question, the top 2 plus three links, and the command `python demo/answer.py drinking <reference_aware or baseline>`.
+
+### The sections each way returned
+Before the paid calls, the retrieval alone was run. It matches the brief:
+- Reference-aware retrieval, top 2 + 3 links: conduct-2 (Specific Misconduct), fraternity-I-1, then fraternity-I-2, conduct-26 (Summary Actions) and conduct-25 (Sanctions), all three added by a link.
+- The baseline, top 5: conduct-2, fraternity-I-1, fraternity-I-3, fraternity-III-2 (Formal Charge) and hazing-9.
+- By similarity, conduct-2 is 1st, fraternity-I-2 8th, conduct-26 9th and conduct-25 10th, as in the plan.
+
+### The two answers
+- Two calls to `claude-opus-5-5`, as `answer.py` printed them. Reference-aware retrieval: 6,441 input and 635 output tokens. The baseline: 4,909 input and 468 output tokens. No cache use. About $0.07 for both at the prices in the T2c entry.
+- Both answers say that drinking in the dorms and the space around them is misconduct under conduct-2, unless it is in a place the University allows, and that being drunk anywhere on campus is misconduct too.
+- Only the answer from reference-aware retrieval gives the penalty: suspension of 7 to 30 calendar days, expulsion the fourth time, and the parents are told of any disciplinary action (conduct-25). It also adds that if the drinking turns into a disturbance on campus, that is a separate misconduct with 15 to 45 days of suspension and expulsion the third time. I checked all of these against the handbook: drinking is item (c) of Section 2 and its penalty is item (c) of Section 25; the disturbance is item (g) of both; the report to the parents is item (o) of Section 25.
+- The answer from the baseline cannot give the penalty, and its note says so: "These sections do not say what penalty applies to drinking in a dorm, such as a warning, suspension, or expulsion." The three fraternity and hazing sections it got add nothing to the answer.
+- Each answer names only sections that were returned for its way: `answer.py` printed "none" for both.
+
+### How each line of "Done when" was checked
+- `demo/demo_answers.md` has the drinking question with two answers, and the sections listed are the ones above.
+- Neither answer names a section that was not returned (above).
+- The 24 checksums are the same after the calls and after the notebook run.
+- The notebook ran from top to bottom on a fresh kernel with no error (`jupyter nbconvert --to notebook --execute --inplace`, about 3 minutes). It has no error or stderr output and no path of the machine, and section 8 shows the new `demo_answers.md`. Compared cell by cell with the copy from the start, only the demo text cell changed, plus three cells that run the scripts, which differ only in how the progress bars were split; their printed results are the same.
+- Black passes on `answer.py` and the notebook. No comments or docstrings.
+- `write_markdown` writes `demo_answers.md` again from `demo_answers.json` with no call, byte for byte the same.
+- Two paid calls, no more.
+
+### Differs from the plan
+- The second sentence of the header, above. The brief named only the first "cosine similarity search alone", but decision 64 says the phrase becomes "the baseline" in the demo files.
+- Not changed, outside the demo: line 3 of `README.md` still says "against cosine similarity search alone of the top k+m sections" for the main comparison. The main session may want "the baseline" there too.
+- For Section 3.5: the extra penalty for a disturbance is the model reading a little past the question ("if drinking leads to ..."). It is right by the handbook and marked as a condition, but the paper may want to mention only the 7 to 30 days.
+
+### Differs from the proposal
+- Nothing new. The demo question is not a test question, as in the T12 entry.
