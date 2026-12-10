@@ -1,6 +1,6 @@
 # refrag: the evaluation
 
-The experiment that tests the system in `../rag/` on 50 test questions. `compare_limits.py` makes the main comparison: reference-aware retrieval, the top k sections plus up to m sections linked to them, against cosine similarity search alone of the top k+m sections, for every configuration with k and m from 1 to 5. It reports Recall, Precision and F1, and the Wilcoxon signed-rank test on the F1 of each question. `evaluate.py` makes the earlier comparison of three ways of searching: the top 5 sections (baseline), the top 5 plus up to 3 linked sections (reference-aware), and the top 8 (quantity control). It reports Recall and the Wilcoxon signed-rank test on Recall, and `compare_settings.py` gives the same Recall for other values of k and m.
+The experiment that tests the system in `../rag/` on 50 test questions. `compare_limits.py` compares reference-aware retrieval, the top k sections plus up to m sections linked to them, with the baseline, the top k+m sections by cosine similarity with no links. It runs every configuration of k and m that allows from 2 to 5 sections, and reports Recall, Precision and F1, with the Wilcoxon signed-rank test on the F1 of each question.
 
 ## Setup
 Set up `../rag/` first. The evaluation uses the same Python environment. Activate it, and run everything from inside `evaluation/`:
@@ -26,10 +26,8 @@ The scripts that call a model read the API key from `../rag/.env`.
 After the two build steps of `../rag/`, from inside `evaluation/`:
 
 1. `python src/graph_recall.py` prints the precision and the recall of the graph, and writes `outputs/missed_links.csv`.
-2. `python src/evaluate.py data/questions.csv` writes `per_question.csv`, `summary.csv`, `tests.csv`, `missed_sections.csv` and `missed_counts.csv` in `outputs/results/`.
-3. `python src/compare_settings.py data/questions.csv` writes `outputs/results/settings.csv`, the side table of other values of k and m.
-4. `python src/compare_limits.py data/questions.csv` writes the main comparison to `outputs/results/limits.csv` and `outputs/results/sections_allowed.csv`.
-5. `python src/plot_results.py` and `python src/plot_section_lengths.py` write `outputs/figures/`.
+2. `python src/compare_limits.py data/questions.csv` writes the comparison to `outputs/results/limits.csv` and `outputs/results/sections_allowed.csv`, and the test between the three directions of the links to `outputs/results/directions.csv`.
+3. `python src/plot_section_lengths.py` draws the length of every chunk in `outputs/figures/`.
 
 These call the Claude API:
 

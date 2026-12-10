@@ -9,7 +9,7 @@ sys.path += ["../rag/src", "src"]
 
 from ask_model import ask, load_api_key, read_prompt, section_block, title
 from build_graph import load_graph
-from evaluate import load_questions
+from compare_limits import load_questions
 from retrieve import reference_aware
 from search import build_index, rank_sections
 

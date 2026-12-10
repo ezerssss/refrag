@@ -1,15 +1,23 @@
+import csv
+import json
 import os
 import sys
+from itertools import combinations
 from statistics import mean
 
-from evaluate import OUTPUT, groups_of, prepare, signed_rank_test, write_csv
+from scipy.stats import wilcoxon
 
 sys.path.append("../rag/src")
 
+from build_graph import load_graph
 from retrieve import reference_aware
+from search import build_index, rank_sections
 
-STARTS = [1, 2, 3, 4, 5]
-LIMITS = [1, 2, 3, 4, 5]
+CHUNKS = "../rag/outputs/chunks.json"
+EDGES = "../rag/outputs/references/edges.csv"
+ANSWER_KEY = "data/gold_references.csv"
+OUTPUT = "outputs/results"
+MOST_SECTIONS = 5
 DIRECTIONS = ["both", "outgoing", "incoming"]
 GROUPS = [
     "all",
@@ -19,6 +27,108 @@ GROUPS = [
     "link not in the graph",
     "multi-hop with no link",
 ]
+
+
+def write_csv(path, rows):
+    with open(path, "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def load_questions(path):
+    with open(path, newline="") as f:
+        return [{**row, "needed": row["needed"].split()} for row in csv.DictReader(f)]
+
+
+def load_answer_key_links(chunk_ids):
+    links = {}
+
+    with open(ANSWER_KEY, newline="") as f:
+        for row in csv.DictReader(f):
+            if row["checked"] != "yes" or row["label"] not in ("explicit", "implicit"):
+                continue
+
+            if row["target"] not in chunk_ids:
+                continue
+
+            pair = frozenset((row["source"], row["target"]))
+            links.setdefault(pair, set()).add(row["label"])
+
+    return links
+
+
+def graph_pairs(outgoing):
+    return {frozenset((s, t)) for s, targets in outgoing.items() for t in targets}
+
+
+def describe_link(question, links, in_graph):
+    if question["group"] == "single-hop":
+        return "", ""
+
+    needed = question["needed"]
+    pairs = {
+        frozenset((a, b))
+        for a in needed
+        for b in needed
+        if a != b and frozenset((a, b)) in links
+    }
+
+    if not pairs:
+        return "no", ""
+
+    return "yes", "yes" if pairs & in_graph else "no"
+
+
+def groups_of(row):
+    groups = ["all", row["group"]]
+
+    if row["link"] == "no":
+        groups.append("multi-hop with no link")
+
+    if row["link"] == "yes":
+        groups.append("multi-hop with a link")
+        groups.append(
+            "link in the graph" if row["in_graph"] == "yes" else "link not in the graph"
+        )
+
+    return groups
+
+
+def prepare(path):
+    with open(CHUNKS) as f:
+        chunks = json.load(f)
+
+    questions = load_questions(path)
+    links = load_answer_key_links({c["id"] for c in chunks})
+    outgoing, incoming = load_graph(EDGES)
+    in_graph = graph_pairs(outgoing)
+
+    for q in questions:
+        q["link"], q["in_graph"] = describe_link(q, links, in_graph)
+
+    index = build_index(chunks)
+    rankings = {
+        q["id"]: [chunk_id for chunk_id, _ in rank_sections(index, q["question"])]
+        for q in questions
+    }
+
+    return questions, rankings, (outgoing, incoming)
+
+
+def signed_rank_test(differences):
+    nonzero = [d for d in differences if d != 0]
+    test = {"differences": len(nonzero), "statistic": "", "p_value": "", "result": ""}
+
+    if not differences:
+        return {**test, "result": "no questions"}
+
+    if not nonzero:
+        return {**test, "result": "no difference"}
+
+    statistic, p_value = wilcoxon(nonzero, method="exact")
+
+    return {**test, "statistic": statistic, "p_value": round(p_value, 4)}
 
 
 def measures(needed, returned):
@@ -68,10 +178,10 @@ def summary_row(group, direction, k, m, scored):
     }
 
 
-def plain_row(group, n, scored_by_setting):
-    for (k, m), scored in scored_by_setting.items():
+def plain_row(group, n, scored):
+    for (_, k, m), per_question in scored.items():
         if k + m == n:
-            chosen = [s for s in scored if group in s["groups"]]
+            chosen = [s for s in per_question if group in s["groups"]]
 
             return {
                 "group": group,
@@ -109,35 +219,63 @@ def system_rows(group, n, rows):
     ]
 
 
-def main():
-    questions, rankings, graph, _, _ = prepare(sys.argv[1])
-
+def direction_rows(scored, settings):
     rows = []
-    scored_by_setting = {}
+
+    for k, m in settings:
+        for first, second in combinations(DIRECTIONS, 2):
+            a = [s["system"][2] for s in scored[(first, k, m)]]
+            b = [s["system"][2] for s in scored[(second, k, m)]]
+            test = signed_rank_test([x - y for x, y in zip(a, b)])
+
+            rows.append(
+                {
+                    "start": f"top {k}",
+                    "limit": m,
+                    "first": first,
+                    "second": second,
+                    "first_f1": round(mean(a), 3),
+                    "second_f1": round(mean(b), 3),
+                    "questions_differing": test["differences"],
+                    "p_value": test["result"] or test["p_value"],
+                }
+            )
+
+    return rows
+
+
+def main():
+    questions, rankings, graph = prepare(sys.argv[1])
+
+    settings = [
+        (k, m) for m in range(1, MOST_SECTIONS) for k in range(1, MOST_SECTIONS - m + 1)
+    ]
+    rows = []
+    scored = {}
 
     for direction in DIRECTIONS:
-        for m in LIMITS:
-            for k in STARTS:
-                scored = [
-                    score_question(q, rankings[q["id"]], graph, k, m, direction)
-                    for q in questions
-                ]
+        for k, m in settings:
+            scored[(direction, k, m)] = [
+                score_question(q, rankings[q["id"]], graph, k, m, direction)
+                for q in questions
+            ]
 
-                rows += [summary_row(g, direction, k, m, scored) for g in GROUPS]
-
-                if direction == "both":
-                    scored_by_setting[(k, m)] = scored
+            rows += [
+                summary_row(g, direction, k, m, scored[(direction, k, m)])
+                for g in GROUPS
+            ]
 
     allowed = []
 
     for group in GROUPS:
-        for n in range(2, 11):
-            allowed.append(plain_row(group, n, scored_by_setting))
+        for n in range(2, MOST_SECTIONS + 1):
+            allowed.append(plain_row(group, n, scored))
             allowed += system_rows(group, n, rows)
 
     os.makedirs(OUTPUT, exist_ok=True)
     write_csv(f"{OUTPUT}/limits.csv", rows)
     write_csv(f"{OUTPUT}/sections_allowed.csv", allowed)
+    write_csv(f"{OUTPUT}/directions.csv", direction_rows(scored, settings))
 
     for row in rows:
         if row["group"] == "all" and row["direction"] == "both":
