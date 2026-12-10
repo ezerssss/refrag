@@ -54,7 +54,7 @@ Standard RAG gets sections by similarity to the question, so it misses sections 
 - Reference graph: explicit references by regex, implicit references by patterns plus RapidFuzz matching to section headings. Two dicts: outgoing and incoming edges. I check every edge by hand.
 - Conditions: (a) top-k baseline. (b) top-k, plus the out- and in-neighbours of those k ranked by the same similarity score, add the top m. (c) top-(k+m) as a quantity control. k=5 and m=3, both set in one config.
 - Test set: about 60 questions in two groups, single-hop (one needed section) and multi-hop (two or more). The group follows from the needed sections, which are found by a pass over every section (plan decision 50). Some questions are drafted from the references of my answer key and some from everyday student situations (plan decision 52).
-- Metrics (changed Dec 10, plan decision 58): Recall, Precision and F1, comparing the reference-aware search with semantic search of the same size per question, and the Wilcoxon signed-rank test on F1. Answers are generated only as a demo and are not graded.
+- Metrics (changed Dec 10, plan decisions 58 and 59): Recall, Precision and F1, comparing the system (top k plus up to m links) with plain search of the top k+m, and the Wilcoxon signed-rank test on F1. Answers are generated only as a demo and are not graded.
 - Tools: Python, PyMuPDF, re, RapidFuzz, LangChain, BAAI/bge-small-en-v1.5, FAISS, Claude API, pandas, matplotlib, SciPy, Jupyter for the one notebook, and Mermaid for the illustrations of the paper only. Do not add other models, services or libraries without asking.
 
 ## CUT. Do not build or suggest these

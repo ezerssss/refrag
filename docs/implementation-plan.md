@@ -319,6 +319,13 @@ Not part of the current plan. No coding session should start this on its own.
     - Kept for the discussion: the questions whose needed sections are linked in the graph (7 of 7 fully answered), and the other data, to be listed with Ezra before it is written.
     - Built by the main session with Ezra's go on Dec 10: `evaluation/src/compare_same_size.py`, which writes `evaluation/outputs/results/same_size.csv`, and three cells in the notebook.
     - F1 needs its source read before it goes in the paper (Manning, Raghavan and Schutze, Introduction to Information Retrieval, section 8.3); the book's site refused the connection on Dec 10.
+59. The comparison is simplified again, the same day (Ezra, Dec 10). It replaces the same-size comparison of decision 58, whose script and file are deleted.
+    - The system is one fixed setting: top k (1 to 5) plus up to m links (1 to 5). It is compared with plain search of the top k+m sections, as in the proposal. Recall, Precision and F1, the average sections the system returned, and the Wilcoxon signed-rank test on each question's F1.
+    - Split by kind of question: all, single-hop, multi-hop, link in the graph (7), link not in the graph (3), multi-hop with no link (15). And by direction: both, outgoing only, incoming only.
+    - No "no limit" row: it has no top k+m to compare with. The CUT list line on all-links stays lifted but unused.
+    - The paper does not compare this study with Laksono and Rijati head on. It cites them as related work and where a choice follows them, and describes this study's own decisions, experiments and reasons. Any difference is left for the reader to see.
+    - For the paper: the graph numbers, the main table, the split, the directions, two demo answers. The dataset and the limits are covered briefly. The missed-section analysis is dropped.
+    - Built by the main session: `evaluation/src/compare_limits.py` writes `evaluation/outputs/results/limits.csv`; the notebook shows it.
 
 ## Tasks
 
