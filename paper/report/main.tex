@@ -45,11 +45,7 @@ compared with a baseline that only takes the most similar sections, with both
 allowed the same total number of sections, from two to five. On 50 test
 questions, reference-aware retrieval had a significantly higher F1 score in 4
 of the 10 combinations of $k$ and $m$, but mostly because it returned fewer
-sections, not because it found more of the sections needed to answer. It found
-needed sections that the baseline missed only on 7 questions whose needed
-sections are connected by a link in the graph, and this gain was not
-significant. Most questions needed only one section, or sections that do not
-refer to each other, and the graph missed 8 of the 12 implicit references.
+sections, not because it found more of the sections needed to answer. It found needed sections that the baseline missed on 6 of the 7 questions whose needed sections are connected by a link in the graph and on one other question, but too few questions changed for this gain to be significant. Links helped so few questions because 40 of the 50 needed only one section, or sections that do not refer to each other, and because the graph missed 8 of the 12 implicit references.
 
 \keywords{Retrieval-Augmented Generation \and Chunking \and Cross-References \and Multi-Hop Retrieval}
 \end{abstract}
@@ -93,9 +89,7 @@ contains the University's academic rules and its Rules and Regulations on
 Student Conduct and Discipline. Section 2 of the conduct rules lists the
 specific forms of misconduct, such as drinking alcoholic beverages in the
 dormitories, while Section 25 gives the sanction for each one by referring back
-to Section 2, as in ``the misconduct defined in Section 2 (c).'' A student who
-asks what happens if they are caught drinking in the dormitory will retrieve
-Section 2, since it describes the act, but the answer is in Section 25, which
+to Section 2, as in ``the misconduct defined in Section 2 (c).'' When a student asks what happens if they are caught drinking in the dormitory, the retriever will find Section 2, since it describes the act, but the answer is in Section 25, which
 names the act only by its letter in Section 2. The academic rules also contain implicit
 references. One example is the rule on permanent disqualification, which
 applies to a student ``dropped in accordance with the rules on Dismissal.''
@@ -105,9 +99,7 @@ There are already existing works that have started to address this problem.
 Laksono and Rijati~\cite{laksono2026citation} built a citation graph from the
 explicit article references in an Indonesian law. After retrieval, they added
 the articles linked to the retrieved ones, which they call citation-graph
-expansion. This got more of the needed articles than a baseline that simply
-retrieved more chunks, and the improvement only came from multi-hop questions
-whose articles were connected by an explicit reference. Most of the improvement
+expansion. This got more of the needed articles than a baseline that simply retrieved more chunks. The improvement only came from multi-hop questions, which need two or more articles to be answered, and only when these articles were connected by an explicit reference. All of the improvement
 came from reverse expansion, which adds articles that refer to a retrieved
 article, rather than forward expansion, which adds articles that a
 retrieved article refers to. However, their approach has two limitations:
@@ -208,7 +200,7 @@ The text of the three parts was extracted from the PDF, and the repeated page
 headers, footers, and page numbers were removed. The 16 footnotes were removed
 as well, since most of them only give the history of a rule or explain a name,
 although a few add to the rule itself, such as the footnote saying that cases
-of cheating in UPV go directly to the Student Disciplinary Tribunal. The words
+of cheating in UPV go directly to the Student Disciplinary Tribunal (SDT). The words
 inside pictures, such as the flowchart of the enrollment process, are also not
 part of the corpus, since only text was extracted from the PDF. What these
 footnotes and pictures say can therefore not be retrieved, which is a
@@ -226,7 +218,7 @@ that mark these sections:
     \item \textbf{Academic Information.} This part was split on the headings
           listed in its table of contents, such as ``Registration'' and ``Leave
           of Absence (LOA).'' The four rules under Scholastic Delinquency were
-          split further on their run-in headings, which are ``Warning.'',
+          split further on the headings that begin each rule, which are ``Warning.'',
           ``Probation.'', ``Dismissal.'' and ``Permanent Disqualification.'',
           since the handbook itself refers to them one by one, as in ``the rules
           on Dismissal.''
@@ -248,8 +240,7 @@ became a chunk of its own.
 This granularity was chosen for two reasons. First, chunking by sections found
 the correct sections most often on the German Civil
 Code~\cite{prior2026german}. Second, the references in the handbook point to
-whole sections, so each chunk matches one node in the reference
-graph~\cite{laksono2026citation}. Each chunk kept its heading, the part of the
+whole sections, so a reference can be followed from one chunk to another~\cite{laksono2026citation}. Each chunk kept its heading, the part of the
 handbook it belongs to, the policy it belongs to if it is part of one, and a
 unique ID as metadata. The sections of the fraternity rules are printed without
 headings, so these chunks kept the title of their chapter instead.
@@ -296,9 +287,7 @@ of the conduct rules would only be found through its first part. To handle
 this, the 21 sections longer than 512 tokens were split into smaller pieces of
 at most 512 tokens, with an overlap of 50 tokens. Each piece was embedded
 separately but kept the ID of the section it came from. If several pieces of
-the same section were retrieved, only the most similar one was counted, so the
-retriever still returns whole sections and each chunk still matches one node in
-the reference graph. Scoring a long text by its best piece follows Dai and
+the same section were retrieved, only the most similar one was counted, so the retriever still returns whole sections, which are what the references point to. Scoring a long text by its best piece follows Dai and
 Callan~\cite{dai2019deeper}, who split a document into overlapping passages and
 take the score of the best passage as the score of the document.
 
@@ -371,9 +360,7 @@ The references were extracted from the text of each chunk in two ways:
           Fraternities,'' the reference was linked to that policy instead. A
           number that belongs to a law outside the handbook, as in ``Section~9
           of RA~9500,'' was skipped.
-    \item \textbf{Implicit references.} Patterns find the phrases ``the rules
-          on,'' ``subject to,'' and ``as provided in,'' adapted from the
-          approach of Sannier et al.~\cite{sannier2017crossref}. The words that
+    \item \textbf{Implicit references.} Following Sannier et al.~\cite{sannier2017crossref}, who find references in legal texts with a set of phrase patterns, patterns were written to find the phrases ``the rules on,'' ``subject to,'' and ``as provided in.'' The words that
           follow the phrase, such as ``Dismissal'' in ``the rules on
           Dismissal,'' were then compared with every section heading using
           fuzzy string matching, which scores from 0 to 100 how alike two pieces
@@ -543,8 +530,7 @@ question. The researcher then checked each question, its answer, and its needed
 sections against the handbook, and accepted or rejected the question. In a
 final pass, a language model (Claude Opus 5.5) read every section labelled as
 needed against the question and its answer, and removed a section when another
-needed section already answered what was asked. This changed 16 questions, and
-the researcher accepted each change.
+needed section already answered what was asked. This changed 16 questions, and the researcher accepted each change. As in Laksono and Rijati~\cite{laksono2026citation}, the questions were checked by a single researcher, which is a limitation of this study. To let others check them, the questions and their needed sections are released with the code on GitHub.\footnote{\url{https://github.com/ezerssss/refrag}}
 
 \subsubsection{Question Groups.}
 In total, 105 questions were drafted and 45 were rejected in the check.
@@ -566,11 +552,7 @@ reference to another needed section, and 6 have one with an implicit
 reference. In the other 15, the needed sections do not refer to each other.
 Of these 10 references, 7 are in the reference graph and 3 are not.
 
-\subsubsection{Limitations of the Questions.}
-As in Laksono and Rijati~\cite{laksono2026citation}, the questions were checked
-by a single researcher, which is a limitation of this study. To allow others to
-check them, the questions and their needed sections are released together with
-the code.
+
 
 \subsection{Evaluation Metrics}
 \label{sec:metrics}
@@ -579,17 +561,17 @@ questions:
 \begin{itemize}
     \item \textbf{Recall:} the share of the needed sections that were
           retrieved. If a question needs two sections and only one is
-          retrieved, the recall is 0.5. This metric follows Laksono and
+          retrieved, the Recall is 0.5. This metric follows Laksono and
           Rijati~\cite{laksono2026citation}.
     \item \textbf{Precision:} the share of the retrieved sections that are
           needed. If four sections are retrieved and one of them is needed, the
-          precision is 0.25. Text that has nothing to do with the question acts
+          Precision is 0.25. Text that has nothing to do with the question acts
           as noise and makes a language model answer worse~\cite{shi2023distracted},
-          so a higher precision is better.
+          so a higher Precision is better.
     \item \textbf{F1:} Recall alone rewards returning many sections, and
           Precision alone rewards returning few, so F1 combines the two into one
-          score, $F_1 = 2PR/(P+R)$, where $P$ is precision and $R$ is
-          recall~\cite{vanrijsbergen1979ir,chinchor1992muc4}. In this study,
+          score, $F_1 = 2PR/(P+R)$, where $P$ is Precision and $R$ is
+          Recall~\cite{vanrijsbergen1979ir,chinchor1992muc4}. In this study,
           Recall and Precision have the same weight, since a missed section
           leaves the answer incomplete and an unneeded section adds
           noise~\cite{shi2023distracted,liu2024lost}.
@@ -607,9 +589,8 @@ directions of the links with each other at every configuration.
 \subsection{Rationale for the Design}
 Section-based chunking was chosen because methods that keep the document's
 structure found the correct sections most often on the German Civil Code. On
-the same corpus, LLM-heavy methods such as contextual chunking, RAPTOR, and
-Lumber-style chunking performed relatively worse and were slower to
-build~\cite{prior2026german}. Building the reference graph needs no language
+the same corpus, methods that use a language model to split or summarize the
+text performed worse and took longer to build~\cite{prior2026german}. Building the reference graph needs no language
 model, and each added section can be traced back to a specific reference. A
 language model was only used to make the full reference list and the test
 questions,
@@ -629,14 +610,13 @@ the part of the pipeline that actually changes.
           and finding explicit references.
     \item \textbf{RapidFuzz} for fuzzy matching of implicit references to section
           headings.
-    \item \textbf{LangChain} for the retrieval pipeline: documents, embeddings, the
-          vector store, and the retriever.
+    \item \textbf{LangChain} for the embeddings and the vector store.
     \item \textbf{BAAI/bge-small-en-v1.5}, an open-source English embedding model
           from Hugging Face designed for retrieval, small enough to run without a GPU.
     \item \textbf{FAISS} as the vector store, which Laksono and
           Rijati~\cite{laksono2026citation} also used.
     \item \textbf{Claude (Anthropic API)}: Claude Opus 5.5 for drafting the test
-          questions, labelling the sentences of the full reference list, and
+          questions and naming their needed sections, labelling the sentences of the full reference list, and
           generating the demonstration answers, and Claude Sonnet 5.5 for
           reading the sections when the full reference list and the needed
           sections were made.
@@ -1034,25 +1014,11 @@ gain of a shorter list, which the baseline also gets when it is allowed
 fewer sections.
 
 \subsection{Where the Links Helped}
-Only on the 7 questions whose needed sections are linked in the graph did
-reference-aware retrieval find needed sections that the baseline missed. In one of them, a student asks when a two-week suspension takes
-effect. The top 4 included the sanctions section of the conduct rules, and its
-link added the section on when a decision becomes final, which the top 5 did
-not return. On these 7 questions the gain was large at most configurations but
-not significant, because the F1 changed on only 4 or 5 of them. Laksono and
-Rijati~\cite{laksono2026citation} found the same on an Indonesian law: their
-gain was only in the multi-hop questions with a link, and it did not reach
-significance ($p = 0.059$) because too few questions changed.
+Reference-aware retrieval found needed sections that the baseline missed on 6 of the 7 questions whose needed sections are linked in the graph. In one of them, a student who was suspended for one year for cheating asks whether the decision is reviewed higher up. Section~25 of the conduct rules, which gives the sanctions, was 1st by cosine similarity, while the section on action by the President or the Chancellor, which says that such cases are reviewed automatically, was only 6th, so the top 5 did not return it. Since Section~25 refers to that section, its link added it at every configuration. On these 7 questions the gain was large at most configurations but not significant, because the F1 changed on only 4 to 7 of them, and with so few changes the test cannot give a low p-value. When only 4 questions change, the lowest p-value possible is 0.125, and when 5 change it is 0.0625. Laksono and Rijati~\cite{laksono2026citation} found the same on an Indonesian law: their gain was only in the multi-hop questions with a link, and it did not reach significance ($p = 0.059$) because too few questions changed.
 
-Following the outgoing links alone gave the highest F1, mostly because it added
-fewer sections. With the top 3 plus up to two links, it returned 3.44 sections
-on average, against 3.58 for the incoming links alone and 3.88 for both
-directions. It also found slightly more needed sections than the incoming links
-alone (Tables~\ref{tab:out} and~\ref{tab:in}). This differs from Laksono and
-Rijati~\cite{laksono2026citation}, whose gain came entirely from the incoming
-links: a sanction article that refers to a prohibition article that was already
-retrieved. In the handbook, the example above runs the other way. The sanctions
-section was retrieved, and its outgoing link led to the needed section.
+A link also helped one question outside these 7, although its needed sections do not refer to each other. A student asks when a two-week suspension takes effect. Its top 4 included Section~25, which was not needed, but Section~25 refers to the section on when a decision becomes final, which was needed. With one link added, reference-aware retrieval returned that section, while the top 5 did not. This happened only at this one configuration, but it shows that a retrieved section that is not needed can still lead to one that is.
+
+Both directions of the links found needed sections. On the 7 linked questions, the outgoing links alone found missed sections for 4 of them and the incoming links alone for 3, with one question found both ways. This differs from Laksono and Rijati~\cite{laksono2026citation}, whose gain came entirely from the incoming links, as when a sanction article refers to a prohibition article that was already retrieved. The demonstration question is this same case, since Section~25 was added because it refers to Section~2, which was already retrieved. In both suspension questions above, it went the other way, since Section~25 was the one retrieved and its outgoing link led to the needed section. Following the outgoing links alone still gave the highest F1, but mostly because it added fewer sections. With the top 3 plus up to two links, it returned 3.44 sections on average, against 3.58 for the incoming links alone and 3.88 for both directions, and it found slightly more needed sections than the incoming links alone (Tables~\ref{tab:out} and~\ref{tab:in}).
 
 \subsection{Where the Links Did Not Help}
 When no needed section is linked, following links costs a section, because
@@ -1067,8 +1033,7 @@ link added to the top 3 or the top 4 kept the Recall of the baseline, while
 starting from the top 1 or the top 2 lost it.
 
 \subsection{Why Links Helped Only 7 Questions}
-Links can only help a question whose needed sections are connected by a
-reference, and only 10 of the 50 questions were like this. Half of the
+Links help most where the needed sections of a question are connected by a reference, and only 10 of the 50 questions were like this. Half of the
 questions are single-hop, so that the two groups have the same size, as in
 Laksono and Rijati~\cite{laksono2026citation}. Of the 25 multi-hop questions,
 15 need sections that do not refer to each other, and 13 of these were drafted
@@ -1085,9 +1050,7 @@ Of the 10 questions whose needed sections refer to each other, 3 gained
 nothing, because their reference is not in the graph. The graph has every
 explicit reference of the full reference list but only 4 of the 12 implicit
 ones, since the patterns and fuzzy matching only find a reference that names a
-section heading or says ``the preceding'' (Section~\ref{sec:graphresults}). In
-the end, links could help at most 7 of the 50 questions, too few for a gain on
-them to be significant.
+section heading or says ``the preceding'' (Section~\ref{sec:graphresults}). In the end, only 7 of the 50 questions had needed sections that are linked in the graph.
 
 \subsection{Limitations}
 Besides those named in Section~\ref{sec:method}, this study has these
@@ -1097,8 +1060,8 @@ limitations:
           tested only on it, so it is not known how many references they would
           find in other documents.
     \item \textbf{Few linked questions.} Only 7 questions have needed sections
-          that are linked in the graph, too few for the gain on them to reach
-          significance.
+          that are linked in the graph, too few for the gain on them to reach significance.
+    \item \textbf{Many tests.} Every configuration was tested for each type of question and each direction of the links, each at 0.05 and with no correction for the number of tests, so a few of the significant results, mainly those with a p-value close to 0.05, may be due to chance.
     \item \textbf{Equal weight for the two errors.} F1 counts a missed section
           and an unneeded one as equally bad. If one of them hurts the answer
           more, a weighted score could rank the configurations differently.
@@ -1128,23 +1091,15 @@ questions.
 
 Reference-aware retrieval had a significantly higher F1 at four configurations,
 all with four or five sections allowed, but most of that gain came from
-returning fewer sections, not from finding more needed ones. It found needed
-sections that the baseline missed only on the 7 questions whose needed sections
-are linked in the graph, and too few of them changed for the gain to be
-significant. The hypotheses therefore held only in part. Links helped the
+returning fewer sections, not from finding more needed ones. It found needed sections that the baseline missed on 6 of the 7 questions whose needed sections are linked in the graph and on only one other question, and too few of them changed for the gain to be significant. The hypotheses therefore held only in part. Links helped the
 multi-hop questions whose needed sections are linked, but not significantly. On
 single-hop questions they were expected to have no effect, but they lowered
 Recall. The implicit references did help less, since the graph found only 4 of
-the 12. Links helped so few questions because most questions needed only one
-section, or sections that do not refer to each other.
+the 12. Links helped so few questions because 40 of the 50 questions needed only one section, or sections that do not refer to each other.
 
 For a question-answering system on a document like this handbook, links work
 best as a small addition: one link on top of the top 3 or the top 4 most
-similar sections, not in place of them. This is cheap to add. The
-graph is built without a language model, and each added section can be traced
-back to the sentence that refers to it. With an open embedding model that runs
-on a CPU and a small local language model for the answers, it could run on one
-machine as an assistant for the handbook.
+similar sections, not in place of them. This is cheap to add, since the graph is built without a language model, and each added section can be traced back to the sentence that refers to it.
 
 The next step is to find more of the references. This study only counted the
 references to a whole policy and the term mentions, and its patterns missed 8
