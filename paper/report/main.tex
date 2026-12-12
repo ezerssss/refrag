@@ -49,7 +49,7 @@ mostly because it returned fewer sections, not because it found more of the
 sections needed to answer the question. Nearly all of the questions where its
 Recall was higher have needed sections that are connected by a link in the
 graph, but too few of these changed for their higher F1 to be significant.
-Recall rose on just a few questions because 40 of the 50 questions needed only
+Recall was higher on only a few questions because 40 of the 50 questions needed only
 one section, or sections that do not refer to each other, and because the graph
 missed 8 of the 12 implicit references.
 
@@ -93,7 +93,7 @@ to the prohibition article than to the sanction article that actually has the
 answer, so RAG systems that rely only on similarity fail to retrieve
 both~\cite{laksono2026citation}.
 
-The UP Visayas (UPV) Student Handbook also has references of both kinds. Its
+The UP Visayas (UPV) Student Handbook also has references of both types. Its
 Rules and Regulations on Student Conduct and Discipline list the forms of
 misconduct in Section~2, such as drinking alcoholic beverages in the
 dormitories, and give the sanction for each one in Section~25, which names the
@@ -112,14 +112,14 @@ articles linked to the retrieved ones, which they call citation-graph
 expansion. This found more of the needed articles than a baseline that simply
 retrieved more chunks, but only on multi-hop questions, which need two or more
 articles to be answered, and only when these articles were connected by an
-explicit reference. Almost all of the improvement came from reverse expansion,
+explicit reference. Almost all of these extra articles came from reverse expansion,
 which adds the articles that refer to a retrieved article, rather than from
 forward expansion, which adds the articles that a retrieved article refers to.
 Their approach has two limitations:
 \begin{enumerate}
     \item \textbf{Implicit references.} The graph only contains explicit article
           references. Multi-hop questions whose articles are related implicitly or
-          thematically were not improved, which the authors note needs a different
+          thematically did not get more of their needed articles, which the authors note needs a different
           approach.
     \item \textbf{Selection of added chunks.} Expanded articles are simply added to
           the end of the retrieved list with a fixed score and are not ranked against
@@ -490,8 +490,7 @@ Reference-aware retrieval was compared with a baseline that retrieves the top
 $k+m$ sections by cosine similarity alone, without the graph, so that both are
 allowed the same number of sections. Laksono and
 Rijati~\cite{laksono2026citation} also compared with a baseline that retrieves
-more chunks for this reason, since otherwise a better result could come from
-simply retrieving more sections and not from the links.
+more chunks for this reason, since otherwise a higher Recall could come from simply retrieving more sections and not from the links.
 
 \subsubsection{Configurations of \texorpdfstring{$k$ and $m$}{k and m}.}
 Instead of fixing one value of $k$ and $m$, every combination of the two, each
@@ -555,8 +554,7 @@ them were reworded by the researcher. Each question is in one of two groups:
     \item \textbf{Multi-hop:} two or more sections are needed. 25 questions.
 \end{itemize}
 Laksono and Rijati~\cite{laksono2026citation} used 20 single-hop and 20
-multi-hop questions, so the two groups were made equal here as well. All 25
-multi-hop questions were kept and 25 of the 36 single-hop questions were drawn
+multi-hop questions, so the two groups were made equal here as well. All 25 multi-hop questions were used and 25 of the 36 single-hop questions were drawn
 at random, which gave the 50 test questions. Of these, 23 were drafted from one
 section, 8 from a reference, 18 from a student situation, and one was written by
 the researcher.
@@ -795,8 +793,7 @@ Section~\ref{sec:data}.
 On the 25 single-hop questions (Table~\ref{tab:single}), reference-aware
 retrieval had a lower Recall than the baseline at every configuration, but its F1 was the same or higher, because it returned fewer
 sections. The F1 was significantly higher only for the top 3 plus two links
-against the top 5 (0.32 against 0.28, $p = 0.040$), where it rose on 15
-questions and fell on 2.
+against the top 5 (0.32 against 0.28, $p = 0.040$), where it was higher on 15 questions and lower on 2.
 
 \begin{table}[tbp]
     \caption{Average Recall, Precision and F1 over the 7 multi-hop questions whose needed sections are linked in the graph, by the number of sections allowed. In each group, the first row is the baseline, and p is from the Wilcoxon signed-rank test on F1 against it.}
@@ -1003,7 +1000,7 @@ university dorm, what happens if we get caught?'' It is not one of the 50 test
 questions, and the answers were not graded. Its needed sections are Section~2 of
 the conduct rules, which lists drinking in the dormitories as misconduct, and
 Section~25, which gives the penalty. By cosine similarity, Section~2 was 1st and
-Section~25 only 10th. Both methods kept the same top 2, Section~2 of the conduct
+Section~25 only 10th. Both methods returned the same top 2, Section~2 of the conduct
 rules and Section~1 of Rule~I of the fraternity rules. With the top 2 plus three
 links, reference-aware retrieval then added Section~2 of Rule~I of the
 fraternity rules and Sections~26 and~25 of the conduct rules. All three came
@@ -1023,7 +1020,7 @@ the baseline said that its sections do not give the penalty.
 %-------------------------------------------------------------------------
 \section{Discussion}
 
-\subsection{F1 Rose Because Fewer Sections Were Returned}
+\subsection{F1 Was Higher Because Fewer Sections Were Returned}
 Over all 50 questions, the higher F1 of reference-aware retrieval came from
 Precision, not from Recall. It can only add a section when one of the top $k$
 sections has a link, and only 37 of the 165 sections do
@@ -1036,10 +1033,10 @@ baseline shows the same effect, as the top 2 has a higher F1 than the top 5
 allowed therefore comes mostly from the shorter list, which the baseline also
 gets when it is allowed fewer sections.
 
-\subsection{Where Recall Rose}
-For 6 of the 7 questions whose needed sections are linked in the graph,
-Recall rose at one configuration or more, because a link brought in a needed
-section that the baseline missed. In one of them, a student who was suspended
+\subsection{Where Recall Was Higher}
+For 6 of the 7 questions whose needed sections are linked in the graph, Recall
+was higher than that of the baseline at one configuration or more, because a
+link brought in a needed section that the baseline missed. In one of them, a student who was suspended
 for one year for cheating asks whether the decision is reviewed higher up.
 Section~25 of the conduct rules, which gives the sanctions, was 1st by cosine
 similarity, while the section on action by the President or the Chancellor,
@@ -1052,11 +1049,10 @@ configurations, but the difference was never significant, because the F1 changed
 on only 4 to 7 of them. With so few changes, the test cannot give a low p-value.
 When only 4 questions change, the lowest possible p-value is 0.125, and when 5
 change it is 0.0625. Laksono and Rijati~\cite{laksono2026citation} found the
-same on an Indonesian law, where Recall rose only on the multi-hop questions
-with a link and the difference did not reach significance ($p = 0.059$), since
+same on an Indonesian law, where Recall was higher only on the multi-hop questions with a link and the difference did not reach significance ($p = 0.059$), since
 too few questions changed.
 
-Recall also rose on one question outside these 7, a student asking when a
+Recall was also higher on one question outside these 7, a student asking when a
 two-week suspension takes effect, even though its needed sections do not refer
 to each other. Its top 4 included Section~25, which is not needed for this
 question but refers to the section on when a decision becomes final, which is needed.
@@ -1071,7 +1067,7 @@ incoming links alone for 3, with one question found both ways. Laksono and
 Rijati~\cite{laksono2026citation}, in contrast, found more of the needed
 articles almost entirely through the incoming links, as when a sanction article
 is added because it refers to a prohibition article that was already retrieved.
-The demonstration question is the same kind of case as theirs, since Section~25 was added
+The demonstration question matches their finding, since Section~25 was added
 because it refers to Section~2, which was already retrieved. The two suspension
 questions above go the other way, since there Section~25 was the one retrieved
 and its outgoing link led to the needed section. Following the outgoing links
@@ -1081,22 +1077,19 @@ against 3.58 for the incoming links alone and 3.88 for both directions, while it
 found slightly more of the needed sections than the incoming links alone
 (Tables~\ref{tab:out} and~\ref{tab:in}).
 
-\subsection{Where Recall Fell}
-When no needed section can be reached by a link, following links can only lower
-Recall, because reference-aware retrieval keeps only the top $k$ to stay within
-the number of sections allowed, while the baseline also returns the next most
-similar sections, and one of these may be needed. On the single-hop questions, reference-aware
+\subsection{Where Recall Was Lower}
+When no needed section can be reached by a link, reference-aware retrieval can
+only have the same or a lower Recall than the baseline, because it keeps only
+the top $k$ to stay within the number of sections allowed, while the baseline
+also returns the next most similar sections, and one of these may be needed. On the single-hop questions, reference-aware
 retrieval had a lower Recall at every configuration (Table~\ref{tab:single}). On
 the multi-hop questions whose needed sections do not refer to each other, its F1
 was significantly lower at the top 1 plus one link and the top 1 plus two links,
 because the baseline often had the second needed section in second or third
-place (Table~\ref{tab:noref}). Links are therefore worth adding only when enough
-of the most similar sections are kept. One link added to the top 3 or the top 4
-kept the Recall of the baseline, while starting from the top 1 or the top 2 lost
-it.
+place (Table~\ref{tab:noref}). Links are therefore worth adding only when reference-aware retrieval still returns enough of the most similar sections. One link added to the top 3 or the top 4 had the same Recall as the baseline, while starting from the top 1 or the top 2 gave a lower Recall.
 
-\subsection{Why Recall Rose on So Few Questions}
-A link raises Recall mostly when the needed sections of a question refer to
+\subsection{Why Recall Was Higher on So Few Questions}
+A link brings in a needed section mostly when the needed sections of a question refer to
 each other, and only 10 of the 50 questions were like this. Half of the
 questions are single-hop, so that the two groups have the same size, as in
 Laksono and Rijati~\cite{laksono2026citation}. Of the 25 multi-hop questions,
@@ -1114,8 +1107,8 @@ Of these 10 questions, only 7 have needed sections that are linked in the graph.
 The graph has every explicit reference of the full reference list but only 4 of
 the 12 implicit ones, since the patterns and fuzzy matching find only a
 reference that names a section heading or says ``the preceding''
-(Section~\ref{sec:graphresults}). The reference of the other 3 questions is not
-in the graph, and their Recall never rose.
+(Section~\ref{sec:graphresults}). The reference of the other 3 questions is not in the graph, and their Recall
+was never higher than that of the baseline.
 
 \subsection{Limitations}
 Besides those named in Section~\ref{sec:method}, this study has these
@@ -1147,8 +1140,7 @@ limitations:
 
 %-------------------------------------------------------------------------
 \section{Conclusion and Future Work}
-This study tested whether following the references between sections helps
-retrieval on the UP Visayas Student Handbook. A reference graph with 29 links
+This study tested whether following the references between sections gives a higher F1 than retrieval by similarity alone on the UP Visayas Student Handbook. A reference graph with 29 links
 was built from the references between its 165 sections. Reference-aware
 retrieval adds the sections linked to the top $k$, and it was compared with a
 baseline allowed the same number of sections, from two to five, on 50
@@ -1158,19 +1150,19 @@ Reference-aware retrieval had a significantly higher F1 at four
 configurations, all with four or five sections allowed. At these four, its
 Recall was at most 0.01 higher than that of the baseline, and at two of them it
 was lower, so the higher F1 came from returning fewer sections, not from finding
-more of the needed ones. Its Recall rose only on 6 of the 7 questions whose
-needed sections are linked in the graph and on one other question, where a link
-brought in a needed section that the baseline missed. It rose on so few
-questions because 40 of the 50 questions needed only one section, or sections
-that do not refer to each other.
+more of the needed ones. Its Recall was higher only on 6 of the 7 questions whose needed sections are
+linked in the graph and on one other question, where a link brought in a needed
+section that the baseline missed. It was higher on so few questions because 40
+of the 50 questions needed only one section, or sections that do not refer to
+each other.
 
-The hypotheses held only in part. As expected, Recall rose on the multi-hop
-questions whose needed sections are linked, but too few of them changed for
-their higher F1 to be significant. On single-hop questions, links were expected
-to have no effect, but they lowered Recall. Links also found fewer needed
-sections where the reference is implicit, since the graph found only 4 of the 12
-implicit references, and the Recall of the 3 questions whose reference is not in
-the graph never rose.
+The hypotheses held only in part. As expected, Recall was higher on the multi-hop questions whose needed sections
+are linked, but too few of them changed for their higher F1 to be significant.
+On single-hop questions, links were expected to have no effect, but Recall was
+lower than that of the baseline. Links also found fewer needed sections where
+the reference is implicit, since the graph found only 4 of the 12 implicit
+references, and the Recall of the 3 questions whose reference is not in the
+graph was never higher than that of the baseline.
 
 For a question-answering system on a document like this handbook, links work
 best as a small addition: one link on top of the top 3 or the top 4 most
