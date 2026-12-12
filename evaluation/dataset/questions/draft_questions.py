@@ -165,7 +165,7 @@ def main():
 
     questions = [
         {field: row[field] for field in FIELDS[1:]}
-        for row in read_earlier(f"{OUTPUT}/questions.csv")
+        for row in read_earlier(f"{OUTPUT}/drafted.csv")
     ]
     lost_before = read_earlier(f"{OUTPUT}/dropped.csv")
 
@@ -203,7 +203,7 @@ def main():
 
     os.makedirs(OUTPUT, exist_ok=True)
 
-    write_csv(f"{OUTPUT}/questions.csv", rows, FIELDS)
+    write_csv(f"{OUTPUT}/drafted.csv", rows, FIELDS)
     write_csv(f"{OUTPUT}/dropped.csv", lost_before + lost, ["kind", "topic", "problem"])
 
     print()

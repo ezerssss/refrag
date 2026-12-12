@@ -1,63 +1,56 @@
 import json
-
-import anthropic
+import sys
 
 from build_graph import load_graph
 from retrieve import reference_aware
 from search import build_index, rank_sections
 
-MODEL = "claude-opus-5-5"
 K = 2
 M = 3
 QUESTION = "me and my friends were drinking in the university dorm, what happens if we get caught?"
-PROMPT = "Answer the student's question using only these sections of the UPV Student Handbook. If the answer is not in them, say so."
 
 
-def api_key():
-    with open(".env") as f:
-        for line in f:
-            name, _, value = line.strip().partition("=")
-
-            if name == "ANTHROPIC_API_KEY":
-                return value
+def title(chunk):
+    return " / ".join(part for part in [chunk["chapter"], chunk["heading"]] if part)
 
 
-def answer(client, QUESTION, sections, by_id):
-    context = "\n\n".join(f"{s}\n{by_id[s]['text']}" for s in sections)
+def print_sections(name, sections, ranking, by_id, added=()):
+    print(f"\n{name}\n")
+    print(f"  {'rank':<6}{'section':<19}title")
 
-    reply = client.messages.create(
-        model=MODEL,
-        max_tokens=8000,
-        system=PROMPT,
-        messages=[{"role": "user", "content": f"{context}\n\nQuestion: {question}"}],
-    )
-
-    return reply.content[-1].text
+    for s in sections:
+        mark = "  <- added by a link" if s in added else ""
+        print(f"  {ranking.index(s) + 1:<6}{s:<19}{title(by_id[s])}{mark}")
 
 
 def main():
+    question = " ".join(sys.argv[1:]) or QUESTION
+
     with open("outputs/chunks.json") as f:
         chunks = json.load(f)
 
     by_id = {c["id"]: c for c in chunks}
-    ranking = [s for s, _ in rank_sections(build_index(chunks), QUESTION)]
+
+    vector_store = build_index(chunks)
+    ranking = [section for section, _ in rank_sections(vector_store, question)]
     outgoing, incoming = load_graph()
 
     baseline = ranking[: K + M]
-    system = reference_aware(ranking, outgoing, incoming, k=K, m=M)
+    with_links = reference_aware(ranking, outgoing, incoming, k=K, m=M)
 
-    client = anthropic.Anthropic(api_key=api_key())
+    print(f"\nQuestion: {question}")
 
-    print(f"Question: {QUESTION}")
+    print_sections(
+        f"Baseline: the top {K + M} sections by similarity", baseline, ranking, by_id
+    )
 
-    print(f"\n=== Baseline: top {K + M} ===")
-    print("Sections:", ", ".join(baseline), "\n")
-    print(answer(client, QUESTION, baseline, by_id))
-
-    print(f"\n=== Reference-aware: top {K} + {M} links ===")
-    print("Sections:", ", ".join(system[:K]))
-    print("From links:", ", ".join(system[K:]), "\n")
-    print(answer(client, QUESTION, system, by_id))
+    print_sections(
+        f"Reference-aware: the top {K}, plus up to {M} sections linked to them",
+        with_links,
+        ranking,
+        by_id,
+        added=with_links[K:],
+    )
 
 
 if __name__ == "__main__":

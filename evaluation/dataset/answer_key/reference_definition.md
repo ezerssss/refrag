@@ -1,5 +1,3 @@
-Note: the two models of the answer key sweep saw the text below as it is. Since Nov 28 a position such as "the preceding section" counts as implicit, not explicit (decision 40 in docs/implementation-plan.md).
-
 # What a reference is
 
 The text you work with is the UPV Student Handbook, split into sections. Every section has an id.
@@ -28,19 +26,26 @@ All three of these must be true:
 
 ### The three labels
 
-**explicit.** The words give an address: a section number, a chapter number (the handbook writes "Rule IV"), a page number, or a position such as "the preceding section". You could find the target without knowing what it is about. A number with no document named means the same document as the section you are reading.
+The label is decided by the words of the sentence only.
 
-**implicit.** There is no address. The sentence says that a rule written somewhere else applies here, and it names that rule or its topic. The words that do this are called pointing words. Some of them are "in accordance with", "under", "as provided in", "pursuant to", "allowed by", "subject to the rules on" and "as herein provided". This list is not complete. What matters is what the words do: they tell the reader that the rule for this is written in another place.
+**explicit.** The sentence gives the number of the target. That is a section number, such as "Section 2 (a)" or "Sec. 20", a chapter and section number, such as "Rule IV, Section 4", or a page number of the handbook, such as "page 126". A number with no document named means the same document as the section you are reading.
 
-**term.** There is no address and there are no pointing words. The sentence only uses the name of something that another section is mainly about. That other section has the name as its heading, or it is the section that defines it. An ordinary word that no section is about is not a term.
+**implicit.** There is no number, but the sentence points to a text. It has a word for a text or for a place in one: rule, rules, provision, section, Code, guidelines, regulations, "as provided", "as defined in", preceding, following, foregoing, below, herein. There are three kinds:
+- It names a heading, as in "the rules on Dismissal".
+- It points by position, as in "the preceding rule".
+- It names a whole document, as in "the SDT Rules".
 
-How to tell implicit from term: an implicit reference tells the reader to look elsewhere. A term mention does not. It just uses the word.
+**term.** There is no number and there is no word for a text. The sentence only uses a concept that another section is about. That other section has the concept as its heading, or it is the section that defines it. An example is "they may apply for leave of absence (LOA)". An ordinary word that no section is about is not a term.
+
+Anything else is not a reference.
+
+In short: explicit and implicit refer to a text, with or without its number. A term refers to a thing, and some section is about that thing.
 
 When the same words fit two labels for the same target, give one record with the stronger label. Explicit is stronger than implicit, and implicit is stronger than term.
 
-### Pointing words alone are not enough
+### Words like "subject to" are not enough
 
-Look at what comes after the pointing words. If it is a rule, a procedure, a requirement or a defined term that some section of the handbook is about, it is a reference. If it is a fact or a circumstance that no section is about, it is not.
+Look at what comes after them. If it is a rule, a procedure, a requirement or a defined term that some section of the handbook is about, it is a reference. If it is a fact or a circumstance that no section is about, it is not.
 
 - "subject to the rules on academic load" is a reference. One section is about academic load.
 - "subject to availability of slots" is not. No section is about slots.
@@ -56,6 +61,7 @@ Look at what comes after the pointing words. If it is a rule, a procedure, a req
 - A section number of a law or document outside the handbook, such as "Section 9 of RA 9500" or "page 6 of the minutes of the 946th BOR meeting".
 - A note in brackets that says when a rule was approved or changed, such as "[As amended at the 1051st BOR Meeting on 25 June 1992]". It gives the history of the rule. It does not send the reader to another section.
 - A pointer to another paragraph of the same section.
+- A heading or an opening sentence that introduces the parts that come after it. It shows how the document is laid out. This holds even when the handbook prints each of those parts as a section of its own.
 
 ### Examples
 
@@ -77,13 +83,13 @@ Example 3
 - Section: `ash-17`
 - Sentence: "Formal Charge may include preventive suspension, including its scope, and protection order."
 - Answer: two records. Target `ash-18`, label term. Target `ash-19`, label term.
-- Reason: there is no number and there are no pointing words. Section 18 is headed "Preventive Suspension" and Section 19 is headed "Protection Order".
+- Reason: there is no number and there is no word for a text. Section 18 is headed "Preventive Suspension" and Section 19 is headed "Protection Order".
 
 Example 4
 - Section: `conduct-3`
 - Sentence: "subject to the written approval of the President or Chancellor and to the rules on circularization and date of effectivity, as herein provided."
 - Answer: one record. Target `conduct-28`, label implicit.
-- Reason: "subject to ... the rules on ..., as herein provided" says that a rule written elsewhere in these rules applies, and it names the topic. Section 28 is the section about circularization and the date of effect. It has no heading, so it can only be found by reading it. The approval of the President is not a reference.
+- Reason: there is no number. "the rules on" and "as herein provided" are words for a text, and they name the topic. Section 28 is the section about circularization and the date of effect. It has no heading, so it can only be found by reading it. The approval of the President is not a reference.
 
 Example 5
 - Section: `fraternity-I-1`
@@ -101,7 +107,7 @@ Example 7
 - Section: `academic-25`
 - Sentence: "Any student who was dropped in accordance with the rules on Dismissal and again fails"
 - Answer: one record. Target `academic-24`, label implicit.
-- Reason: "in accordance with the rules on" points, and "Dismissal" names the rule. There is no number.
+- Reason: there is no number. "the rules on" is a word for a text, and "Dismissal" names the heading.
 
 Example 8
 - Section: `conduct-26`
@@ -113,13 +119,13 @@ Example 9
 - Section: `academic-5`
 - Sentence: "then they may apply for leave of absence (LOA) from the University"
 - Answer: one record. Target `academic-26`, label term.
-- Reason: leave of absence has its own section, and nothing in the sentence tells the reader to look there.
+- Reason: leave of absence has its own section, and the sentence has no number and no word for a text.
 
 Example 10
 - Section: `hazing-11`
 - Sentence: "Appeals shall be made in accordance with the provisions of the Revised Rules and Regulations."
 - Answer: one record. Target `fraternity`, label implicit.
-- Reason: "in accordance with the provisions of" points, and it names a whole document, not one section. In the hazing rules, "the Revised Rules and Regulations" is the short name of the fraternity rules.
+- Reason: there is no number. "the provisions of" is a word for a text, and it names a whole document, not one section. In the hazing rules, "the Revised Rules and Regulations" is the short name of the fraternity rules.
 
 Example 11
 - Section: `academic-12`
@@ -136,8 +142,8 @@ Example 12
 Example 13
 - Section: `fraternity-I-2`
 - Sentence: "In case any misconduct defined in the preceding section is committed by two or more members or officers"
-- Answer: one record. Target `fraternity-I-1`, label explicit.
-- Reason: "the preceding section" has no number, but its position says exactly which section is meant.
+- Answer: one record. Target `fraternity-I-1`, label implicit.
+- Reason: there is no number. "the preceding section" points to a text by its position, and the position says exactly which section is meant.
 
 Example 14
 - Section: `org-guidelines`
